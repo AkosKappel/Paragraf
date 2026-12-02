@@ -1,0 +1,16 @@
+# Local development database. Production compose files live in ~/deploy/paragraf.
+services:
+  db:
+    image: pgvector/pgvector:pg18
+    environment:
+      POSTGRES_USER: paragraf
+      POSTGRES_PASSWORD: paragraf
+      POSTGRES_DB: paragraf
+    ports:
+      - "127.0.0.1:5438:5432"
+    volumes:
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
+      - db-data:/var/lib/postgresql
+
+volumes:
+  db-data:
