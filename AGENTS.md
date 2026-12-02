@@ -2,7 +2,18 @@
 
 Answers questions about Slovak law with citations to the exact provision, and says so when the sources do not cover a question. The workspace rules in `~/projects/AGENTS.md` apply; this file adds what is specific to Paragraf.
 
-Design, evaluation plan and milestones: [docs/spec.md](docs/spec.md). Progress and open work: `BACKLOG.md` (local, untracked).
+## Project context
+
+All context lives in `docs/` and is committed, so every session starts from the same state:
+
+| File | Contents |
+| --- | --- |
+| [docs/spec.md](docs/spec.md) | Goals, design, evaluation plan, milestones |
+| [docs/backlog.md](docs/backlog.md) | Progress and open work, with a dated snapshot at the top |
+| [docs/features/](docs/features/) | One file per feature: what it does, how it works, its limits |
+| [docs/decisions/](docs/decisions/) | One record per design decision: context, options, decision, consequences |
+
+Keep them current in the same commit as the change: a new or changed feature updates its feature file, a design choice gets a decision record, finished or new work updates the backlog.
 
 ## Commands
 

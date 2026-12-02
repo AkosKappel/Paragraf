@@ -1,0 +1,13 @@
+# Decisions
+
+One file per decision that shapes the project, numbered in the order they were made. A decision is never edited to say something else: a later one replaces it and both link to each other.
+
+| # | Decision | Status |
+| --- | --- | --- |
+| [0001](0001-slov-lex-static-html-pinned-versions.md) | Corpus from Slov-Lex static HTML, pinned to one version per law | Accepted |
+| [0002](0002-postgres-with-pgvector.md) | PostgreSQL with pgvector for vector and keyword search | Accepted |
+| [0003](0003-local-bge-m3-no-local-llm.md) | bge-m3 embeddings run locally as int8 ONNX; no local LLM | Accepted |
+| [0004](0004-free-tier-llms-through-pydantic-ai.md) | Free-tier LLMs through Pydantic AI | Accepted |
+| [0005](0005-citations-by-source-number.md) | The model cites sources by number and code checks them | Accepted |
+
+New decisions use [_template.md](_template.md).
