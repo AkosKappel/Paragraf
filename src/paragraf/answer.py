@@ -1,0 +1,59 @@
+"""Answer a question from retrieved provisions, citing them by number (docs/decisions/0005)."""
+
+import os
+from dataclasses import dataclass
+
+from pydantic import BaseModel, Field
+from pydantic_ai import Agent
+
+from paragraf.db import Hit
+
+DEFAULT_MODEL = "google:gemini-3.8-flash"
+
+INSTRUCTIONS = """\
+You answer questions about Slovak law using only the numbered sources given with the question.
+- Answer in the language of the question.
+- Put the number of the source behind every claim, like [2]. Cite only sources you used.
+- If the sources do not answer the question, set supported to false and leave answer empty.
+  Do not use knowledge from outside the sources.
+- Be brief: a few sentences, no legal advice beyond what the sources say."""
+
+
+class ModelAnswer(BaseModel):
+    supported: bool = Field(description="Whether the sources answer the question")
+    answer: str = Field(description="The answer with [n] markers, empty when not supported")
+    sources: list[int] = Field(description="Numbers of the sources the answer relies on")
+
+
+@dataclass(frozen=True)
+class Answer:
+    text: str  # empty when the sources do not cover the question
+    citations: list[Hit]
+
+
+def format_sources(hits: list[Hit], law_names: dict[str, str]) -> str:
+    return "\n\n".join(
+        f"[{n}] {law_names.get(h.chunk.law, h.chunk.law)} ({h.chunk.law}), {h.chunk.label}"
+        f"{' ' + h.chunk.heading if h.chunk.heading else ''}\n{h.chunk.text}"
+        for n, h in enumerate(hits, start=1)
+    )
+
+
+def resolve(output: ModelAnswer, hits: list[Hit]) -> Answer:
+    """Keep only citations of sources the model was given; none left means not found."""
+    cited = sorted({n for n in output.sources if 1 <= n <= len(hits)})
+    if not output.supported or not output.answer.strip() or not cited:
+        return Answer("", [])
+    return Answer(output.answer.strip(), [hits[n - 1] for n in cited])
+
+
+def answer(question: str, hits: list[Hit], law_names: dict[str, str]) -> Answer:
+    if not hits:
+        return Answer("", [])
+    agent = Agent(
+        os.environ.get("PARAGRAF_MODEL", DEFAULT_MODEL),
+        output_type=ModelAnswer,
+        instructions=INSTRUCTIONS,
+    )
+    prompt = f"Sources:\n\n{format_sources(hits, law_names)}\n\nQuestion: {question}"
+    return resolve(agent.run_sync(prompt).output, hits)

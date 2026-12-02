@@ -22,7 +22,7 @@ uv only (`uv.lock`). Commands that call an LLM need `--env-file .env` (copy `.en
 | Command | What it does |
 | --- | --- |
 | `docker compose up -d` | PostgreSQL 18 with pgvector on `127.0.0.1:5438` |
-| `uv run paragraf ingest` | Downloads the laws in `corpus.toml` (cached in `data/`), embeds them and replaces their rows |
+| `uv run paragraf ingest [108/2024 ...]` | Downloads the laws in `corpus.toml` (cached in `data/`), embeds them and replaces their rows. All laws take about 90 minutes; name only the ones that changed |
 | `uv run paragraf search "..."` | Vector search, prints the top provisions |
 | `uv run --env-file .env paragraf ask "..."` | Answer with citations |
 | `uv run pytest` | Unit tests (no database, network or model needed) |

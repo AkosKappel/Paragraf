@@ -29,6 +29,12 @@ HTML = """
     <div class="text" id="paragraf-12a.odsek-2.text">Druhý odsek.</div>
   </div>
 </div>
+<div class="citat">
+  <div class="paragraf Skupina " id="paragraf-626">
+    <div class="paragrafOznacenie" id="paragraf-626.oznacenie">„§ 626</div>
+    <div class="text">Quoted from the law this one amends, not a provision of its own.</div>
+  </div>
+</div>
 """
 
 

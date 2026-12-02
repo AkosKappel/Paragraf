@@ -33,7 +33,8 @@ def parse_provisions(html: str) -> list[Provision]:
 
     provisions = []
     for div in soup.find_all("div", id=_PARAGRAF_ID):
-        if not _PARAGRAF_ID.fullmatch(div["id"]):
+        # A law that amends another quotes the amended § inside a "citat" block.
+        if not _PARAGRAF_ID.fullmatch(div["id"]) or div.find_parent(class_="citat"):
             continue
         label = _child_text(div, "paragrafOznacenie")
         heading = _child_text(div, "paragrafNadpis")

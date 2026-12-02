@@ -1,26 +1,28 @@
-# Laws in the corpus. Each `version` is the consolidated version (date it took effect)
-# pinned for ingestion, so evaluation runs stay reproducible. Pick it on the law's
-# Slov-Lex page; static.slov-lex.sk serves it at <year>/<number>/<YYYYMMDD>.html.
+# Laws in the corpus. Each `version` is the consolidated version (the date it took
+# effect) pinned for ingestion, so evaluation runs stay reproducible. A law's versions
+# and their effective dates are listed at
+# https://static.slov-lex.sk/static/SK/ZZ/<year>/<number>/
+# Pinned 2026-12-02 to the versions in force that day.
 
 [[law]]
 number = "40/1964"
 name = "Občiansky zákonník"
-version = ""
+version = "2026-07-31"
 
 [[law]]
 number = "311/2001"
 name = "Zákonník práce"
-version = ""
+version = "2026-12-02"
 
 [[law]]
 number = "455/1991"
 name = "Živnostenský zákon"
-version = ""
+version = "2026-12-01"
 
 [[law]]
 number = "108/2024"
 name = "Zákon o ochrane spotrebiteľa"
-version = ""
+version = "2026-09-27"
 
 [[law]]
 number = "185/2015"
@@ -30,4 +32,4 @@ version = "2026-09-01"
 [[law]]
 number = "595/2003"
 name = "Zákon o dani z príjmov"
-version = ""
+version = "2026-01-01"

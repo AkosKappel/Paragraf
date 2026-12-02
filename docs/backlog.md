@@ -7,7 +7,7 @@ Progress and open work, kept in the repo so every session starts with the same c
 
 Design and milestones: `docs/spec.md`. Commands and rules: `AGENTS.md`.
 
-Snapshot 2026-12-02: scaffold committed (`7760bde`): spec, uv project, Slov-Lex parser with tests, dev Postgres with pgvector, CI workflow. No GitHub remote yet. M1 in progress.
+Snapshot 2026-12-02: M1 code done. Six laws pinned and ingested (1,567 provisions, one chunk per §, bge-m3 int8) into the dev database's `db-data` volume; `paragraf search` ranks the right § first on spot checks in Slovak and English. `paragraf ask` is written and unit-tested but not yet run against Gemini (needs `.env`, O-02). No GitHub remote yet.
 
 ---
 
@@ -16,12 +16,14 @@ Snapshot 2026-12-02: scaffold committed (`7760bde`): spec, uv project, Slov-Lex 
 | ID | Task | Notes |
 | --- | --- | --- |
 | O-01 | **Create the GitHub repository and push** | Added 2026-12-02. Public repo, e.g. `AkosKappel/paragraf`. Then check the first CI run. |
+| O-02 | **Create `.env` with `GOOGLE_API_KEY`** | Added 2026-12-02. Copy `.env.example`; the Google AI Studio key portfolio-assistant uses works. Copying it from portfolio-assistant's `.dev.vars` was blocked for the agent, so the owner does this. Then P-01's last check can run. |
 
 ## Next up
 
 | ID | Task | Priority | Status | Notes |
 | --- | --- | --- | --- | --- |
-| P-01 | **M1: ingest, vector search, CLI with citations** | P1 | 🚧 In progress | Added 2026-12-02. Pin versions, ingest the six laws, bge-m3 embeddings, `paragraf search` and `paragraf ask`. |
+| P-01 | **M1: ingest, vector search, CLI with citations** | P1 | 🚧 In progress | Added 2026-12-02. Done: pinned versions, ingest, search, `ask` with citation checks (unit-tested). **Left:** run `uv run --env-file .env paragraf ask` on a few questions once O-02 is done, including one the corpus cannot answer, and check that `google:gemini-3.8-flash` is on the free tier (else `PARAGRAF_MODEL=google:gemini-3.5-flash-lite`). Then mark M1 done. |
+| P-06 | **Faster ingest** | P2 | 📋 To do | Added 2026-12-02. The full run took 88 min at about 4 cores (3 to 4 s per §; long § dominate, 1,024-token limit, int8 bge-m3 large). Options: chunks per odsek (spec strategy 2, shorter inputs), `MAX_TOKENS` 512, length-sorted batches (tried on one law, all its § were long so no gain shown). Decide with M3, measure time and hit rate together. |
 | P-02 | **M2: eval set and baseline** | P1 | 📋 To do | Added 2026-12-02. ~50 questions (half Slovak, half English, ~10 unanswerable) in `evals/questions.jsonl`; hit rate @5, MRR, citation precision and recall, refusal accuracy. Write the questions from the law text, not from what the system finds. |
 | P-03 | **M3: better retrieval** | P2 | 📋 To do | Added 2026-12-02. Strategies 2 to 5 in the spec, one at a time, numbers for each. |
 | P-04 | **M4: API, MCP, tracing, Docker** | P2 | 📋 To do | Added 2026-12-02. FastAPI, FastMCP tools, OpenTelemetry to Langfuse Cloud, image to GHCR. |
@@ -39,4 +41,5 @@ Snapshot 2026-12-02: scaffold committed (`7760bde`): spec, uv project, Slov-Lex 
 
 | ID | Task | Status | Notes |
 | --- | --- | --- | --- |
+| P-07 | **Quoted § from amended laws** | ✅ Done | 2026-12-02. The Consumer Protection Act quoted 65 Civil Code § inside `citat` blocks, and search returned them as its own. The parser now skips § inside `citat`; test added. |
 | P-00 | **Spec and scaffold** | ✅ Done | 2026-12-02. `7760bde`. Licence checked: Act 185/2015 § 5 b) excludes law text from copyright; Slov-Lex robots.txt allows crawling. |
