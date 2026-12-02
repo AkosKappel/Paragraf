@@ -1,0 +1,40 @@
+# Paragraf
+
+Answers questions about Slovak law with citations to the exact provision, and says so when the sources do not cover a question. The workspace rules in `~/projects/AGENTS.md` apply; this file adds what is specific to Paragraf.
+
+Design, evaluation plan and milestones: [docs/spec.md](docs/spec.md). Progress and open work: `BACKLOG.md` (local, untracked).
+
+## Commands
+
+uv only (`uv.lock`). Commands that call an LLM need `--env-file .env` (copy `.env.example`).
+
+| Command | What it does |
+| --- | --- |
+| `docker compose up -d` | PostgreSQL 18 with pgvector on `127.0.0.1:5438` |
+| `uv run paragraf ingest` | Downloads the laws in `corpus.toml` (cached in `data/`), embeds them and replaces their rows |
+| `uv run paragraf search "..."` | Vector search, prints the top provisions |
+| `uv run --env-file .env paragraf ask "..."` | Answer with citations |
+| `uv run pytest` | Unit tests (no database, network or model needed) |
+| `uv run ruff check && uv run ruff format --check` | Lint and format check; CI runs the same plus the tests |
+
+## Layout
+
+| Path | Contents |
+| --- | --- |
+| `src/paragraf/slovlex.py` | Slov-Lex specific: URLs and HTML parsing into provisions |
+| `src/paragraf/embed.py` | bge-m3 embeddings (int8 ONNX through fastembed) |
+| `src/paragraf/db.py` | Storing chunks and vector search |
+| `src/paragraf/ingest.py` | Corpus download, parse, embed, store |
+| `src/paragraf/answer.py` | The LLM call with structured output and citation checks |
+| `src/paragraf/cli.py` | `paragraf` command |
+| `corpus.toml` | Laws and their pinned version dates |
+| `db/schema.sql` | Database schema, applied when the dev database is first created |
+
+## Rules
+
+- **Evaluation decides.** A retrieval or prompt change is kept only when the eval numbers support it. Record each run's numbers, including the ones that went down.
+- **Citations are checked in code.** The model cites sources by their number in the prompt. Numbers that were not in the prompt are dropped. No citation left means "not found", never an uncited answer.
+- **Domain boundary.** Only `slovlex.py`, `corpus.toml` and the eval questions know about law. Keep everything else generic.
+- **Pinned corpus.** Version dates in `corpus.toml` change only on purpose, together with a fresh eval run. A law's versions and their effective dates are listed at `https://static.slov-lex.sk/static/SK/ZZ/<year>/<number>/`.
+- **Machine load.** Ingesting embeds the whole corpus on the CPU. Check `free -m` first, run it on its own, never in CI. The embedder uses 4 threads.
+- **Secrets.** API keys live in `.env` (ignored). `.env.example` lists the names only.
