@@ -26,6 +26,16 @@ Each metric is reported for all questions and for Slovak and English separately.
 
 The answer step gets the same top 8 as `paragraf ask`. Model responses are cached in `evals/cache/<model>/` by a hash of the model and the prompt, and committed, so a rerun with unchanged retrieval and prompt costs no quota and gives the same numbers.
 
+## Results
+
+Retrieval on the 47 answerable questions. Each run's full report is in `evals/results/`.
+
+| Run | Strategy | hit@1 | hit@5 | MRR@10 | hit@5 sk / en |
+| --- | --- | --- | --- | --- | --- |
+| [2026-12-03 baseline](../../evals/results/2026-12-03-baseline.md) | Vector, one chunk per § | 0.74 | 0.94 | 0.83 | 0.87 / 1.00 |
+
+Slovak questions score lower than English ones, which is unexpected for a Slovak corpus. Two Slovak questions miss the top 10: `tl-06` (notifying a new establishment, a sentence deep inside the long § 17 of the Trade Licensing Act) and `ca-04` (a private copy, § 42 of the Copyright Act, one short sentence). `cc-07` (repair within 30 days) ranks 8th, inside the long § 623 of the Civil Code. Long § point to chunks per odsek (strategy 2); the short § 42 miss points to keyword search (strategy 3).
+
 ## Limits
 
 - Runs locally only: retrieval needs the ingested database, which takes about 90 minutes to build ([0006](../decisions/0006-evals-run-locally.md)). CI checks only that the question set is well formed.
