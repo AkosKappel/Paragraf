@@ -16,5 +16,5 @@ The model is `google:gemini-3.8-flash` by default. `PARAGRAF_MODEL` takes any Py
 
 - One question at a time, no follow-up questions.
 - Citations point to the whole §, not the odsek or písmeno.
-- Whether `supported: false` comes back when it should is not measured yet. The M2 eval set includes unanswerable questions for that.
+- Whether `supported: false` comes back when it should is measured by refusal accuracy in the [evaluation](evaluation.md).
 - No retries or fallback model yet: a free-tier quota error ends the command with that error.

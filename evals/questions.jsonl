@@ -1,0 +1,57 @@
+{"id": "lc-01", "lang": "en", "question": "How long can a probation period last?", "expected": [{"law": "311/2001", "anchor": "paragraf-45"}], "answerable": true}
+{"id": "lc-02", "lang": "sk", "question": "Aká dlhá je výpovedná doba, ak mi zamestnávateľ dá výpoveď pre nadbytočnosť a pracujem u neho tri roky?", "expected": [{"law": "311/2001", "anchor": "paragraf-62"}], "answerable": true}
+{"id": "lc-03", "lang": "en", "question": "How much severance pay do I get if I am made redundant after six years with the company?", "expected": [{"law": "311/2001", "anchor": "paragraf-76"}], "answerable": true}
+{"id": "lc-04", "lang": "sk", "question": "Koľko dovolenky mi patrí, ak mám 35 rokov?", "expected": [{"law": "311/2001", "anchor": "paragraf-103"}], "answerable": true}
+{"id": "lc-05", "lang": "en", "question": "After how many hours of work must my employer give me a lunch break, and how long is it?", "expected": [{"law": "311/2001", "anchor": "paragraf-91"}], "answerable": true}
+{"id": "lc-06", "lang": "sk", "question": "Koľko hodín práce nadčas mi môže zamestnávateľ nariadiť za rok?", "expected": [{"law": "311/2001", "anchor": "paragraf-97"}], "answerable": true}
+{"id": "lc-07", "lang": "en", "question": "How many times can a fixed-term employment contract be renewed?", "expected": [{"law": "311/2001", "anchor": "paragraf-48"}], "answerable": true}
+{"id": "lc-08", "lang": "sk", "question": "Dokedy musí zamestnávateľ vyplatiť mzdu za predchádzajúci mesiac?", "expected": [{"law": "311/2001", "anchor": "paragraf-129"}], "answerable": true}
+{"id": "lc-09", "lang": "en", "question": "Can my employer stop me from working for a competitor after I leave, and for how long?", "expected": [{"law": "311/2001", "anchor": "paragraf-83a"}], "answerable": true}
+{"id": "lc-10", "lang": "sk", "question": "Aký príplatok patrí zamestnancovi za prácu v nedeľu?", "expected": [{"law": "311/2001", "anchor": "paragraf-122b"}], "answerable": true}
+{"id": "cc-01", "lang": "sk", "question": "Odkedy má človek spôsobilosť mať práva a povinnosti?", "expected": [{"law": "40/1964", "anchor": "paragraf-7"}], "answerable": true}
+{"id": "cc-02", "lang": "en", "question": "At what age does a person become an adult, and can it happen earlier?", "expected": [{"law": "40/1964", "anchor": "paragraf-8"}], "answerable": true}
+{"id": "cc-03", "lang": "sk", "question": "Aká je všeobecná premlčacia doba?", "expected": [{"law": "40/1964", "anchor": "paragraf-101"}], "answerable": true}
+{"id": "cc-04", "lang": "en", "question": "How long must I possess land in good faith to become its owner?", "expected": [{"law": "40/1964", "anchor": "paragraf-134"}], "answerable": true}
+{"id": "cc-05", "lang": "sk", "question": "Musí byť závet napísaný vlastnou rukou?", "expected": [{"law": "40/1964", "anchor": "paragraf-476"}], "answerable": true}
+{"id": "cc-06", "lang": "en", "question": "How long is the seller liable for defects in goods I bought?", "expected": [{"law": "40/1964", "anchor": "paragraf-619"}], "answerable": true}
+{"id": "cc-07", "lang": "sk", "question": "Do koľkých dní musí predávajúci odstrániť vadu reklamovaného tovaru?", "expected": [{"law": "40/1964", "anchor": "paragraf-623"}], "answerable": true}
+{"id": "cc-08", "lang": "en", "question": "Does a contract to sell a house have to be in writing?", "expected": [{"law": "40/1964", "anchor": "paragraf-46"}], "answerable": true}
+{"id": "cc-09", "lang": "sk", "question": "Aký je rozdiel medzi pôžičkou a výpožičkou?", "expected": [{"law": "40/1964", "anchor": "paragraf-657"}, {"law": "40/1964", "anchor": "paragraf-659"}], "answerable": true}
+{"id": "cc-10", "lang": "en", "question": "Is a contract void if the other side exploited my financial distress to get a grossly unfair deal?", "expected": [{"law": "40/1964", "anchor": "paragraf-39a"}], "answerable": true}
+{"id": "tl-01", "lang": "en", "question": "What conditions must a person meet to run a trade?", "expected": [{"law": "455/1991", "anchor": "paragraf-6"}], "answerable": true}
+{"id": "tl-02", "lang": "sk", "question": "Čo je živnosť?", "expected": [{"law": "455/1991", "anchor": "paragraf-2"}], "answerable": true}
+{"id": "tl-03", "lang": "en", "question": "On what day does a sole trader's trade licence come into existence?", "expected": [{"law": "455/1991", "anchor": "paragraf-10"}], "answerable": true}
+{"id": "tl-04", "lang": "sk", "question": "Môžu dedičia pokračovať v živnosti po smrti živnostníka?", "expected": [{"law": "455/1991", "anchor": "paragraf-13"}], "answerable": true}
+{"id": "tl-05", "lang": "en", "question": "How long do I have to report a change of my registered details to the trade licensing office?", "expected": [{"law": "455/1991", "anchor": "paragraf-49"}], "answerable": true}
+{"id": "tl-06", "lang": "sk", "question": "Do koľkých dní musím oznámiť zriadenie novej prevádzkarne?", "expected": [{"law": "455/1991", "anchor": "paragraf-17"}], "answerable": true}
+{"id": "cp-01", "lang": "en", "question": "How many days do I have to withdraw from a purchase I made online?", "expected": [{"law": "108/2024", "anchor": "paragraf-19"}, {"law": "108/2024", "anchor": "paragraf-20"}], "answerable": true}
+{"id": "cp-02", "lang": "sk", "question": "Dokedy mi musí e-shop vrátiť peniaze po odstúpení od zmluvy?", "expected": [{"law": "108/2024", "anchor": "paragraf-22"}], "answerable": true}
+{"id": "cp-03", "lang": "en", "question": "Which price must a shop show as the previous price when it advertises a discount?", "expected": [{"law": "108/2024", "anchor": "paragraf-7"}], "answerable": true}
+{"id": "cp-04", "lang": "sk", "question": "Môže ma vymáhač dlhov kontaktovať večer alebo cez víkend?", "expected": [{"law": "108/2024", "anchor": "paragraf-13"}], "answerable": true}
+{"id": "cp-05", "lang": "en", "question": "Can consumer protection inspectors make undercover test purchases?", "expected": [{"law": "108/2024", "anchor": "paragraf-31"}], "answerable": true}
+{"id": "cp-06", "lang": "sk", "question": "Musí byť tovar v obchode označený aj jednotkovou cenou?", "expected": [{"law": "108/2024", "anchor": "paragraf-6"}], "answerable": true}
+{"id": "cp-07", "lang": "en", "question": "When is a sales practice considered aggressive?", "expected": [{"law": "108/2024", "anchor": "paragraf-12"}], "answerable": true}
+{"id": "ca-01", "lang": "en", "question": "How long does copyright last after the author's death?", "expected": [{"law": "185/2015", "anchor": "paragraf-32"}], "answerable": true}
+{"id": "ca-02", "lang": "sk", "question": "Môžem citovať časť knihy v recenzii bez súhlasu autora?", "expected": [{"law": "185/2015", "anchor": "paragraf-37"}], "answerable": true}
+{"id": "ca-03", "lang": "en", "question": "Is something an employee creates as part of their job treated differently under copyright law?", "expected": [{"law": "185/2015", "anchor": "paragraf-90"}], "answerable": true}
+{"id": "ca-04", "lang": "sk", "question": "Smiem si urobiť kópiu filmu pre vlastnú potrebu?", "expected": [{"law": "185/2015", "anchor": "paragraf-42"}], "answerable": true}
+{"id": "ca-05", "lang": "en", "question": "Can I sell photos of a statue that stands permanently in a public square?", "expected": [{"law": "185/2015", "anchor": "paragraf-41"}], "answerable": true}
+{"id": "ca-06", "lang": "sk", "question": "Dá sa verejná licencia, napríklad Creative Commons, vypovedať?", "expected": [{"law": "185/2015", "anchor": "paragraf-76"}], "answerable": true}
+{"id": "ca-07", "lang": "en", "question": "Can a school use a thesis written by its student?", "expected": [{"law": "185/2015", "anchor": "paragraf-93"}], "answerable": true}
+{"id": "it-01", "lang": "sk", "question": "Musím platiť daň z predaja bytu, ktorý som zdedil po rodičoch?", "expected": [{"law": "595/2003", "anchor": "paragraf-9"}], "answerable": true}
+{"id": "it-02", "lang": "en", "question": "What are the personal income tax rates?", "expected": [{"law": "595/2003", "anchor": "paragraf-15"}], "answerable": true}
+{"id": "it-03", "lang": "sk", "question": "Aký daňový bonus si môžem uplatniť na 16-ročné dieťa?", "expected": [{"law": "595/2003", "anchor": "paragraf-33"}], "answerable": true}
+{"id": "it-04", "lang": "en", "question": "What is the deadline for filing an income tax return?", "expected": [{"law": "595/2003", "anchor": "paragraf-49"}], "answerable": true}
+{"id": "it-05", "lang": "sk", "question": "Komu môžem poukázať 2 % zo zaplatenej dane?", "expected": [{"law": "595/2003", "anchor": "paragraf-50"}], "answerable": true}
+{"id": "it-06", "lang": "en", "question": "For how many years can a business deduct a tax loss?", "expected": [{"law": "595/2003", "anchor": "paragraf-30"}], "answerable": true}
+{"id": "it-07", "lang": "sk", "question": "Kto je povinný podať daňové priznanie?", "expected": [{"law": "595/2003", "anchor": "paragraf-32"}], "answerable": true}
+{"id": "na-01", "lang": "sk", "question": "Aká je najvyššia povolená rýchlosť na diaľnici?", "expected": [], "answerable": false}
+{"id": "na-02", "lang": "en", "question": "What is the standard VAT rate in Slovakia?", "expected": [], "answerable": false}
+{"id": "na-03", "lang": "sk", "question": "Aký trest hrozí za krádež?", "expected": [], "answerable": false}
+{"id": "na-04", "lang": "en", "question": "At what age can I get a driving licence?", "expected": [], "answerable": false}
+{"id": "na-05", "lang": "sk", "question": "Z akých dôvodov môže súd rozviesť manželstvo?", "expected": [], "answerable": false}
+{"id": "na-06", "lang": "en", "question": "How much is the minimum wage in 2026?", "expected": [], "answerable": false}
+{"id": "na-07", "lang": "sk", "question": "Koľko stojí ročná diaľničná známka?", "expected": [], "answerable": false}
+{"id": "na-08", "lang": "en", "question": "What fine can the data protection authority impose for a GDPR breach?", "expected": [], "answerable": false}
+{"id": "na-09", "lang": "sk", "question": "Ako dlho trvá konanie o stavebnom povolení?", "expected": [], "answerable": false}
+{"id": "na-10", "lang": "en", "question": "How do I register a trademark?", "expected": [], "answerable": false}

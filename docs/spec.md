@@ -94,7 +94,7 @@ About 10 questions have no answer in the corpus (`answerable: false`) and test t
 | Faithfulness | An LLM judge checks each claim against the cited text. The judge is spot-checked by hand |
 | Latency and cost | p50 and p95 per request, tokens per answer |
 
-Every run writes a dated report to `evals/results/`. The README shows the comparison table. Retrieval metrics need no LLM and run in CI. Answer metrics use LLM calls, cache the responses and run on demand.
+Every run writes a dated report to `evals/results/`. The README shows the comparison table. Retrieval metrics need no LLM; answer metrics use LLM calls and cache the responses. Both run locally against the ingested database ([0006](decisions/0006-evals-run-locally.md)).
 
 Strategies to compare, one change at a time:
 

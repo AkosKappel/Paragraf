@@ -9,6 +9,8 @@ Design and milestones: `docs/spec.md`. Commands and rules: `AGENTS.md`.
 
 Snapshot 2026-12-02: M1 code done. Six laws pinned and ingested (1,567 provisions, one chunk per §, bge-m3 int8) into the dev database's `db-data` volume; `paragraf search` ranks the right § first on spot checks in Slovak and English. `paragraf ask` is written and unit-tested but not yet run against Gemini (needs `.env`, O-02). No GitHub remote yet.
 
+Snapshot 2026-12-03: M2 eval set and runner done (P-02); the baseline numbers are not run yet.
+
 ---
 
 ## Owner only
@@ -24,7 +26,7 @@ Snapshot 2026-12-02: M1 code done. Six laws pinned and ingested (1,567 provision
 | --- | --- | --- | --- | --- |
 | P-01 | **M1: ingest, vector search, CLI with citations** | P1 | 🚧 In progress | Added 2026-12-02. Done: pinned versions, ingest, search, `ask` with citation checks (unit-tested). **Left:** run `uv run --env-file .env paragraf ask` on a few questions once O-02 is done, including one the corpus cannot answer, and check that `google:gemini-3.8-flash` is on the free tier (else `PARAGRAF_MODEL=google:gemini-3.5-flash-lite`). Then mark M1 done. |
 | P-06 | **Faster ingest** | P2 | 📋 To do | Added 2026-12-02. The full run took 88 min at about 4 cores (3 to 4 s per §; long § dominate, 1,024-token limit, int8 bge-m3 large). Options: chunks per odsek (spec strategy 2, shorter inputs), `MAX_TOKENS` 512, length-sorted batches (tried on one law, all its § were long so no gain shown). Decide with M3, measure time and hit rate together. |
-| P-02 | **M2: eval set and baseline** | P1 | 📋 To do | Added 2026-12-02. ~50 questions (half Slovak, half English, ~10 unanswerable) in `evals/questions.jsonl`; hit rate @5, MRR, citation precision and recall, refusal accuracy. Write the questions from the law text, not from what the system finds. |
+| P-02 | **M2: eval set and baseline** | P1 | 🚧 In progress | Added 2026-12-02. 2026-12-03: 57 questions in `evals/questions.jsonl` (28 sk, 29 en, 10 unanswerable), `paragraf eval` with hit@1/5, MRR@10, refusal accuracy, citation precision and recall, per-language split ([evaluation](features/evaluation.md)). Runs locally, not in CI ([0006](decisions/0006-evals-run-locally.md)). **Left:** the retrieval baseline (`paragraf eval --label baseline`, needs about 3 GB free RAM for the database and embedder; not run on 2026-12-03 with 2.2 GB free), then the answer baseline with `--answers` after O-02. Faithfulness and latency move to M4. |
 | P-03 | **M3: better retrieval** | P2 | 📋 To do | Added 2026-12-02. Strategies 2 to 5 in the spec, one at a time, numbers for each. |
 | P-04 | **M4: API, MCP, tracing, Docker** | P2 | 📋 To do | Added 2026-12-02. FastAPI, FastMCP tools, OpenTelemetry to Langfuse Cloud, image to GHCR. |
 | P-05 | **M5: UI, demo, README** | P3 | 📋 To do | Added 2026-12-02. Answer next to the cited text, Turnstile and rate limit, `paragraf.akoskappel.dev`, infra docs. |

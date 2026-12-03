@@ -1,0 +1,162 @@
+"""Run the question set and write a dated report (docs/features/evaluation.md)."""
+
+import hashlib
+import json
+from collections.abc import Callable
+from dataclasses import dataclass
+from datetime import date
+from pathlib import Path
+from statistics import mean
+
+from paragraf import db
+from paragraf.answer import ModelAnswer, build_prompt, generate, model_name, resolve
+from paragraf.embed import embed
+
+QUESTIONS = Path("evals/questions.jsonl")
+RESULTS = Path("evals/results")
+CACHE = Path("evals/cache")
+K = 10  # retrieval depth for MRR; the answer step gets the top `answer_k` of these
+
+Key = tuple[str, str]  # (law, anchor)
+
+
+@dataclass(frozen=True)
+class Question:
+    id: str
+    lang: str
+    question: str
+    expected: frozenset[Key]
+    answerable: bool
+
+
+@dataclass(frozen=True)
+class Result:
+    question: Question
+    rank: int | None  # 1-based rank of the first expected chunk, None if not in the top K
+    answered: bool | None = None  # None when answers were not evaluated
+    cited: frozenset[Key] = frozenset()
+
+
+def load_questions(path: Path = QUESTIONS) -> list[Question]:
+    questions = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        q = json.loads(line)
+        expected = frozenset((e["law"], e["anchor"]) for e in q["expected"])
+        questions.append(Question(q["id"], q["lang"], q["question"], expected, q["answerable"]))
+    return questions
+
+
+def key(hit: db.Hit) -> Key:
+    return hit.chunk.law, hit.chunk.anchor
+
+
+def rank(expected: frozenset[Key], retrieved: list[Key]) -> int | None:
+    return next((n for n, k in enumerate(retrieved, start=1) if k in expected), None)
+
+
+def retrieval_metrics(results: list[Result]) -> dict[str, float]:
+    ranks = [r.rank for r in results if r.question.answerable]
+    return {
+        "hit@1": mean(r == 1 for r in ranks),
+        "hit@5": mean(r is not None and r <= 5 for r in ranks),
+        f"MRR@{K}": mean(1 / r if r else 0 for r in ranks),
+    }
+
+
+def answer_metrics(results: list[Result]) -> dict[str, float]:
+    """Refusal accuracy over all questions. Precision over answered answerable questions,
+    recall over all answerable ones (a refusal there counts as recall 0)."""
+    answerable = [r for r in results if r.question.answerable]
+    answered = [r for r in answerable if r.answered]
+    return {
+        "refusal accuracy": mean(r.answered == r.question.answerable for r in results),
+        "citation precision": mean(
+            len(r.cited & r.question.expected) / len(r.cited) for r in answered
+        )
+        if answered
+        else 0.0,
+        "citation recall": mean(
+            len(r.cited & r.question.expected) / len(r.question.expected) for r in answerable
+        ),
+    }
+
+
+def cached_generate(prompt: str) -> ModelAnswer:
+    """Model responses are cached by model and prompt, so reruns cost no quota."""
+    model = model_name()
+    digest = hashlib.sha256(f"{model}\n{prompt}".encode()).hexdigest()[:16]
+    path = CACHE / model.replace(":", "-").replace("/", "-") / f"{digest}.json"
+    if path.exists():
+        return ModelAnswer.model_validate_json(path.read_text(encoding="utf-8"))
+    output = generate(prompt)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(output.model_dump_json(indent=2) + "\n", encoding="utf-8")
+    return output
+
+
+def run(label: str, law_names: dict[str, str], answer_k: int | None = None) -> Path:
+    """Evaluate retrieval, and answers too when `answer_k` is given; return the report path."""
+    questions = load_questions()
+    vectors = embed(q.question for q in questions)
+    with db.connect() as conn:
+        all_hits = [db.search(conn, v, K) for v in vectors]
+
+    results = []
+    for q, hits in zip(questions, all_hits, strict=True):
+        result = Result(q, rank(q.expected, [key(h) for h in hits]))
+        if answer_k:
+            top = hits[:answer_k]
+            reply = resolve(cached_generate(build_prompt(q.question, top, law_names)), top)
+            cited = frozenset(key(h) for h in reply.citations)
+            result = Result(q, result.rank, bool(reply.text), cited)
+        results.append(result)
+
+    model = model_name() if answer_k else None
+    path = RESULTS / f"{date.today()}-{label}.md"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(report(label, results, model, answer_k), encoding="utf-8")
+    return path
+
+
+def report(label: str, results: list[Result], model: str | None, answer_k: int | None) -> str:
+    groups = {"all": results} | {
+        lang: [r for r in results if r.question.lang == lang] for lang in ("sk", "en")
+    }
+    n_answerable = sum(r.question.answerable for r in results)
+    lines = [
+        f"# Eval run: {label}",
+        "",
+        f"Date {date.today()}. {len(results)} questions, {n_answerable} answerable."
+        f" Retrieval depth {K}."
+        + (f" Answers by `{model}` from the top {answer_k}." if model else ""),
+        "",
+        "## Retrieval (answerable questions)",
+        "",
+        *_table(groups, retrieval_metrics),
+    ]
+    if model:
+        lines += ["", "## Answers", "", *_table(groups, answer_metrics)]
+    lines += [
+        "",
+        "## Per question",
+        "",
+        "| Question | Lang | Rank | Answered | Cited |",
+        "| --- | --- | --- | --- | --- |",
+    ]
+    for r in results:
+        answered = "" if r.answered is None else ("yes" if r.answered else "no")
+        cited = ", ".join(f"{law} {anchor}" for law, anchor in sorted(r.cited))
+        expected = "n/a" if not r.question.answerable else (r.rank or f">{K}")
+        lines.append(f"| {r.question.id} | {r.question.lang} | {expected} | {answered} | {cited} |")
+    return "\n".join(lines) + "\n"
+
+
+def _table(groups: dict[str, list[Result]], metrics: Callable) -> list[str]:
+    values = {name: metrics(results) for name, results in groups.items()}
+    names = list(values["all"])
+    rows = [
+        "| | " + " | ".join(groups) + " |",
+        "| --- |" + " --- |" * len(groups),
+    ]
+    rows += [f"| {m} | " + " | ".join(f"{values[g][m]:.2f}" for g in groups) + " |" for m in names]
+    return rows

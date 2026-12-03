@@ -2,7 +2,7 @@
 
 import argparse
 
-from paragraf import db
+from paragraf import db, evaluate
 from paragraf.answer import answer
 from paragraf.embed import embed
 from paragraf.ingest import ingest, law_names, load_corpus
@@ -32,7 +32,16 @@ def main() -> None:
     ask = commands.add_parser("ask", help="answer a question with citations")
     ask.add_argument("question")
     ask.add_argument("-k", type=int, default=TOP_K)
+    run_eval = commands.add_parser("eval", help="run evals/questions.jsonl and write a report")
+    run_eval.add_argument("--label", default="run", help="report name, e.g. baseline")
+    run_eval.add_argument("--answers", action="store_true", help="also evaluate answers (LLM)")
     args = parser.parse_args()
+
+    if args.command == "eval":
+        path = evaluate.run(args.label, law_names(), TOP_K if args.answers else None)
+        print(path.read_text(encoding="utf-8").split("## Per question")[0].strip())
+        print(f"\nReport: {path}")
+        return
 
     if args.command == "ingest":
         corpus = load_corpus()

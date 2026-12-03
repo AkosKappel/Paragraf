@@ -1,0 +1,34 @@
+# Evaluation
+
+`uv run paragraf eval --label baseline` runs every question in `evals/questions.jsonl` through retrieval and writes `evals/results/<date>-<label>.md`. `uv run --env-file .env paragraf eval --answers --label baseline` also runs the answer step and adds the answer metrics.
+
+## Question set
+
+57 hand-written questions: 28 in Slovak, 29 in English, 47 answerable and 10 that the corpus cannot answer. Every answerable question was written from the text of its expected provision, not from what search returns, and spread over all six laws. Each line names the expected provisions as `(law, anchor)` pairs:
+
+```json
+{"id": "lc-01", "lang": "en", "question": "...", "expected": [{"law": "311/2001", "anchor": "paragraf-45"}], "answerable": true}
+```
+
+Ids are prefixed by law (`lc` Labour Code, `cc` Civil Code, `tl` Trade Licensing Act, `cp` Consumer Protection Act, `ca` Copyright Act, `it` Income Tax Act) and `na` for unanswerable. The unanswerable ones are about laws outside the corpus (traffic, VAT, criminal, family, data protection, building, trademarks). `na-06` asks for the minimum wage amount: the Labour Code mentions the minimum wage many times but never states the amount, so it tests the near miss.
+
+## Metrics
+
+| Metric | Over | Definition |
+| --- | --- | --- |
+| hit@1, hit@5 | Answerable questions | An expected provision is the first result, or in the top 5 |
+| MRR@10 | Answerable questions | Mean of 1 / rank of the first expected provision, 0 if not in the top 10 |
+| Refusal accuracy | All questions | Answered when answerable, declined when not |
+| Citation precision | Answerable questions that got an answer | Share of cited provisions that are expected |
+| Citation recall | Answerable questions | Share of expected provisions that are cited; a refusal counts as 0 |
+
+Each metric is reported for all questions and for Slovak and English separately. The per-question table gives the rank, whether it answered and what it cited, so failures can be read directly.
+
+The answer step gets the same top 8 as `paragraf ask`. Model responses are cached in `evals/cache/<model>/` by a hash of the model and the prompt, and committed, so a rerun with unchanged retrieval and prompt costs no quota and gives the same numbers.
+
+## Limits
+
+- Runs locally only: retrieval needs the ingested database, which takes about 90 minutes to build ([0006](../decisions/0006-evals-run-locally.md)). CI checks only that the question set is well formed.
+- Expected provisions are whole §. A question answered by one odsek still counts the whole § as the hit.
+- One expected provision per question in most cases. Where a second § also answers a question (for example the 14-day withdrawal period in both § 19 and § 20 of the Consumer Protection Act), both are listed, but others may still be missing, which lowers precision unfairly.
+- Faithfulness (an LLM judge) and latency and cost are not measured yet. They come with tracing in M4.
