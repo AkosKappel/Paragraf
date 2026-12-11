@@ -2,13 +2,16 @@
 
 import hashlib
 import json
+import time
 from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
 from statistics import mean
 
-from paragraf import db
+from pydantic_ai.exceptions import ModelRateLimitError, ModelUnavailableError
+
+from paragraf import db, retrieval
 from paragraf.answer import ModelAnswer, build_prompt, generate, model_name, resolve
 from paragraf.embed import embed
 
@@ -88,18 +91,39 @@ def cached_generate(prompt: str) -> ModelAnswer:
     path = CACHE / model.replace(":", "-").replace("/", "-") / f"{digest}.json"
     if path.exists():
         return ModelAnswer.model_validate_json(path.read_text(encoding="utf-8"))
-    output = generate(prompt)
+    output = _generate_with_retries(prompt)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(output.model_dump_json(indent=2) + "\n", encoding="utf-8")
     return output
 
 
-def run(label: str, law_names: dict[str, str], answer_k: int | None = None) -> Path:
+def _generate_with_retries(prompt: str, attempts: int = 5) -> ModelAnswer:
+    """Free tiers answer 503 or 429 in bursts. Waits 15, 30, 60 and 120 s between tries;
+    the last failure propagates, and cached answers make the next run resume."""
+    for attempt in range(attempts):
+        try:
+            return generate(prompt)
+        except ModelUnavailableError, ModelRateLimitError:
+            if attempt == attempts - 1:
+                raise
+            time.sleep(15 * 2**attempt)
+    raise AssertionError("unreachable")
+
+
+def run(
+    label: str,
+    law_names: dict[str, str],
+    strategy: retrieval.Strategy,
+    answer_k: int | None = None,
+) -> Path:
     """Evaluate retrieval, and answers too when `answer_k` is given; return the report path."""
     questions = load_questions()
     vectors = embed(q.question for q in questions)
     with db.connect() as conn:
-        all_hits = [db.search(conn, v, K) for v in vectors]
+        all_hits = [
+            retrieval.retrieve(conn, q.question, v, K, strategy)
+            for q, v in zip(questions, vectors, strict=True)
+        ]
 
     results = []
     for q, hits in zip(questions, all_hits, strict=True):
@@ -114,11 +138,17 @@ def run(label: str, law_names: dict[str, str], answer_k: int | None = None) -> P
     model = model_name() if answer_k else None
     path = RESULTS / f"{date.today()}-{label}.md"
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(report(label, results, model, answer_k), encoding="utf-8")
+    path.write_text(report(label, results, strategy, model, answer_k), encoding="utf-8")
     return path
 
 
-def report(label: str, results: list[Result], model: str | None, answer_k: int | None) -> str:
+def report(
+    label: str,
+    results: list[Result],
+    strategy: str,
+    model: str | None,
+    answer_k: int | None,
+) -> str:
     groups = {"all": results} | {
         lang: [r for r in results if r.question.lang == lang] for lang in ("sk", "en")
     }
@@ -127,7 +157,7 @@ def report(label: str, results: list[Result], model: str | None, answer_k: int |
         f"# Eval run: {label}",
         "",
         f"Date {date.today()}. {len(results)} questions, {n_answerable} answerable."
-        f" Retrieval depth {K}."
+        f" Retrieval `{strategy}`, depth {K}."
         + (f" Answers by `{model}` from the top {answer_k}." if model else ""),
         "",
         "## Retrieval (answerable questions)",

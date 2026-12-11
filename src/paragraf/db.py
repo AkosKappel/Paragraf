@@ -49,10 +49,33 @@ def replace_law(
         )
 
 
-def search(conn: psycopg.Connection, embedding: np.ndarray, k: int) -> list[Hit]:
+def vector_search(conn: psycopg.Connection, embedding: np.ndarray, k: int) -> list[Hit]:
+    """Nearest chunks by cosine similarity."""
     rows = conn.execute(
         "SELECT law, version, anchor, label, heading, text, 1 - (embedding <=> %s) AS score"
         " FROM chunks ORDER BY embedding <=> %s LIMIT %s",
         (embedding, embedding, k),
+    ).fetchall()
+    return [Hit(Chunk(*row[:6]), row[6]) for row in rows]
+
+
+def keyword_search(conn: psycopg.Connection, question: str, k: int) -> list[Hit]:
+    """Chunks sharing any word with the question, ranked by Postgres ts_rank.
+
+    Words are OR-ed, because a natural-language question rarely has every word in one §.
+    The question goes through the same 'simple' + unaccent pipeline as the stored text."""
+    rows = conn.execute(
+        """
+        WITH q AS (
+            SELECT to_tsquery('simple', string_agg(quote_literal(word), ' | ')) AS query
+            FROM unnest(tsvector_to_array(to_tsvector('simple', immutable_unaccent(%s)))) word
+        )
+        SELECT law, version, anchor, label, heading, text, ts_rank(tsv, q.query, 1) AS score
+        FROM chunks, q
+        WHERE tsv @@ q.query
+        ORDER BY score DESC
+        LIMIT %s
+        """,
+        (question, k),
     ).fetchall()
     return [Hit(Chunk(*row[:6]), row[6]) for row in rows]

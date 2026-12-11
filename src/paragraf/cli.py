@@ -1,8 +1,12 @@
 """Answers questions about Slovak law with citations to the exact provision."""
 
 import argparse
+import sys
 
-from paragraf import db, evaluate
+import psycopg
+from pydantic_ai.exceptions import ModelAPIError
+
+from paragraf import db, evaluate, retrieval
 from paragraf.answer import answer
 from paragraf.embed import embed
 from paragraf.ingest import ingest, law_names, load_corpus
@@ -11,10 +15,10 @@ from paragraf.slovlex import version_url
 TOP_K = 8
 
 
-def retrieve(question: str, k: int) -> list[db.Hit]:
-    [query] = embed([question])
+def retrieve(question: str, k: int, strategy: retrieval.Strategy) -> list[db.Hit]:
+    [vector] = embed([question])
     with db.connect() as conn:
-        return db.search(conn, query, k)
+        return retrieval.retrieve(conn, question, vector, k, strategy)
 
 
 def source_link(hit: db.Hit) -> str:
@@ -22,6 +26,18 @@ def source_link(hit: db.Hit) -> str:
 
 
 def main() -> None:
+    try:
+        run()
+    except psycopg.OperationalError as error:
+        sys.exit(f"Cannot reach the database ({error}).\nStart it with: docker compose up -d")
+    except ModelAPIError as error:
+        sys.exit(
+            f"The model failed: {error}\n"
+            "Free tiers are often busy or out of quota: retry later, or set PARAGRAF_MODEL."
+        )
+
+
+def run() -> None:
     parser = argparse.ArgumentParser(prog="paragraf", description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     ingest_cmd = commands.add_parser("ingest", help="download, embed and store the corpus")
@@ -35,10 +51,13 @@ def main() -> None:
     run_eval = commands.add_parser("eval", help="run evals/questions.jsonl and write a report")
     run_eval.add_argument("--label", default="run", help="report name, e.g. baseline")
     run_eval.add_argument("--answers", action="store_true", help="also evaluate answers (LLM)")
+    for command in (search, ask, run_eval):
+        command.add_argument("--retrieval", choices=retrieval.STRATEGIES, default=retrieval.DEFAULT)
     args = parser.parse_args()
 
     if args.command == "eval":
-        path = evaluate.run(args.label, law_names(), TOP_K if args.answers else None)
+        answer_k = TOP_K if args.answers else None
+        path = evaluate.run(args.label, law_names(), args.retrieval, answer_k)
         print(path.read_text(encoding="utf-8").split("## Per question")[0].strip())
         print(f"\nReport: {path}")
         return
@@ -51,7 +70,7 @@ def main() -> None:
         ingest([law for law in corpus if not args.laws or law.number in args.laws])
         return
 
-    hits = retrieve(args.question, args.k)
+    hits = retrieve(args.question, args.k, args.retrieval)
     names = law_names()
     if args.command == "search":
         for hit in hits:

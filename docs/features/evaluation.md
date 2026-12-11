@@ -33,6 +33,9 @@ Retrieval on the 47 answerable questions. Each run's full report is in `evals/re
 | Run | Strategy | hit@1 | hit@5 | MRR@10 | hit@5 sk / en |
 | --- | --- | --- | --- | --- | --- |
 | [2026-12-03 baseline](../../evals/results/2026-12-03-baseline.md) | Vector, one chunk per § | 0.74 | 0.94 | 0.83 | 0.87 / 1.00 |
+| [2026-12-11 hybrid](../../evals/results/2026-12-11-hybrid.md) | Vector + keyword (`ts_rank`), RRF | 0.57 | 0.94 | 0.72 | 0.91 / 0.96 |
+
+Hybrid search did worse, mostly on English questions, where keyword search matches nothing. Why, and the variants tried, are in [search](search.md#why-it-is-not-the-default).
 
 Slovak questions score lower than English ones, which is unexpected for a Slovak corpus. Two Slovak questions miss the top 10: `tl-06` (notifying a new establishment, a sentence deep inside the long § 17 of the Trade Licensing Act) and `ca-04` (a private copy, § 42 of the Copyright Act, one short sentence). `cc-07` (repair within 30 days) ranks 8th, inside the long § 623 of the Civil Code. Long § point to chunks per odsek (strategy 2); the short § 42 miss points to keyword search (strategy 3).
 

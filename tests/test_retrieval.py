@@ -1,0 +1,22 @@
+from datetime import date
+
+from paragraf.db import Chunk, Hit
+from paragraf.retrieval import RRF_K, rrf
+
+
+def hits(*anchors: str) -> list[Hit]:
+    return [Hit(Chunk("311/2001", date(2026, 12, 2), a, a, "", ""), 0.0) for a in anchors]
+
+
+def test_rrf_favours_chunks_found_by_both_lists():
+    vector = hits("a", "b", "c")
+    keyword = hits("c", "d")
+
+    fused = rrf([vector, keyword], k=2)
+
+    assert [h.chunk.anchor for h in fused] == ["c", "a"]
+    assert fused[0].score == 1 / (RRF_K + 3) + 1 / (RRF_K + 1)
+
+
+def test_rrf_with_one_empty_list_keeps_the_other_order():
+    assert [h.chunk.anchor for h in rrf([hits("x", "y"), []], k=5)] == ["x", "y"]
