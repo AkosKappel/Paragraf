@@ -10,7 +10,7 @@
 4. `resolve` drops source numbers that were not in the prompt. If `supported` is false, the answer is empty, or no valid source is left, the reply is "not found".
 5. Each citation links to `https://static.slov-lex.sk/static/SK/ZZ/<year>/<number>/<version>.html#<element id>`.
 
-The model is `google:gemini-3.8-flash` by default. `PARAGRAF_MODEL` takes any Pydantic AI model string ([0004](../decisions/0004-free-tier-llms-through-pydantic-ai.md)).
+The model is `google:gemini-3.5-flash-lite` by default ([0008](../decisions/0008-flash-lite-as-default-model.md)). `PARAGRAF_MODEL` takes any Pydantic AI model string ([0004](../decisions/0004-free-tier-llms-through-pydantic-ai.md)).
 
 ## Limits
 

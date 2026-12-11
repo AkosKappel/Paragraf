@@ -8,7 +8,7 @@ from pydantic_ai import Agent
 
 from paragraf.db import Hit
 
-DEFAULT_MODEL = "google:gemini-3.8-flash"
+DEFAULT_MODEL = "google:gemini-3.5-flash-lite"
 
 INSTRUCTIONS = """\
 You answer questions about Slovak law using only the numbered sources given with the question.

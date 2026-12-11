@@ -11,5 +11,6 @@ One file per decision that shapes the project, numbered in the order they were m
 | [0005](0005-citations-by-source-number.md) | The model cites sources by number and code checks them | Accepted |
 | [0006](0006-evals-run-locally.md) | Evaluation runs locally, not in CI | Accepted |
 | [0007](0007-hybrid-search-off-by-default.md) | Hybrid search stays available but off by default | Accepted |
+| [0008](0008-flash-lite-as-default-model.md) | Gemini 3.5 Flash-Lite as the default model | Accepted |
 
 New decisions use [_template.md](_template.md).

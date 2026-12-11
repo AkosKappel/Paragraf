@@ -39,6 +39,16 @@ Hybrid search did worse, mostly on English questions, where keyword search match
 
 Slovak questions score lower than English ones, which is unexpected for a Slovak corpus. Two Slovak questions miss the top 10: `tl-06` (notifying a new establishment, a sentence deep inside the long § 17 of the Trade Licensing Act) and `ca-04` (a private copy, § 42 of the Copyright Act, one short sentence). `cc-07` (repair within 30 days) ranks 8th, inside the long § 623 of the Civil Code. Long § point to chunks per odsek (strategy 2); the short § 42 miss points to keyword search (strategy 3).
 
+Answers on all 57 questions, from the top 8 provisions:
+
+| Run | Retrieval | Model | Refusal accuracy | Citation precision | Citation recall |
+| --- | --- | --- | --- | --- | --- |
+| [2026-12-11 baseline](../../evals/results/2026-12-11-baseline.md) | Vector | `gemini-3.5-flash-lite` | 0.95 | 0.84 | 0.93 |
+
+- **All 10 unanswerable questions were refused**: no invented answers.
+- **Three answerable questions were refused.** `tl-06` and `ca-04` are the two retrieval misses, where refusing was the honest answer. `ca-05` is a model miss: the right § ranked 3rd.
+- **Precision is lowered by extra citations**, mostly a neighbouring § (§ 63 next to § 62 on notice periods) or a transitional provision. Some are fair citations the question set does not list (see the limits below).
+
 ## Limits
 
 - Runs locally only: retrieval needs the ingested database, which takes about 90 minutes to build ([0006](../decisions/0006-evals-run-locally.md)). CI checks only that the question set is well formed.

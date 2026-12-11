@@ -11,6 +11,8 @@ Snapshot 2026-12-02: M1 code done. Six laws pinned and ingested (1,567 provision
 
 Snapshot 2026-12-03: M2 eval set and runner done (P-02). Retrieval baseline: hit@5 0.94, MRR@10 0.83, weaker on Slovak questions. The answer baseline waits for `.env` (O-02).
 
+Snapshot 2026-12-11: M1 and M2 done. Answer baseline on `gemini-3.5-flash-lite`: refusal accuracy 0.95, citation precision 0.84, recall 0.93. M3 in progress: hybrid search measured worse than vector and kept opt-in; next is a reranker over the vector top 20. No GitHub remote yet.
+
 ---
 
 ## Owner only
@@ -18,17 +20,14 @@ Snapshot 2026-12-03: M2 eval set and runner done (P-02). Retrieval baseline: hit
 | ID | Task | Notes |
 | --- | --- | --- |
 | O-01 | **Create the GitHub repository and push** | Added 2026-12-02. Public repo, e.g. `AkosKappel/paragraf`. Then check the first CI run. |
-| O-02 | **Create `.env` with `GOOGLE_API_KEY`** | Added 2026-12-02. Copy `.env.example`; the Google AI Studio key portfolio-assistant uses works. Copying it from portfolio-assistant's `.dev.vars` was blocked for the agent, so the owner does this. Then P-01's last check can run. |
 
 ## Next up
 
 | ID | Task | Priority | Status | Notes |
 | --- | --- | --- | --- | --- |
-| P-01 | **M1: ingest, vector search, CLI with citations** | P1 | 🚧 In progress | Added 2026-12-02. Done: pinned versions, ingest, search, `ask` with citation checks (unit-tested). **Left:** run `uv run --env-file .env paragraf ask` on a few questions once O-02 is done, including one the corpus cannot answer, and check that `google:gemini-3.8-flash` is on the free tier (else `PARAGRAF_MODEL=google:gemini-3.5-flash-lite`). Then mark M1 done. |
 | P-06 | **Faster ingest** | P2 | 📋 To do | Added 2026-12-02. The full run took 88 min at about 4 cores (3 to 4 s per §; long § dominate, 1,024-token limit, int8 bge-m3 large). Options: chunks per odsek (spec strategy 2, shorter inputs), `MAX_TOKENS` 512, length-sorted batches (tried on one law, all its § were long so no gain shown). Decide with M3, measure time and hit rate together. |
-| P-02 | **M2: eval set and baseline** | P1 | 🚧 In progress | Added 2026-12-02. 2026-12-03: 57 questions in `evals/questions.jsonl` (28 sk, 29 en, 10 unanswerable), `paragraf eval` with hit@1/5, MRR@10, refusal accuracy, citation precision and recall, per-language split ([evaluation](features/evaluation.md)). Runs locally, not in CI ([0006](decisions/0006-evals-run-locally.md)). Retrieval baseline 2026-12-03: hit@1 0.74, hit@5 0.94, MRR@10 0.83; Slovak questions lower than English (hit@5 0.87 / 1.00). The run takes about 1 minute and 1 GB RAM. **Left:** the answer baseline (`uv run --env-file .env paragraf eval --answers --label baseline`) after O-02, then mark M2 done. Faithfulness and latency move to M4. |
-| P-03 | **M3: better retrieval** | P2 | 📋 To do | Added 2026-12-02. Strategies 2 to 5 in the spec, one at a time, numbers for each. |
-| P-04 | **M4: API, MCP, tracing, Docker** | P2 | 📋 To do | Added 2026-12-02. FastAPI, FastMCP tools, OpenTelemetry to Langfuse Cloud, image to GHCR. |
+| P-03 | **M3: better retrieval** | P1 | 🚧 In progress | Added 2026-12-02. 2026-12-11: hybrid search (strategy 3) built and measured: worse (hit@1 0.57, MRR 0.72 against 0.74 and 0.83), kept as `--retrieval hybrid`, vector stays default ([0007](decisions/0007-hybrid-search-off-by-default.md), [search](features/search.md#why-it-is-not-the-default)). Scratch runs: BM25, prefix stemming and weighted fusion did not win either; vector recall@20 is already 1.00. **Next:** reranker over the vector top 20 (strategy 4): local `bge-reranker-v2-m3` (check CPU time per query and RAM) against a hosted or LLM reranker. Then chunks per odsek (strategy 2) with P-06. Strategy 5 (Slovak stemming) dropped for now: keyword search lost for reasons stemming does not fix. |
+| P-04 | **M4: API, MCP, tracing, Docker** | P2 | 📋 To do | Added 2026-12-02. FastAPI, FastMCP tools, OpenTelemetry to Langfuse Cloud, image to GHCR. 2026-12-11: add a fallback provider for 503 spells (e.g. Groq; needs `GROQ_API_KEY`) and faithfulness and latency metrics. |
 | P-05 | **M5: UI, demo, README** | P3 | 📋 To do | Added 2026-12-02. Answer next to the cited text, Turnstile and rate limit, `paragraf.akoskappel.dev`, infra docs. |
 
 ## Ideas
@@ -43,5 +42,8 @@ Snapshot 2026-12-03: M2 eval set and runner done (P-02). Retrieval baseline: hit
 
 | ID | Task | Status | Notes |
 | --- | --- | --- | --- |
+| P-02 | **M2: eval set and baseline** | ✅ Done | 2026-12-11. 57 questions (28 sk, 29 en, 10 unanswerable), `paragraf eval` with retrieval and answer metrics ([evaluation](features/evaluation.md)), runs locally ([0006](decisions/0006-evals-run-locally.md)). Retrieval baseline (2026-12-03): hit@1 0.74, hit@5 0.94, MRR@10 0.83. Answer baseline (2026-12-11, `gemini-3.5-flash-lite`): refusal accuracy 0.95, citation precision 0.84, recall 0.93; all 10 unanswerable questions refused. Gemini 3.8 Flash allows only 20 free requests a day, so Flash-Lite became the default ([0008](decisions/0008-flash-lite-as-default-model.md)). The eval runner retries 503 and per-minute 429 responses. Faithfulness and latency move to M4. |
+| P-01 | **M1: ingest, vector search, CLI with citations** | ✅ Done | 2026-12-11. First live `ask` (probation period) answered correctly from Labour Code § 45 with a working Slov-Lex link. `gemini-3.8-flash` works on the free tier, but on 2026-12-11 both it and `gemini-3.5-flash-lite` returned 503 "high demand" for a while; the CLI now prints a short hint instead of a traceback (also for a stopped database). |
+| O-02 | **Create `.env` with `GOOGLE_API_KEY`** | ✅ Done | 2026-12-11, by the owner. Only `GOOGLE_API_KEY`; no fallback provider key yet. |
 | P-07 | **Quoted § from amended laws** | ✅ Done | 2026-12-02. The Consumer Protection Act quoted 65 Civil Code § inside `citat` blocks, and search returned them as its own. The parser now skips § inside `citat`; test added. |
 | P-00 | **Spec and scaffold** | ✅ Done | 2026-12-02. `7760bde`. Licence checked: Act 185/2015 § 5 b) excludes law text from copyright; Slov-Lex robots.txt allows crawling. |

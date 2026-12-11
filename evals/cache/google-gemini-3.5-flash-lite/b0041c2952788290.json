@@ -1,0 +1,7 @@
+{
+  "supported": true,
+  "answer": "Predchádzajúca cena tovaru je najnižšia cena, za ktorú obchodník predával alebo poskytoval tovar v období 30 dní pred znížením ceny tovaru, alebo od začiatku predaja či poskytovania tovaru, ak toto obdobie bolo kratšie ako 30 dní [1]. Pri postupnom znižovaní ceny môže obchodník uviesť ako predchádzajúcu cenu tú, ktorá bola platná pred prvým znížením ceny [1]. Uvedené sa nevzťahuje na tovar podliehajúci rýchlemu zníženiu kvality alebo skaze [1].",
+  "sources": [
+    1
+  ]
+}
