@@ -23,7 +23,7 @@ uv only (`uv.lock`). Commands that call an LLM need `--env-file .env` (copy `.en
 | --- | --- |
 | `docker compose up -d` | PostgreSQL 18 with pgvector on `127.0.0.1:5438` |
 | `uv run paragraf ingest [108/2024 ...]` | Downloads the laws in `corpus.toml` (cached in `data/`), embeds them and replaces their rows. All laws take about 90 minutes; name only the ones that changed |
-| `uv run paragraf search "..." [--retrieval hybrid]` | Prints the top provisions (vector by default) |
+| `uv run --env-file .env paragraf search "..." [--retrieval vector\|hybrid]` | Prints the top provisions. The default `rerank` calls the LLM; `--retrieval vector` needs no key |
 | `uv run --env-file .env paragraf ask "..."` | Answer with citations |
 | `uv run paragraf eval --label <name> [--answers]` | Runs `evals/questions.jsonl`, writes `evals/results/<date>-<name>.md`. `--answers` calls the LLM (needs `--env-file .env`) |
 | `uv run pytest` | Unit tests (no database, network or model needed) |
@@ -36,7 +36,9 @@ uv only (`uv.lock`). Commands that call an LLM need `--env-file .env` (copy `.en
 | `src/paragraf/slovlex.py` | Slov-Lex specific: URLs and HTML parsing into provisions |
 | `src/paragraf/embed.py` | bge-m3 embeddings (int8 ONNX through fastembed) |
 | `src/paragraf/db.py` | Storing chunks, vector and keyword search |
-| `src/paragraf/retrieval.py` | Retrieval strategies (vector, hybrid with RRF) |
+| `src/paragraf/retrieval.py` | Retrieval strategies (vector, hybrid with RRF, rerank) |
+| `src/paragraf/rerank.py` | LLM reranking of the vector top 20 |
+| `src/paragraf/llm.py` | The one place that calls the hosted LLM |
 | `src/paragraf/ingest.py` | Corpus download, parse, embed, store |
 | `src/paragraf/answer.py` | The LLM call with structured output and citation checks |
 | `src/paragraf/evaluate.py` | Eval runner, metrics and report |

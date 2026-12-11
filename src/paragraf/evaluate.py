@@ -9,11 +9,12 @@ from datetime import date
 from pathlib import Path
 from statistics import mean
 
+from pydantic import BaseModel
 from pydantic_ai.exceptions import ModelRateLimitError, ModelUnavailableError
 
-from paragraf import db, retrieval
-from paragraf.answer import ModelAnswer, build_prompt, generate, model_name, resolve
+from paragraf import answer, db, rerank, retrieval
 from paragraf.embed import embed
+from paragraf.llm import complete, model_name
 
 QUESTIONS = Path("evals/questions.jsonl")
 RESULTS = Path("evals/results")
@@ -84,25 +85,29 @@ def answer_metrics(results: list[Result]) -> dict[str, float]:
     }
 
 
-def cached_generate(prompt: str) -> ModelAnswer:
-    """Model responses are cached by model and prompt, so reruns cost no quota."""
+def cached_complete[T: BaseModel](prompt: str, output_type: type[T], instructions: str) -> T:
+    """Model responses are cached by model and prompt, so reruns cost no quota. Each task's
+    prompt is distinct (answer and rerank prompts start differently), so the key needs no
+    task name, and the cache of earlier runs stays valid."""
     model = model_name()
     digest = hashlib.sha256(f"{model}\n{prompt}".encode()).hexdigest()[:16]
     path = CACHE / model.replace(":", "-").replace("/", "-") / f"{digest}.json"
     if path.exists():
-        return ModelAnswer.model_validate_json(path.read_text(encoding="utf-8"))
-    output = _generate_with_retries(prompt)
+        return output_type.model_validate_json(path.read_text(encoding="utf-8"))
+    output = _complete_with_retries(prompt, output_type, instructions)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(output.model_dump_json(indent=2) + "\n", encoding="utf-8")
     return output
 
 
-def _generate_with_retries(prompt: str, attempts: int = 5) -> ModelAnswer:
+def _complete_with_retries[T: BaseModel](
+    prompt: str, output_type: type[T], instructions: str, attempts: int = 5
+) -> T:
     """Free tiers answer 503 or 429 in bursts. Waits 15, 30, 60 and 120 s between tries;
     the last failure propagates, and cached answers make the next run resume."""
     for attempt in range(attempts):
         try:
-            return generate(prompt)
+            return complete(prompt, output_type, instructions)
         except ModelUnavailableError, ModelRateLimitError:
             if attempt == attempts - 1:
                 raise
@@ -119,9 +124,13 @@ def run(
     """Evaluate retrieval, and answers too when `answer_k` is given; return the report path."""
     questions = load_questions()
     vectors = embed(q.question for q in questions)
+
+    def reranker(question: str, hits: list[db.Hit]) -> list[db.Hit]:
+        return rerank.rerank(question, hits, law_names, cached_complete)
+
     with db.connect() as conn:
         all_hits = [
-            retrieval.retrieve(conn, q.question, v, K, strategy)
+            retrieval.retrieve(conn, q.question, v, K, strategy, reranker)
             for q, v in zip(questions, vectors, strict=True)
         ]
 
@@ -130,7 +139,7 @@ def run(
         result = Result(q, rank(q.expected, [key(h) for h in hits]))
         if answer_k:
             top = hits[:answer_k]
-            reply = resolve(cached_generate(build_prompt(q.question, top, law_names)), top)
+            reply = answer.answer(q.question, top, law_names, cached_complete)
             cited = frozenset(key(h) for h in reply.citations)
             result = Result(q, result.rank, bool(reply.text), cited)
         results.append(result)

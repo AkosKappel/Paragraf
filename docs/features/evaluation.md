@@ -34,8 +34,13 @@ Retrieval on the 47 answerable questions. Each run's full report is in `evals/re
 | --- | --- | --- | --- | --- | --- |
 | [2026-12-03 baseline](../../evals/results/2026-12-03-baseline.md) | Vector, one chunk per § | 0.74 | 0.94 | 0.83 | 0.87 / 1.00 |
 | [2026-12-11 hybrid](../../evals/results/2026-12-11-hybrid.md) | Vector + keyword (`ts_rank`), RRF | 0.57 | 0.94 | 0.72 | 0.91 / 0.96 |
+| [2026-12-11 rerank](../../evals/results/2026-12-11-rerank.md) | Vector top 20, reranked by the LLM | **0.98** | **1.00** | **0.99** | 1.00 / 1.00 |
 
 Hybrid search did worse, mostly on English questions, where keyword search matches nothing. Why, and the variants tried, are in [search](search.md#why-it-is-not-the-default).
+
+The LLM reranker fixed every ranking problem of the baseline, including the two Slovak questions vector search missed in its top 10. The one question not ranked first is `cc-05`, at 2nd ([0009](../decisions/0009-llm-reranker-by-default.md)).
+
+**The set is now near its ceiling.** Its questions were written from the text of each expected provision, so they paraphrase it closely, which suits an LLM judging relevance. Real questions use everyday words, span several §, or nearly match the wrong §. Harder questions come before the next retrieval change.
 
 Slovak questions score lower than English ones, which is unexpected for a Slovak corpus. Two Slovak questions miss the top 10: `tl-06` (notifying a new establishment, a sentence deep inside the long § 17 of the Trade Licensing Act) and `ca-04` (a private copy, § 42 of the Copyright Act, one short sentence). `cc-07` (repair within 30 days) ranks 8th, inside the long § 623 of the Civil Code. Long § point to chunks per odsek (strategy 2); the short § 42 miss points to keyword search (strategy 3).
 
@@ -44,9 +49,10 @@ Answers on all 57 questions, from the top 8 provisions:
 | Run | Retrieval | Model | Refusal accuracy | Citation precision | Citation recall |
 | --- | --- | --- | --- | --- | --- |
 | [2026-12-11 baseline](../../evals/results/2026-12-11-baseline.md) | Vector | `gemini-3.5-flash-lite` | 0.95 | 0.84 | 0.93 |
+| [2026-12-11 rerank](../../evals/results/2026-12-11-rerank.md) | Rerank | `gemini-3.5-flash-lite` | **1.00** | 0.85 | **0.99** |
 
-- **All 10 unanswerable questions were refused**: no invented answers.
-- **Three answerable questions were refused.** `tl-06` and `ca-04` are the two retrieval misses, where refusing was the honest answer. `ca-05` is a model miss: the right § ranked 3rd.
+- **All 10 unanswerable questions were refused** in both runs: no invented answers.
+- **Baseline: three answerable questions were refused.** `tl-06` and `ca-04` are the two retrieval misses, where refusing was the honest answer. `ca-05` is a model miss: the right § ranked 3rd. With reranking all three are answered and cited correctly.
 - **Precision is lowered by extra citations**, mostly a neighbouring § (§ 63 next to § 62 on notice periods) or a transitional provision. Some are fair citations the question set does not list (see the limits below).
 
 ## Limits

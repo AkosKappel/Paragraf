@@ -9,7 +9,8 @@ services:
     ports:
       - "127.0.0.1:5438:5432"
     volumes:
-      - ./db/schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
+      # The folder, not the file: a bind-mounted file goes stale when an editor replaces it.
+      - ./db:/docker-entrypoint-initdb.d:ro
       - db-data:/var/lib/postgresql
 
 volumes:

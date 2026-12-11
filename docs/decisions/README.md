@@ -12,5 +12,6 @@ One file per decision that shapes the project, numbered in the order they were m
 | [0006](0006-evals-run-locally.md) | Evaluation runs locally, not in CI | Accepted |
 | [0007](0007-hybrid-search-off-by-default.md) | Hybrid search stays available but off by default | Accepted |
 | [0008](0008-flash-lite-as-default-model.md) | Gemini 3.5 Flash-Lite as the default model | Accepted |
+| [0009](0009-llm-reranker-by-default.md) | An LLM reranks the vector top 20, by default | Accepted |
 
 New decisions use [_template.md](_template.md).

@@ -1,0 +1,8 @@
+{
+  "supported": true,
+  "answer": "Sadzba dane pre fyzickú osobu je:\n1. zo základu dane zisteného podľa § 4 ods. 1 písm. a):\n- 19 % z tej časti základu dane, ktorá nepresiahne 154,8-násobok sumy platného životného minima vrátane,\n- 25 % z časti základu dane presahujúcej 154,8-násobok a nepresahujúcej 212,4-násobok sumy platného životného minima vrátane,\n- 30 % z časti základu dane presahujúcej 212,4-násobok a nepresahujúcej 264-násobok sumy platného životného minima vrátane,\n- 35 % z časti základu dane presahujúcej 264-násobok sumy platného životného minima.\n2. 15 % zo základu dane zisteného podľa § 4 ods. 1 písm. b) zníženého o daňovú stratu pre daňovníka s príjmami podľa § 6 ods. 1 a 2 neprevyšującymi 100 000 eur.\n3. zo základu dane zisteného podľa § 4 ods. 1 písm. b) zníženého o daňovú stratu pre daňovníka s príjmami podľa § 6 ods. 1 a 2 prevyšującymi 100 000 eur:\n- 19 % (do 154,8-násobku životného minima),\n- 25 % (nad 154,8-násobok do 212,4-násobku),\n- 30 % (nad 212,4-násobok do 264-násobku),\n- 35 % (nad 264-násobok sumy platného životného minima).\n4. 19 % z osobitného základu dane podľa § 7.\n5. 7 % z osobitného základu dane podľa § 51e ods. 3 písm. a).\n6. 35 % z osobitného základu dane podľa § 51e ods. 3 písm. b).\n7. 13 % z osobitného základu dane podľa § 51ea ods. 2.\nOkrem toho zdaniteľný príjem zo závislej činnosti vybraného ústavného činiteľa podlieha osobitnej sadzbe dane vo výške 10 %.",
+  "sources": [
+    1,
+    2
+  ]
+}

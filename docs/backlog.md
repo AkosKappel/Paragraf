@@ -11,7 +11,7 @@ Snapshot 2026-12-02: M1 code done. Six laws pinned and ingested (1,567 provision
 
 Snapshot 2026-12-03: M2 eval set and runner done (P-02). Retrieval baseline: hit@5 0.94, MRR@10 0.83, weaker on Slovak questions. The answer baseline waits for `.env` (O-02).
 
-Snapshot 2026-12-11: M1 and M2 done. Answer baseline on `gemini-3.5-flash-lite`: refusal accuracy 0.95, citation precision 0.84, recall 0.93. M3 in progress: hybrid search measured worse than vector and kept opt-in; next is a reranker over the vector top 20. No GitHub remote yet.
+Snapshot 2026-12-11: M1 and M2 done. M3: hybrid search measured worse and kept opt-in; an LLM reranker over the vector top 20 is the default (hit@1 0.98, refusal accuracy 1.00, citation recall 0.99 on `gemini-3.5-flash-lite`). The eval set is near its ceiling, so harder questions (P-08) come next. No GitHub remote yet.
 
 ---
 
@@ -26,8 +26,9 @@ Snapshot 2026-12-11: M1 and M2 done. Answer baseline on `gemini-3.5-flash-lite`:
 | ID | Task | Priority | Status | Notes |
 | --- | --- | --- | --- | --- |
 | P-06 | **Faster ingest** | P2 | 📋 To do | Added 2026-12-02. The full run took 88 min at about 4 cores (3 to 4 s per §; long § dominate, 1,024-token limit, int8 bge-m3 large). Options: chunks per odsek (spec strategy 2, shorter inputs), `MAX_TOKENS` 512, length-sorted batches (tried on one law, all its § were long so no gain shown). Decide with M3, measure time and hit rate together. |
-| P-03 | **M3: better retrieval** | P1 | 🚧 In progress | Added 2026-12-02. 2026-12-11: hybrid search (strategy 3) built and measured: worse (hit@1 0.57, MRR 0.72 against 0.74 and 0.83), kept as `--retrieval hybrid`, vector stays default ([0007](decisions/0007-hybrid-search-off-by-default.md), [search](features/search.md#why-it-is-not-the-default)). Scratch runs: BM25, prefix stemming and weighted fusion did not win either; vector recall@20 is already 1.00. **Next:** reranker over the vector top 20 (strategy 4): local `bge-reranker-v2-m3` (check CPU time per query and RAM) against a hosted or LLM reranker. Then chunks per odsek (strategy 2) with P-06. Strategy 5 (Slovak stemming) dropped for now: keyword search lost for reasons stemming does not fix. |
-| P-04 | **M4: API, MCP, tracing, Docker** | P2 | 📋 To do | Added 2026-12-02. FastAPI, FastMCP tools, OpenTelemetry to Langfuse Cloud, image to GHCR. 2026-12-11: add a fallback provider for 503 spells (e.g. Groq; needs `GROQ_API_KEY`) and faithfulness and latency metrics. |
+| P-03 | **M3: better retrieval** | P1 | 🚧 In progress | Added 2026-12-02. 2026-12-11: hybrid search measured worse, kept opt-in ([0007](decisions/0007-hybrid-search-off-by-default.md)). LLM reranker over the vector top 20 is the new default: hit@1 0.74 → 0.98, MRR 0.83 → 0.99, refusal accuracy 0.95 → 1.00, citation recall 0.93 → 0.99, at one more Flash-Lite call (about 13k tokens, 2 to 5 s) per question ([0009](decisions/0009-llm-reranker-by-default.md)). The local cross-encoder `bge-reranker-v2-m3` took 145 to 200 s per question on the CPU, rejected. **Next:** P-08 first, since the eval is near its ceiling; then compare answering from the vector top 20 without reranking (the cheaper alternative), and chunks per odsek with P-06 only if harder questions show a need. |
+| P-08 | **Harder eval questions** | P1 | 📋 To do | Added 2026-12-11. With rerank the set scores near 1.00, so it can no longer tell changes apart. Add about 20 to 30: everyday wording that does not paraphrase the §, answers spread over two or more §, near misses (the right topic in the wrong law), and questions naming a § directly. Owner reviews them. Then re-run vector and rerank to see the real gap. |
+| P-04 | **M4: API, MCP, tracing, Docker** | P2 | 📋 To do | Added 2026-12-02. FastAPI, FastMCP tools, OpenTelemetry to Langfuse Cloud, image to GHCR. 2026-12-11: add a fallback provider for 503 spells (e.g. Groq; needs `GROQ_API_KEY`), fall back to vector order when the reranker fails, and faithfulness and latency metrics. |
 | P-05 | **M5: UI, demo, README** | P3 | 📋 To do | Added 2026-12-02. Answer next to the cited text, Turnstile and rate limit, `paragraf.akoskappel.dev`, infra docs. |
 
 ## Ideas

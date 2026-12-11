@@ -1,14 +1,11 @@
 """Answer a question from retrieved provisions, citing them by number (docs/decisions/0005)."""
 
-import os
 from dataclasses import dataclass
 
 from pydantic import BaseModel, Field
-from pydantic_ai import Agent
 
 from paragraf.db import Hit
-
-DEFAULT_MODEL = "google:gemini-3.5-flash-lite"
+from paragraf.llm import Complete
 
 INSTRUCTIONS = """\
 You answer questions about Slovak law using only the numbered sources given with the question.
@@ -47,20 +44,12 @@ def resolve(output: ModelAnswer, hits: list[Hit]) -> Answer:
     return Answer(output.answer.strip(), [hits[n - 1] for n in cited])
 
 
-def model_name() -> str:
-    return os.environ.get("PARAGRAF_MODEL", DEFAULT_MODEL)
-
-
 def build_prompt(question: str, hits: list[Hit], law_names: dict[str, str]) -> str:
     return f"Sources:\n\n{format_sources(hits, law_names)}\n\nQuestion: {question}"
 
 
-def generate(prompt: str) -> ModelAnswer:
-    agent = Agent(model_name(), output_type=ModelAnswer, instructions=INSTRUCTIONS)
-    return agent.run_sync(prompt).output
-
-
-def answer(question: str, hits: list[Hit], law_names: dict[str, str]) -> Answer:
+def answer(question: str, hits: list[Hit], law_names: dict[str, str], complete: Complete) -> Answer:
     if not hits:
         return Answer("", [])
-    return resolve(generate(build_prompt(question, hits, law_names)), hits)
+    prompt = build_prompt(question, hits, law_names)
+    return resolve(complete(prompt, ModelAnswer, INSTRUCTIONS), hits)

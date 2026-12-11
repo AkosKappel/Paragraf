@@ -1,5 +1,6 @@
 """Retrieval strategies (docs/features/search.md). Evaluation decides the default."""
 
+from collections.abc import Callable
 from typing import Literal
 
 import numpy as np
@@ -7,11 +8,16 @@ import psycopg
 
 from paragraf import db
 
-Strategy = Literal["vector", "hybrid"]
-STRATEGIES: tuple[Strategy, ...] = ("vector", "hybrid")
-DEFAULT: Strategy = "vector"
+Strategy = Literal["vector", "hybrid", "rerank"]
+STRATEGIES: tuple[Strategy, ...] = ("vector", "hybrid", "rerank")
+DEFAULT: Strategy = "rerank"
+
+# (question, candidates) -> the same candidates, best first
+Reranker = Callable[[str, list[db.Hit]], list[db.Hit]]
 
 CANDIDATES = 50  # taken from each list before fusing
+# Vector search has every expected § in its top 20 on the eval set (recall@20 1.00).
+RERANK_CANDIDATES = 20
 RRF_K = 60  # the usual constant from the RRF paper; damps the weight of top ranks
 
 
@@ -31,10 +37,20 @@ def rrf(rankings: list[list[db.Hit]], k: int) -> list[db.Hit]:
 
 
 def retrieve(
-    conn: psycopg.Connection, question: str, vector: np.ndarray, k: int, strategy: Strategy
+    conn: psycopg.Connection,
+    question: str,
+    vector: np.ndarray,
+    k: int,
+    strategy: Strategy,
+    reranker: Reranker | None = None,
 ) -> list[db.Hit]:
     if strategy == "vector":
         return db.vector_search(conn, vector, k)
+    if strategy == "rerank":
+        if reranker is None:
+            raise ValueError("the rerank strategy needs a reranker")
+        candidates = db.vector_search(conn, vector, max(k, RERANK_CANDIDATES))
+        return reranker(question, candidates)[:k]
     return rrf(
         [
             db.vector_search(conn, vector, CANDIDATES),

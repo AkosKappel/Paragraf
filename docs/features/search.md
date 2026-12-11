@@ -1,15 +1,34 @@
 # Search
 
-`paragraf search "question" [-k 8] [--retrieval vector|hybrid]` prints the provisions closest to a question with their score. `paragraf ask` and `paragraf eval` take the same `--retrieval` option. The default is `vector`, the strategy with the best eval numbers ([0007](../decisions/0007-hybrid-search-off-by-default.md)).
+`paragraf search "question" [-k 8] [--retrieval rerank|vector|hybrid]` prints the provisions found for a question, best first, with their cosine similarity. `paragraf ask` and `paragraf eval` take the same `--retrieval` option. The default is `rerank`, the strategy with the best eval numbers ([0009](../decisions/0009-llm-reranker-by-default.md)). It calls the LLM, so it needs `--env-file .env`; `--retrieval vector` works without a key.
 
-## Vector (default)
+| Strategy | hit@1 | hit@5 | MRR@10 | LLM calls |
+| --- | --- | --- | --- | --- |
+| `rerank` (default) | 0.98 | 1.00 | 0.99 | 1 |
+| `vector` | 0.74 | 0.94 | 0.83 | 0 |
+| `hybrid` | 0.57 | 0.94 | 0.72 | 0 |
+
+## Vector
 
 1. The question is embedded with bge-m3, the same model as the corpus ([0003](../decisions/0003-local-bge-m3-no-local-llm.md)). bge-m3 needs no query prefix.
 2. PostgreSQL returns the `k` nearest chunks by cosine distance (`embedding <=> query`), with an exact scan and no index ([0002](../decisions/0002-postgres-with-pgvector.md)).
 
 Questions in English find Slovak provisions because bge-m3 maps both languages into the same space.
 
-## Hybrid (opt-in)
+## Rerank (default)
+
+1. **Candidates:** the vector top 20. On the eval set every expected § is among them (recall@20 1.00), so the problem left is their order.
+2. **Ranking:** one LLM call gets the question and the 20 numbered candidates (law, § label, heading, full text) and returns a `Ranking`: the numbers of the helpful sources, most useful first (`rerank.py`).
+3. **Reorder:** `rerank.reorder` puts the ranked sources first and the rest after them in vector order. Unknown or repeated numbers are ignored, so a sloppy ranking never drops a candidate.
+4. The top `k` go on to the answer step, which therefore costs two LLM calls per question.
+
+A rerank prompt averages about 13,000 tokens (46,000 characters; at most about 40,000 tokens when long § such as the Income Tax Act's come up), and the call takes 2 to 5 seconds on `gemini-3.5-flash-lite`.
+
+### Why not a local cross-encoder
+
+`bge-reranker-v2-m3` (int8 ONNX through fastembed, 570 MB) was the first choice: it is built for bge-m3 and needs no API. On this CPU it took 145 to 200 seconds to score the 20 candidates of a single question (2026-12-11), because every pair is a question plus a long § through a model the size of bge-m3. That rules it out for the demo and for eval runs on the shared home server. Its order on the test question was right, so the problem is speed, not quality.
+
+## Hybrid
 
 1. **Vector:** the top 50 as above.
 2. **Keyword:** the top 50 by Postgres full-text search. The `chunks.tsv` column holds the § label, heading and text through the `simple` configuration on accent-free text (`immutable_unaccent`), with a GIN index. The question goes through the same pipeline and its words are OR-ed, ranked by `ts_rank` normalised by length.
@@ -32,3 +51,6 @@ On the eval set (2026-12-11), hybrid lowers hit@1 from 0.74 to 0.57 and MRR from
 - No exact lookup: "§ 62 Zákonníka práce" is searched by meaning, not resolved to that §. A direct lookup tool comes with the MCP server (M4).
 - Scores from the int8 model sit in a narrow band (about 0.3 for unrelated and 0.7 for close text), so a fixed score threshold is not a reliable "nothing relevant" signal. The answer step decides that.
 - The first call loads the model, which takes a few seconds.
+- Rerank depends on the LLM: a 503 or an exhausted quota fails the search, and it doubles the free-tier requests per question. A fallback to vector order when the reranker fails comes with the API (M4).
+- Rerank only reorders the vector top 20. A § that vector search ranks below 20 cannot be found.
+- The near-perfect rerank numbers come from a small question set written from each provision's text (see [evaluation](evaluation.md)).

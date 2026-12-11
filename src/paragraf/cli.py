@@ -4,21 +4,27 @@ import argparse
 import sys
 
 import psycopg
-from pydantic_ai.exceptions import ModelAPIError
+from pydantic_ai.exceptions import ModelAPIError, UserError
 
-from paragraf import db, evaluate, retrieval
+from paragraf import db, evaluate, rerank, retrieval
 from paragraf.answer import answer
 from paragraf.embed import embed
 from paragraf.ingest import ingest, law_names, load_corpus
+from paragraf.llm import complete
 from paragraf.slovlex import version_url
 
 TOP_K = 8
 
 
-def retrieve(question: str, k: int, strategy: retrieval.Strategy) -> list[db.Hit]:
+def retrieve(
+    question: str, k: int, strategy: retrieval.Strategy, names: dict[str, str]
+) -> list[db.Hit]:
+    def reranker(question: str, hits: list[db.Hit]) -> list[db.Hit]:
+        return rerank.rerank(question, hits, names, complete)
+
     [vector] = embed([question])
     with db.connect() as conn:
-        return retrieval.retrieve(conn, question, vector, k, strategy)
+        return retrieval.retrieve(conn, question, vector, k, strategy, reranker)
 
 
 def source_link(hit: db.Hit) -> str:
@@ -30,6 +36,8 @@ def main() -> None:
         run()
     except psycopg.OperationalError as error:
         sys.exit(f"Cannot reach the database ({error}).\nStart it with: docker compose up -d")
+    except UserError as error:
+        sys.exit(f"{error}\nCommands that call the model need: uv run --env-file .env paragraf ...")
     except ModelAPIError as error:
         sys.exit(
             f"The model failed: {error}\n"
@@ -70,14 +78,14 @@ def run() -> None:
         ingest([law for law in corpus if not args.laws or law.number in args.laws])
         return
 
-    hits = retrieve(args.question, args.k, args.retrieval)
     names = law_names()
+    hits = retrieve(args.question, args.k, args.retrieval, names)
     if args.command == "search":
         for hit in hits:
             print(f"{hit.score:.3f}  {names[hit.chunk.law]} {hit.chunk.label} {hit.chunk.heading}")
         return
 
-    result = answer(args.question, hits, names)
+    result = answer(args.question, hits, names, complete)
     if not result.text:
         print("The sources in the corpus do not answer this question.")
         return

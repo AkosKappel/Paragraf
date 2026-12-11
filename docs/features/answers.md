@@ -4,7 +4,7 @@
 
 ## How it works
 
-1. Retrieve the top `k` provisions ([search](search.md)).
+1. Retrieve the top `k` provisions ([search](search.md)); by default the LLM reranks the vector top 20 first, so a question costs two LLM calls.
 2. Number them `[1]` to `[k]` in the prompt, each with the law's name and number, the § label, its heading and its text.
 3. A Pydantic AI agent returns a validated `ModelAnswer`: `supported`, `answer` with inline `[n]` markers, and `sources` as numbers ([0005](../decisions/0005-citations-by-source-number.md)).
 4. `resolve` drops source numbers that were not in the prompt. If `supported` is false, the answer is empty, or no valid source is left, the reply is "not found".
