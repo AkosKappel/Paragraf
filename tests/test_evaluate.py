@@ -57,3 +57,5 @@ def test_question_set_is_well_formed():
     assert len({q.id for q in questions}) == len(questions)
     assert all(q.lang in ("sk", "en") for q in questions)
     assert all(bool(q.expected) == q.answerable for q in questions)
+    kinds = {"paraphrase", "everyday", "multi", "near-miss", "by-number"}
+    assert all(q.kind in kinds for q in questions)

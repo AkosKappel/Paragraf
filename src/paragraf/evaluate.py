@@ -31,6 +31,8 @@ class Question:
     question: str
     expected: frozenset[Key]
     answerable: bool
+    # paraphrase (written from the § text), everyday, multi, near-miss or by-number
+    kind: str = "paraphrase"
 
 
 @dataclass(frozen=True)
@@ -46,7 +48,16 @@ def load_questions(path: Path = QUESTIONS) -> list[Question]:
     for line in path.read_text(encoding="utf-8").splitlines():
         q = json.loads(line)
         expected = frozenset((e["law"], e["anchor"]) for e in q["expected"])
-        questions.append(Question(q["id"], q["lang"], q["question"], expected, q["answerable"]))
+        questions.append(
+            Question(
+                q["id"],
+                q["lang"],
+                q["question"],
+                expected,
+                q["answerable"],
+                q.get("kind", "paraphrase"),
+            )
+        )
     return questions
 
 
@@ -161,6 +172,12 @@ def report(
     groups = {"all": results} | {
         lang: [r for r in results if r.question.lang == lang] for lang in ("sk", "en")
     }
+    # Unanswerable questions alone give no retrieval or recall numbers, so a kind
+    # becomes a column only if it has an answerable question.
+    for kind in dict.fromkeys(r.question.kind for r in results):
+        members = [r for r in results if r.question.kind == kind]
+        if any(r.question.answerable for r in members):
+            groups[kind] = members
     n_answerable = sum(r.question.answerable for r in results)
     lines = [
         f"# Eval run: {label}",
@@ -179,14 +196,15 @@ def report(
         "",
         "## Per question",
         "",
-        "| Question | Lang | Rank | Answered | Cited |",
-        "| --- | --- | --- | --- | --- |",
+        "| Question | Lang | Kind | Rank | Answered | Cited |",
+        "| --- | --- | --- | --- | --- | --- |",
     ]
     for r in results:
+        q = r.question
         answered = "" if r.answered is None else ("yes" if r.answered else "no")
         cited = ", ".join(f"{law} {anchor}" for law, anchor in sorted(r.cited))
-        expected = "n/a" if not r.question.answerable else (r.rank or f">{K}")
-        lines.append(f"| {r.question.id} | {r.question.lang} | {expected} | {answered} | {cited} |")
+        expected = "n/a" if not q.answerable else (r.rank or f">{K}")
+        lines.append(f"| {q.id} | {q.lang} | {q.kind} | {expected} | {answered} | {cited} |")
     return "\n".join(lines) + "\n"
 
 

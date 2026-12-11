@@ -4,13 +4,23 @@
 
 ## Question set
 
-57 hand-written questions: 28 in Slovak, 29 in English, 47 answerable and 10 that the corpus cannot answer. Every answerable question was written from the text of its expected provision, not from what search returns, and spread over all six laws. Each line names the expected provisions as `(law, anchor)` pairs:
+82 hand-written questions: 40 in Slovak, 42 in English, 68 answerable and 14 that the corpus cannot answer. Every expected provision was chosen by reading the law text, not from what search returns. Each question has a `kind`:
+
+| Kind | Questions | What it tests |
+| --- | --- | --- |
+| `paraphrase` | 57 (10 unanswerable) | The first set (2026-12-03): written from the text of the expected §, spread over all six laws |
+| `everyday` | 10 | How people ask, in words the law does not use ("my boss wants me to work on Christmas Day") |
+| `multi` | 6 | Answers that need two provisions (notice period and severance pay) |
+| `near-miss` | 5 (4 unanswerable) | Sounds like another law: maternity benefit, child allowance, patents, alimony are not in the corpus; camera monitoring at work sounds like data protection but is in the Labour Code |
+| `by-number` | 4 | A provision named by its number ("Čo upravuje § 52 Zákonníka práce?") |
+
+The last four kinds were added on 2026-12-11, when the reranker brought the first set near its ceiling. Each line names the expected provisions as `(law, anchor)` pairs:
 
 ```json
-{"id": "lc-01", "lang": "en", "question": "...", "expected": [{"law": "311/2001", "anchor": "paragraf-45"}], "answerable": true}
+{"id": "ev-01", "lang": "en", "kind": "everyday", "question": "...", "expected": [{"law": "311/2001", "anchor": "paragraf-122"}], "answerable": true}
 ```
 
-Ids are prefixed by law (`lc` Labour Code, `cc` Civil Code, `tl` Trade Licensing Act, `cp` Consumer Protection Act, `ca` Copyright Act, `it` Income Tax Act) and `na` for unanswerable. The unanswerable ones are about laws outside the corpus (traffic, VAT, criminal, family, data protection, building, trademarks). `na-06` asks for the minimum wage amount: the Labour Code mentions the minimum wage many times but never states the amount, so it tests the near miss.
+`kind` defaults to `paraphrase`. Reports add a column per kind that has answerable questions. Ids of the first set are prefixed by law (`lc` Labour Code, `cc` Civil Code, `tl` Trade Licensing Act, `cp` Consumer Protection Act, `ca` Copyright Act, `it` Income Tax Act) and `na` for unanswerable; the later ones by kind (`ev`, `mp`, `nm`, `dr`). The unanswerable ones are about laws outside the corpus (traffic, VAT, criminal, family, data protection, building, trademarks). `na-06` asks for the minimum wage amount: the Labour Code mentions the minimum wage many times but never states the amount, so it tests the near miss.
 
 ## Metrics
 
@@ -28,21 +38,17 @@ The answer step gets the same top 8 as `paragraf ask`. Model responses are cache
 
 ## Results
 
-Retrieval on the 47 answerable questions. Each run's full report is in `evals/results/`.
+Each run's full report is in `evals/results/`.
+
+### The first set (57 questions)
+
+Retrieval on the 47 answerable questions:
 
 | Run | Strategy | hit@1 | hit@5 | MRR@10 | hit@5 sk / en |
 | --- | --- | --- | --- | --- | --- |
 | [2026-12-03 baseline](../../evals/results/2026-12-03-baseline.md) | Vector, one chunk per § | 0.74 | 0.94 | 0.83 | 0.87 / 1.00 |
 | [2026-12-11 hybrid](../../evals/results/2026-12-11-hybrid.md) | Vector + keyword (`ts_rank`), RRF | 0.57 | 0.94 | 0.72 | 0.91 / 0.96 |
 | [2026-12-11 rerank](../../evals/results/2026-12-11-rerank.md) | Vector top 20, reranked by the LLM | **0.98** | **1.00** | **0.99** | 1.00 / 1.00 |
-
-Hybrid search did worse, mostly on English questions, where keyword search matches nothing. Why, and the variants tried, are in [search](search.md#why-it-is-not-the-default).
-
-The LLM reranker fixed every ranking problem of the baseline, including the two Slovak questions vector search missed in its top 10. The one question not ranked first is `cc-05`, at 2nd ([0009](../decisions/0009-llm-reranker-by-default.md)).
-
-**The set is now near its ceiling.** Its questions were written from the text of each expected provision, so they paraphrase it closely, which suits an LLM judging relevance. Real questions use everyday words, span several §, or nearly match the wrong §. Harder questions come before the next retrieval change.
-
-Slovak questions score lower than English ones, which is unexpected for a Slovak corpus. Two Slovak questions miss the top 10: `tl-06` (notifying a new establishment, a sentence deep inside the long § 17 of the Trade Licensing Act) and `ca-04` (a private copy, § 42 of the Copyright Act, one short sentence). `cc-07` (repair within 30 days) ranks 8th, inside the long § 623 of the Civil Code. Long § point to chunks per odsek (strategy 2); the short § 42 miss points to keyword search (strategy 3).
 
 Answers on all 57 questions, from the top 8 provisions:
 
@@ -51,9 +57,28 @@ Answers on all 57 questions, from the top 8 provisions:
 | [2026-12-11 baseline](../../evals/results/2026-12-11-baseline.md) | Vector | `gemini-3.5-flash-lite` | 0.95 | 0.84 | 0.93 |
 | [2026-12-11 rerank](../../evals/results/2026-12-11-rerank.md) | Rerank | `gemini-3.5-flash-lite` | **1.00** | 0.85 | **0.99** |
 
+- **Hybrid search did worse**, mostly on English questions, where keyword search matches nothing ([search](search.md#why-it-is-not-the-default)).
+- **The baseline's Slovak misses:** `tl-06` (a sentence deep inside the long § 17 of the Trade Licensing Act) and `ca-04` (the short § 42 of the Copyright Act) missed the top 10, and both were refused, the honest answer. `ca-05` was a model miss: the right § ranked 3rd. The reranker fixed all three; the one question it does not rank first is `cc-05`, at 2nd ([0009](../decisions/0009-llm-reranker-by-default.md)).
 - **All 10 unanswerable questions were refused** in both runs: no invented answers.
-- **Baseline: three answerable questions were refused.** `tl-06` and `ca-04` are the two retrieval misses, where refusing was the honest answer. `ca-05` is a model miss: the right § ranked 3rd. With reranking all three are answered and cited correctly.
 - **Precision is lowered by extra citations**, mostly a neighbouring § (§ 63 next to § 62 on notice periods) or a transitional provision. Some are fair citations the question set does not list (see the limits below).
+- **The set reached its ceiling** with the reranker: its questions paraphrase the text of their §, which suits an LLM judging relevance. That is why the harder kinds were added.
+
+### All 82 questions, by kind
+
+Retrieval (68 answerable):
+
+| Run | Strategy | all | paraphrase | everyday | multi | near-miss | by-number |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| [2026-12-11 vector-hard](../../evals/results/2026-12-11-vector-hard.md) | Vector, hit@1 / hit@5 | 0.66 / 0.88 | 0.74 / 0.94 | **0.20 / 0.50** | 0.83 / 1.00 | 0.00 / 1.00 | 0.75 / 1.00 |
+| [2026-12-11 rerank-hard](../../evals/results/2026-12-11-rerank-hard.md) | Rerank, hit@1 / hit@5 | 0.94 / 0.97 | 0.98 / 1.00 | **0.70 / 0.80** | 1.00 / 1.00 | 1.00 / 1.00 | 1.00 / 1.00 |
+
+Answers with rerank: refusal accuracy 0.98, citation precision 0.85, recall 0.96; on everyday questions 0.80, 0.80 and 0.80.
+
+- **Everyday wording is the weak spot.** Vector search ranks the right § first for 2 of 10 everyday questions. The reranker lifts that to 7, but cannot help when the § is not among the 20 candidates: `ev-05` (a found wallet, Civil Code § 135, 22nd) and `ev-07` (an unpaid loan from five years ago: limitation periods, § 100 and § 101, not in the top 50). The question says "friend" and "lent", the law says "premlčanie"; nothing in the embedding bridges that. Both were refused rather than answered wrongly.
+- **Multi-provision questions** are found, but the answer sometimes cites only one of the two: `mp-05` (tax-free allowance and tax rate) cited § 11 and § 35, not § 15.
+- **Near misses work:** all four questions about laws outside the corpus were refused, and the camera question found Labour Code § 13.
+- **By-number questions** work even with vector search alone, because the § label is part of the embedded text, and the reranker ranks all four first.
+- **Next:** more candidates (50 would reach `ev-05`) or rewriting the question into legal terms before searching (needed for `ev-07`).
 
 ## Limits
 

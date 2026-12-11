@@ -53,4 +53,4 @@ On the eval set (2026-12-11), hybrid lowers hit@1 from 0.74 to 0.57 and MRR from
 - The first call loads the model, which takes a few seconds.
 - Rerank depends on the LLM: a 503 or an exhausted quota fails the search, and it doubles the free-tier requests per question. A fallback to vector order when the reranker fails comes with the API (M4).
 - Rerank only reorders the vector top 20. A § that vector search ranks below 20 cannot be found.
-- The near-perfect rerank numbers come from a small question set written from each provision's text (see [evaluation](evaluation.md)).
+- Everyday wording is the weak spot: with rerank, 7 of 10 everyday questions get the right § first, and the misses are § that vector search does not put in the top 20 ([evaluation](evaluation.md#all-82-questions-by-kind)).

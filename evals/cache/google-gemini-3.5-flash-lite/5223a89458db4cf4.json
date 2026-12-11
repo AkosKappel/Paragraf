@@ -1,0 +1,9 @@
+{
+  "supported": true,
+  "answer": "Základ dane zamestnanca sa znižuje o nezdaniteľnú časť základu dane ročne na daňovníka [1, 12]. Táto nezdaniteľná časť je vo výške 21,0-násobku platného životného minima, ak základ dane daňovníka nepresahuje 91,8-násobok platného životného minima, alebo sa vypočíta ako rozdiel 51,6-násobku platného životného minima a jednej tretiny základu dane, ak je základ dane vyšší [1]. Časť príjmov presahujúca nezdaniteľnú časť sa zdaňuje preddavkami na daň, a to sadzbou 19 %, 25 %, 30 % alebo 35 % v závislosti od výšky zdaniteľnej mzdy a násobkov platného životného minima [3].",
+  "sources": [
+    1,
+    3,
+    12
+  ]
+}
