@@ -4,6 +4,8 @@
 
 | Endpoint | Does |
 | --- | --- |
+| `GET /` | The [web page](web.md) |
+| `GET /config`, `GET /laws` | What the page needs: the Turnstile site key, the laws and their versions |
 | `GET /health` | `{"status": "ok"}`, for the container health check |
 | `GET /search?q=...&k=8&strategy=rerank` | The top `k` provisions (1 to 20), each with its number `n`, law, label, heading, link and text |
 | `/mcp/` | The [MCP tools](mcp.md) over streamable HTTP |
@@ -17,6 +19,8 @@
 - If the reranker's LLM call fails, the request keeps the vector order instead of failing ([search](search.md#rerank-default)).
 - If the answer's LLM call fails, or the database is down, the API returns 503 with a short message.
 - Questions must be 3 to 1,000 characters; anything else is a 422.
+- `/ask` and `/search` call the LLM, so they are rate-limited and can require Turnstile ([web page](web.md#protecting-the-free-quota)).
+- A model that answers 503 "high demand" is retried after 2 and 5 seconds before the request fails.
 
 ## Docker
 
@@ -32,5 +36,4 @@ The image is 660 MB; the running container uses about 1 GB of RAM, mostly the em
 ## Limits
 
 - One database connection per request, no pool. Enough for a rate-limited demo.
-- No rate limit or bot check yet: the public demo needs them (M5), because every question costs free-tier quota.
 - The answer comes back in one piece, not streamed.

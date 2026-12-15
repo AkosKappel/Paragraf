@@ -21,5 +21,5 @@ The answer comes in the language of the question. `language.detect` tells Englis
 - One question at a time, no follow-up questions.
 - Citations point to the whole §, not the odsek or písmeno.
 - Whether `supported: false` comes back when it should is measured by refusal accuracy in the [evaluation](evaluation.md).
-- No fallback model for answers: the one tried answered questions the corpus does not cover ([0012](../decisions/0012-fallback-model-for-reranking-only.md)). A busy or exhausted model ends the command, or returns 503 from the API.
+- No fallback model for answers: the one tried answered questions the corpus does not cover ([0012](../decisions/0012-fallback-model-for-reranking-only.md)). A busy model is retried after 2 and 5 seconds; after that, or when the quota is exhausted, the command ends, or the API returns 503.
 - Only English and Slovak questions; the detector's word lists were checked against the eval questions, so unusual phrasings may still pick the wrong one.

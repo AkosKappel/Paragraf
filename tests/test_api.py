@@ -1,9 +1,10 @@
 from datetime import date
 
+import pytest
 from fastapi.testclient import TestClient
 from pydantic_ai.exceptions import ModelAPIError
 
-from paragraf import api, pipeline
+from paragraf import api, guard, pipeline
 from paragraf.answer import ModelAnswer
 from paragraf.db import Chunk, Hit
 
@@ -13,6 +14,12 @@ HITS = [
 ]
 
 client = TestClient(api.app)  # outside a `with` block, so the model is not loaded
+
+
+@pytest.fixture(autouse=True)
+def fresh_limits(monkeypatch):
+    monkeypatch.setattr(guard, "limiter", guard.RateLimiter(per_client=2, window=3600, per_day=99))
+    monkeypatch.delenv("TURNSTILE_SECRET_KEY", raising=False)
 
 
 def test_ask_returns_the_answer_with_numbered_citations(monkeypatch):
@@ -52,3 +59,26 @@ def test_model_failure_is_a_503(monkeypatch):
 
 def test_short_question_is_rejected():
     assert client.post("/ask", json={"question": "?"}).status_code == 422
+
+
+def test_rate_limit_is_a_429(monkeypatch):
+    monkeypatch.setattr(pipeline, "retrieve", lambda *args: HITS)
+    output = ModelAnswer(supported=False, answer="", sources=[])
+    monkeypatch.setattr(pipeline, "complete", lambda *args, **kwargs: output)
+    question = {"question": "Aká je výpovedná doba?"}
+
+    assert [client.post("/ask", json=question).status_code for _ in range(3)] == [200, 200, 429]
+
+
+def test_failed_bot_check_is_a_403(monkeypatch):
+    monkeypatch.setenv("TURNSTILE_SECRET_KEY", "secret")
+
+    response = client.post("/ask", json={"question": "Aká je výpovedná doba?"})
+
+    assert response.status_code == 403
+
+
+def test_page_and_its_data_are_served():
+    assert "<h1" in client.get("/").text
+    assert client.get("/config").json() == {"turnstile_site_key": None}
+    assert any(law["name"] == "Zákonník práce" for law in client.get("/laws").json())

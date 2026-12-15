@@ -1,6 +1,6 @@
 import pytest
 from pydantic import BaseModel
-from pydantic_ai.exceptions import ModelAPIError
+from pydantic_ai.exceptions import ModelAPIError, ModelUnavailableError
 from pydantic_ai.models.function import FunctionModel
 from pydantic_ai.models.test import TestModel
 
@@ -19,6 +19,7 @@ def failing(name: str) -> FunctionModel:
 
 
 def use(monkeypatch, primary, *fallbacks):
+    monkeypatch.setattr(llm.time, "sleep", lambda seconds: None)
     monkeypatch.setattr(llm, "model_name", lambda: primary)
     monkeypatch.setattr(llm, "fallback_names", lambda: list(fallbacks))
 
@@ -48,3 +49,32 @@ def test_fallback_names(monkeypatch):
     assert llm.fallback_names() == ["groq:a", "google:b"]
     monkeypatch.setenv("PARAGRAF_FALLBACK_MODELS", "")
     assert llm.fallback_names() == []
+
+
+def test_retries_a_busy_model(monkeypatch):
+    use(monkeypatch, TestModel())
+    replies = iter([ModelUnavailableError("m", "503 busy"), Out(text="after a wait")])
+
+    def run(agent, prompt):
+        reply = next(replies)
+        if isinstance(reply, Exception):
+            raise reply
+        return reply
+
+    monkeypatch.setattr(llm, "_run", run)
+
+    assert llm.complete("q", Out, "i").text == "after a wait"
+
+
+def test_gives_up_when_still_busy(monkeypatch):
+    calls = []
+
+    def busy(messages, info):
+        calls.append(1)
+        raise ModelUnavailableError("primary", "503 busy")
+
+    use(monkeypatch, FunctionModel(busy))
+
+    with pytest.raises(ModelUnavailableError):
+        llm.complete("q", Out, "i", busy_waits=(1, 1))
+    assert len(calls) == 3

@@ -1,0 +1,361 @@
+:root {
+  --paper: #f2f4f3;
+  --sheet: #ffffff;
+  --ink: #1c2430;
+  --muted: #5b6573;
+  --rule: #d5dad8;
+  --cite: #1f4ba5;
+  --marker: #ffe45c;
+  --error: #b42318;
+  --serif: "Literata", Georgia, serif;
+  --sans: "Instrument Sans", system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.55 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--cite);
+  text-underline-offset: 0.15em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cite);
+  outline-offset: 2px;
+}
+
+.masthead,
+main,
+.colophon {
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.masthead {
+  padding-top: 1.5rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 1.125rem;
+  text-decoration: none;
+}
+
+.brand-mark {
+  color: var(--cite);
+  font: 500 1.75rem/1 var(--serif);
+}
+
+/* The question */
+
+.ask {
+  max-width: 44rem;
+  padding: 4.5rem 0 2.5rem;
+}
+
+h1 {
+  margin: 0;
+  font: 500 clamp(2.25rem, 5vw, 3.5rem) / 1.05 var(--serif);
+  letter-spacing: -0.015em;
+}
+
+.lede {
+  max-width: 36rem;
+  margin: 1.25rem 0 2.25rem;
+  color: var(--muted);
+  font-size: 1.125rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+.field {
+  display: flex;
+  gap: 0.5rem;
+  align-items: stretch;
+}
+
+textarea {
+  flex: 1;
+  min-height: 3.25rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--sheet);
+  color: var(--ink);
+  font: 1.0625rem/1.45 var(--serif);
+  resize: vertical;
+}
+
+textarea:focus-visible {
+  outline-offset: 0;
+  border-color: var(--cite);
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+#ask-button {
+  padding: 0 1.5rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--cite);
+  color: #fff;
+  font-weight: 600;
+}
+
+#ask-button:disabled {
+  background: var(--muted);
+  cursor: progress;
+}
+
+#turnstile:not(:empty) {
+  margin-top: 0.75rem;
+}
+
+.examples {
+  margin: 1rem 0 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.example {
+  margin: 0.25rem 0.25rem 0 0;
+  padding: 0.2rem 0.65rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+}
+
+.example:hover {
+  border-color: var(--cite);
+}
+
+/* The answer and its sources */
+
+.result {
+  padding: 2.5rem 0 4rem;
+  border-top: 1px solid var(--rule);
+}
+
+.result.has-sources {
+  display: grid;
+  grid-template-columns: minmax(0, 34rem) minmax(0, 1fr);
+  gap: 3.5rem;
+  align-items: start;
+}
+
+.answer {
+  position: sticky;
+  top: 1.5rem;
+}
+
+.answer h2,
+.sources h2 {
+  margin: 0 0 1rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.answer-text {
+  font: 1.1875rem/1.7 var(--serif);
+}
+
+.answer-text p,
+.answer-text ul {
+  margin: 0 0 1em;
+}
+
+.answer-text li {
+  margin-bottom: 0.35em;
+}
+
+.cite {
+  display: inline-block;
+  min-width: 1.4em;
+  margin: 0 0.08em;
+  padding: 0 0.3em;
+  border-radius: 3px;
+  background: #e3e9f6;
+  color: var(--cite);
+  font: 600 0.72em/1.5 var(--sans);
+  text-align: center;
+  text-decoration: none;
+  vertical-align: 0.3em;
+}
+
+.cite:hover,
+.cite:focus-visible {
+  background: var(--cite);
+  color: #fff;
+}
+
+.status {
+  max-width: 34rem;
+  margin: 0;
+  font: 1.1875rem/1.6 var(--serif);
+}
+
+.status.error {
+  color: var(--error);
+}
+
+.status small {
+  display: block;
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font: 0.9375rem/1.5 var(--sans);
+}
+
+.provision {
+  padding: 1.5rem 1.75rem;
+  margin-bottom: 1rem;
+  border-left: 3px solid var(--rule);
+  background: var(--sheet);
+  transition: border-color 0.2s;
+}
+
+.provision h3 {
+  margin: 0;
+  font: 600 1.25rem/1.3 var(--serif);
+}
+
+/* The one bold move: the cited § gets swiped with a highlighter. */
+.section {
+  padding: 0 0.15em;
+  background: linear-gradient(var(--marker), var(--marker)) no-repeat 0 85% / 0% 55%;
+  transition: background-size 0.35s ease-out;
+}
+
+.provision.lit {
+  border-left-color: var(--marker);
+}
+
+.provision.lit .section {
+  background-size: 100% 55%;
+}
+
+.provision .law {
+  margin: 0.25rem 0 1rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.statute {
+  position: relative;
+  max-height: 26rem;
+  overflow: hidden;
+  font: 0.98rem/1.65 var(--serif);
+}
+
+.statute.open {
+  max-height: none;
+}
+
+.statute:not(.open)::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 4rem;
+  background: linear-gradient(transparent, var(--sheet));
+}
+
+.statute p {
+  margin: 0 0 0.6em;
+  max-width: 68ch;
+}
+
+.provision-actions {
+  display: flex;
+  gap: 1.25rem;
+  margin-top: 0.75rem;
+  font-size: 0.9375rem;
+}
+
+.more {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--cite);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+/* Footer */
+
+.colophon {
+  padding-bottom: 3rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.colophon p {
+  max-width: 44rem;
+  margin: 0 0 0.75rem;
+}
+
+.laws {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 60rem) {
+  .result.has-sources {
+    display: block;
+  }
+
+  .answer {
+    position: static;
+    margin-bottom: 2.5rem;
+  }
+}
+
+@media (max-width: 36rem) {
+  .ask {
+    padding-top: 2.5rem;
+  }
+
+  .field {
+    flex-direction: column;
+  }
+
+  #ask-button {
+    padding: 0.7rem;
+  }
+
+  .provision {
+    padding: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section,
+  .provision {
+    transition: none;
+  }
+}

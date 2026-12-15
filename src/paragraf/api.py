@@ -1,22 +1,25 @@
-"""HTTP API: `uvicorn paragraf.api:app`. Endpoints are sync, so FastAPI runs each in a
-worker thread while the embedding, the database and the LLM block."""
+"""HTTP API and web page: `uvicorn paragraf.api:app`. Endpoints are sync, so FastAPI runs
+each in a worker thread while the embedding, the database and the LLM block."""
 
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from pathlib import Path
 from typing import Annotated
 
 import psycopg
-from fastapi import FastAPI, Query, Request
+from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 from fastmcp.utilities.lifespan import combine_lifespans
 from pydantic import BaseModel, Field
 from pydantic_ai.exceptions import ModelAPIError
 
-from paragraf import db, retrieval, tracing
+from paragraf import db, guard, retrieval, tracing
 from paragraf.embed import embed
-from paragraf.ingest import law_names
+from paragraf.ingest import law_names, load_corpus
 from paragraf.mcp_server import mcp
 from paragraf.pipeline import TOP_K, ask, retrieve, source_link
+from paragraf.slovlex import version_url
 
 NAMES = law_names()
 tracing.setup()
@@ -53,6 +56,13 @@ class Question(BaseModel):
     k: int = Field(TOP_K, ge=1, le=20, description="Sources given to the model")
 
 
+class Law(BaseModel):
+    number: str
+    name: str
+    version: str = Field(description="Date of the pinned version (ISO)")
+    url: str
+
+
 class AskResponse(BaseModel):
     answer: str | None = Field(description="None when the sources do not cover the question")
     citations: list[Source]
@@ -84,12 +94,40 @@ def model_down(request: Request, error: ModelAPIError) -> JSONResponse:
     )
 
 
+def guarded(request: Request, x_turnstile_token: Annotated[str | None, Header()] = None) -> None:
+    """For endpoints that call the LLM: every call spends free-tier quota."""
+    client = request.client.host if request.client else "unknown"
+    if not guard.turnstile_passed(x_turnstile_token, client):
+        raise HTTPException(403, "The bot check failed. Reload the page and try again.")
+    if reason := guard.limiter.refuse(client):
+        raise HTTPException(429, reason)
+
+
 @app.get("/health")
 def health() -> dict[str, str]:
     return {"status": "ok"}
 
 
-@app.get("/search")
+@app.get("/config")
+def config() -> dict[str, str | None]:
+    """What the web page needs to know: the Turnstile site key, if the check is on."""
+    return {"turnstile_site_key": guard.turnstile_site_key()}
+
+
+@app.get("/laws")
+def laws() -> list[Law]:
+    return [
+        Law(
+            number=law.number,
+            name=law.name,
+            version=law.version.isoformat(),
+            url=version_url(law.number, law.version.isoformat()),
+        )
+        for law in load_corpus()
+    ]
+
+
+@app.get("/search", dependencies=[Depends(guarded)])
 def search(
     q: Annotated[str, Query(min_length=3, max_length=1000)],
     k: Annotated[int, Query(ge=1, le=20)] = TOP_K,
@@ -99,9 +137,13 @@ def search(
     return [to_source(n, hit) for n, hit in enumerate(hits, start=1)]
 
 
-@app.post("/ask")
+@app.post("/ask", dependencies=[Depends(guarded)])
 def ask_question(body: Question) -> AskResponse:
     hits, result = ask(body.question, body.k, NAMES)
     numbers = {id(hit): n for n, hit in enumerate(hits, start=1)}
     citations = [to_source(numbers[id(hit)], hit) for hit in result.citations]
     return AskResponse(answer=result.text or None, citations=citations)
+
+
+# Last, so the API routes above take precedence over files of the same name.
+app.mount("/", StaticFiles(directory=Path(__file__).parent / "web", html=True), name="web")
