@@ -1,9 +1,11 @@
-"""The query path shared by the CLI and the API."""
+"""The query path shared by the CLI and the API, with a trace span per step."""
 
 from paragraf import db, rerank, retrieval
+from paragraf.answer import Answer, answer
 from paragraf.embed import embed
 from paragraf.llm import complete
 from paragraf.slovlex import version_url
+from paragraf.tracing import tracer
 
 TOP_K = 8
 
@@ -12,11 +14,38 @@ def retrieve(
     question: str, k: int, strategy: retrieval.Strategy, names: dict[str, str]
 ) -> list[db.Hit]:
     def reranker(question: str, hits: list[db.Hit]) -> list[db.Hit]:
-        return rerank.rerank_or_keep(question, hits, names, complete)
+        with tracer.start_as_current_span("rerank"):
+            return rerank.rerank_or_keep(question, hits, names, complete)
 
-    [vector] = embed([question])
-    with db.connect() as conn:
-        return retrieval.retrieve(conn, question, vector, k, strategy, reranker)
+    with tracer.start_as_current_span("retrieve") as span:
+        span.set_attributes({"paragraf.strategy": strategy, "paragraf.k": k})
+        with tracer.start_as_current_span("embed"):
+            [vector] = embed([question])
+        with db.connect() as conn:
+            hits = retrieval.retrieve(conn, question, vector, k, strategy, reranker)
+        span.set_attribute("paragraf.retrieved", [f"{h.chunk.law} {h.chunk.label}" for h in hits])
+        return hits
+
+
+def ask(
+    question: str,
+    k: int,
+    names: dict[str, str],
+    strategy: retrieval.Strategy = retrieval.DEFAULT,
+) -> tuple[list[db.Hit], Answer]:
+    """Retrieve the top k and answer from them."""
+    with tracer.start_as_current_span("ask") as span:
+        span.set_attribute("paragraf.question", question)
+        hits = retrieve(question, k, strategy, names)
+        with tracer.start_as_current_span("answer"):
+            result = answer(question, hits, names, complete)
+        span.set_attributes(
+            {
+                "paragraf.answered": bool(result.text),
+                "paragraf.cited": [f"{h.chunk.law} {h.chunk.label}" for h in result.citations],
+            }
+        )
+        return hits, result
 
 
 def source_link(hit: db.Hit) -> str:

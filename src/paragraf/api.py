@@ -12,15 +12,14 @@ from fastmcp.utilities.lifespan import combine_lifespans
 from pydantic import BaseModel, Field
 from pydantic_ai.exceptions import ModelAPIError
 
-from paragraf import db, retrieval
-from paragraf.answer import answer
+from paragraf import db, retrieval, tracing
 from paragraf.embed import embed
 from paragraf.ingest import law_names
-from paragraf.llm import complete
 from paragraf.mcp_server import mcp
-from paragraf.pipeline import TOP_K, retrieve, source_link
+from paragraf.pipeline import TOP_K, ask, retrieve, source_link
 
 NAMES = law_names()
+tracing.setup()
 
 
 @asynccontextmanager
@@ -101,9 +100,8 @@ def search(
 
 
 @app.post("/ask")
-def ask(body: Question) -> AskResponse:
-    hits = retrieve(body.question, body.k, retrieval.DEFAULT, NAMES)
-    result = answer(body.question, hits, NAMES, complete)
+def ask_question(body: Question) -> AskResponse:
+    hits, result = ask(body.question, body.k, NAMES)
     numbers = {id(hit): n for n, hit in enumerate(hits, start=1)}
     citations = [to_source(numbers[id(hit)], hit) for hit in result.citations]
     return AskResponse(answer=result.text or None, citations=citations)

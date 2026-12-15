@@ -20,5 +20,8 @@ def model_name() -> str:
 
 
 def complete[T: BaseModel](prompt: str, output_type: type[T], instructions: str) -> T:
-    agent = Agent(model_name(), output_type=output_type, instructions=instructions)
+    # The name labels its spans in traces: ModelAnswer, Ranking.
+    agent = Agent(
+        model_name(), output_type=output_type, instructions=instructions, name=output_type.__name__
+    )
     return agent.run_sync(prompt).output

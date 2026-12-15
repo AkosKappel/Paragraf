@@ -3,7 +3,7 @@ from datetime import date
 from fastapi.testclient import TestClient
 from pydantic_ai.exceptions import ModelAPIError
 
-from paragraf import api
+from paragraf import api, pipeline
 from paragraf.answer import ModelAnswer
 from paragraf.db import Chunk, Hit
 
@@ -16,9 +16,9 @@ client = TestClient(api.app)  # outside a `with` block, so the model is not load
 
 
 def test_ask_returns_the_answer_with_numbered_citations(monkeypatch):
-    monkeypatch.setattr(api, "retrieve", lambda *args: HITS)
+    monkeypatch.setattr(pipeline, "retrieve", lambda *args: HITS)
     output = ModelAnswer(supported=True, answer="Dva mesiace [2].", sources=[2])
-    monkeypatch.setattr(api, "complete", lambda *args: output)
+    monkeypatch.setattr(pipeline, "complete", lambda *args: output)
 
     response = client.post("/ask", json={"question": "Aká je výpovedná doba?"})
 
@@ -31,9 +31,9 @@ def test_ask_returns_the_answer_with_numbered_citations(monkeypatch):
 
 
 def test_ask_without_support_returns_no_answer(monkeypatch):
-    monkeypatch.setattr(api, "retrieve", lambda *args: HITS)
+    monkeypatch.setattr(pipeline, "retrieve", lambda *args: HITS)
     output = ModelAnswer(supported=False, answer="", sources=[])
-    monkeypatch.setattr(api, "complete", lambda *args: output)
+    monkeypatch.setattr(pipeline, "complete", lambda *args: output)
 
     body = client.post("/ask", json={"question": "Koľko stojí diaľničná známka?"}).json()
 
@@ -44,8 +44,8 @@ def test_model_failure_is_a_503(monkeypatch):
     def failing(*args):
         raise ModelAPIError("test-model", "429 quota")
 
-    monkeypatch.setattr(api, "retrieve", lambda *args: HITS)
-    monkeypatch.setattr(api, "complete", failing)
+    monkeypatch.setattr(pipeline, "retrieve", lambda *args: HITS)
+    monkeypatch.setattr(pipeline, "complete", failing)
 
     assert client.post("/ask", json={"question": "Aká je výpovedná doba?"}).status_code == 503
 

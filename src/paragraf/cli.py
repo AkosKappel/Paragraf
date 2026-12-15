@@ -6,14 +6,13 @@ import sys
 import psycopg
 from pydantic_ai.exceptions import ModelAPIError, UserError
 
-from paragraf import evaluate, retrieval
-from paragraf.answer import answer
+from paragraf import evaluate, retrieval, tracing
 from paragraf.ingest import ingest, law_names, load_corpus
-from paragraf.llm import complete
-from paragraf.pipeline import TOP_K, retrieve, source_link
+from paragraf.pipeline import TOP_K, ask, retrieve, source_link
 
 
 def main() -> None:
+    tracing.setup()
     try:
         run()
     except psycopg.OperationalError as error:
@@ -35,14 +34,14 @@ def run() -> None:
     search = commands.add_parser("search", help="show the provisions closest to a question")
     search.add_argument("question")
     search.add_argument("-k", type=int, default=TOP_K)
-    ask = commands.add_parser("ask", help="answer a question with citations")
-    ask.add_argument("question")
-    ask.add_argument("-k", type=int, default=TOP_K)
+    ask_cmd = commands.add_parser("ask", help="answer a question with citations")
+    ask_cmd.add_argument("question")
+    ask_cmd.add_argument("-k", type=int, default=TOP_K)
     run_eval = commands.add_parser("eval", help="run evals/questions.jsonl and write a report")
     run_eval.add_argument("--label", default="run", help="report name, e.g. baseline")
     run_eval.add_argument("--answers", action="store_true", help="also evaluate answers (LLM)")
     commands.add_parser("mcp", help="serve the MCP tools over stdio")
-    for command in (search, ask, run_eval):
+    for command in (search, ask_cmd, run_eval):
         command.add_argument("--retrieval", choices=retrieval.STRATEGIES, default=retrieval.DEFAULT)
     args = parser.parse_args()
 
@@ -68,13 +67,12 @@ def run() -> None:
         return
 
     names = law_names()
-    hits = retrieve(args.question, args.k, args.retrieval, names)
     if args.command == "search":
-        for hit in hits:
+        for hit in retrieve(args.question, args.k, args.retrieval, names):
             print(f"{hit.score:.3f}  {names[hit.chunk.law]} {hit.chunk.label} {hit.chunk.heading}")
         return
 
-    result = answer(args.question, hits, names, complete)
+    hits, result = ask(args.question, args.k, names, args.retrieval)
     if not result.text:
         print("The sources in the corpus do not answer this question.")
         return
