@@ -4,12 +4,13 @@ from dataclasses import dataclass
 
 from pydantic import BaseModel, Field
 
+from paragraf import language
 from paragraf.db import Hit
 from paragraf.llm import Complete
 
 INSTRUCTIONS = """\
 You answer questions about Slovak law using only the numbered sources given with the question.
-- Answer in the language of the question.
+- Write the answer in the language named after the question.
 - Put the number of the source behind every claim, like [2]. Cite only sources you used.
 - If the sources do not answer the question, set supported to false and leave answer empty.
   Do not use knowledge from outside the sources.
@@ -45,7 +46,13 @@ def resolve(output: ModelAnswer, hits: list[Hit]) -> Answer:
 
 
 def build_prompt(question: str, hits: list[Hit], law_names: dict[str, str]) -> str:
-    return f"Sources:\n\n{format_sources(hits, law_names)}\n\nQuestion: {question}"
+    # Told only "the language of the question", the model answers in the language of the
+    # pages of Slovak sources; a named language works (docs/features/answers.md).
+    name = language.NAMES[language.detect(question)]
+    return (
+        f"Sources:\n\n{format_sources(hits, law_names)}\n\nQuestion: {question}\n\n"
+        f"Write the answer in {name}."
+    )
 
 
 def answer(question: str, hits: list[Hit], law_names: dict[str, str], complete: Complete) -> Answer:

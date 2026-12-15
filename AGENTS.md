@@ -41,6 +41,7 @@ uv only (`uv.lock`). Commands that call an LLM need `--env-file .env` (copy `.en
 | `src/paragraf/rerank.py` | LLM reranking of the vector top 20 |
 | `src/paragraf/llm.py` | The one place that calls the hosted LLM |
 | `src/paragraf/ingest.py` | Corpus download, parse, embed, store |
+| `src/paragraf/language.py` | English or Slovak, for the answer prompt and the eval |
 | `src/paragraf/answer.py` | The LLM call with structured output and citation checks |
 | `src/paragraf/evaluate.py` | Eval runner, metrics and report |
 | `src/paragraf/pipeline.py` | The query path shared by the CLI and the API |

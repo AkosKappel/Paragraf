@@ -59,3 +59,13 @@ def test_question_set_is_well_formed():
     assert all(bool(q.expected) == q.answerable for q in questions)
     kinds = {"paraphrase", "everyday", "multi", "near-miss", "by-number"}
     assert all(q.kind in kinds for q in questions)
+
+
+def test_answer_language_counts_answered_questions_only():
+    results = [
+        Result(question(lang="en"), 1, answered=True, cited=frozenset({A}), answer_lang="en"),
+        Result(question(lang="en"), 1, answered=True, cited=frozenset({A}), answer_lang="sk"),
+        Result(question(lang="sk"), 1, answered=False),
+    ]
+
+    assert answer_metrics(results)["answer language"] == approx(1 / 2)

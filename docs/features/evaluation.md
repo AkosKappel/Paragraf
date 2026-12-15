@@ -31,6 +31,7 @@ The last four kinds were added on 2026-12-11, when the reranker brought the firs
 | Refusal accuracy | All questions | Answered when answerable, declined when not |
 | Citation precision | Answerable questions that got an answer | Share of cited provisions that are expected |
 | Citation recall | Answerable questions | Share of expected provisions that are cited; a refusal counts as 0 |
+| Answer language | Questions that got an answer | The answer is in the question's language, by `language.detect` |
 
 Each metric is reported for all questions and for Slovak and English separately. The per-question table gives the rank, whether it answered and what it cited, so failures can be read directly.
 
@@ -73,6 +74,19 @@ Retrieval (68 answerable):
 | [2026-12-11 rerank-hard](../../evals/results/2026-12-11-rerank-hard.md) | Rerank, hit@1 / hit@5 | 0.94 / 0.97 | 0.98 / 1.00 | **0.70 / 0.80** | 1.00 / 1.00 | 1.00 / 1.00 | 1.00 / 1.00 |
 
 Answers with rerank: refusal accuracy 0.98, citation precision 0.85, recall 0.96; on everyday questions 0.80, 0.80 and 0.80.
+
+### Answer language (2026-12-15)
+
+The first measurement of answer language showed that English questions were almost always answered in Slovak. Each run covers all 82 questions with rerank retrieval and `gemini-3.5-flash-lite`:
+
+| Run | Prompt | Answer language (all / sk / en) | Refusal accuracy | Citation precision | Citation recall |
+| --- | --- | --- | --- | --- | --- |
+| [language-before](../../evals/results/2026-12-15-language-before.md) | "Answer in the language of the question" in the instructions | 0.53 / 1.00 / **0.09** | 0.98 | 0.85 | 0.96 |
+| Rule repeated after the question | "... in the language of the question, even if the sources are in Slovak" | 0.61 / 1.00 / 0.24 | 0.99 | 0.85 | 0.96 |
+| Model names the language first | A `language` field before `answer` in the structured output | 0.48 / 1.00 / 0.00 | 0.98 | 0.84 | 0.96 |
+| [language-after](../../evals/results/2026-12-15-language-after.md) | Code detects the language and the prompt ends "Write the answer in English." | **0.98 / 1.00 / 0.97** | 0.98 | 0.86 | 0.96 |
+
+The middle two runs were not kept as reports; their numbers are from the run output. In the third, the model labelled most English questions `sk`, following the pages of Slovak sources rather than the question. Naming the language from code fixed it without moving the other metrics ([0011](../decisions/0011-answer-language-named-in-the-prompt.md)).
 
 - **Everyday wording is the weak spot.** Vector search ranks the right § first for 2 of 10 everyday questions. The reranker lifts that to 7, but cannot help when the § is not among the 20 candidates: `ev-05` (a found wallet, Civil Code § 135, 22nd) and `ev-07` (an unpaid loan from five years ago: limitation periods, § 100 and § 101, not in the top 50). The question says "friend" and "lent", the law says "premlčanie"; nothing in the embedding bridges that. Both were refused rather than answered wrongly.
 - **Multi-provision questions** are found, but the answer sometimes cites only one of the two: `mp-05` (tax-free allowance and tax rate) cited § 11 and § 35, not § 15.

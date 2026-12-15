@@ -10,7 +10,9 @@ HITS = [
 
 
 def test_keeps_only_citations_of_given_sources():
-    output = ModelAnswer(supported=True, answer="Dva mesiace [2].", sources=[2, 2, 0, 7])
+    output = ModelAnswer(
+        language="Slovak", supported=True, answer="Dva mesiace [2].", sources=[2, 2, 0, 7]
+    )
 
     result = resolve(output, HITS)
 

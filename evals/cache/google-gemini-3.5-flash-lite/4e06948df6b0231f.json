@@ -1,0 +1,9 @@
+{
+  "supported": true,
+  "answer": "As an employee, your taxable income from dependent activity is reduced by the non-taxable part of the tax base on the taxpayer (which, if your tax base is equal to or lower than 91.8-times the subsistence minimum, is a sum corresponding to 21.0-times the subsistence minimum) and by deductible contributions [1, 3]. The remaining tax base is taxed at the following progressive rates: 19% on the part not exceeding 154.8-times the subsistence minimum, 25% on the part exceeding 154.8-times up to 212.4-times the subsistence minimum, 30% on the part exceeding 212.4-times up to 264-times the subsistence minimum, and 35% on the part exceeding 264-times the subsistence minimum [2, 3].",
+  "sources": [
+    1,
+    2,
+    3
+  ]
+}

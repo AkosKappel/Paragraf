@@ -12,9 +12,14 @@
 
 The model is `google:gemini-3.5-flash-lite` by default ([0008](../decisions/0008-flash-lite-as-default-model.md)). `PARAGRAF_MODEL` takes any Pydantic AI model string ([0004](../decisions/0004-free-tier-llms-through-pydantic-ai.md)).
 
+## Answer language
+
+The answer comes in the language of the question. `language.detect` tells English from Slovak by counting short function words (`the`, `is`, `how` against `je`, `sa`, `koľko`), with Slovak letters deciding a tie, and the prompt ends with `Write the answer in English.` or `... in Slovak.` ([0011](../decisions/0011-answer-language-named-in-the-prompt.md)). It detects all 82 eval questions correctly. Any other language is treated as one of the two.
+
 ## Limits
 
 - One question at a time, no follow-up questions.
 - Citations point to the whole §, not the odsek or písmeno.
 - Whether `supported: false` comes back when it should is measured by refusal accuracy in the [evaluation](evaluation.md).
-- No retries or fallback model yet: a free-tier quota error ends the command with that error.
+- No fallback model yet: a free-tier quota error on the answer call ends the command (or returns 503 from the API). A failed rerank call keeps the vector order.
+- Only English and Slovak questions; the detector's word lists were checked against the eval questions, so unusual phrasings may still pick the wrong one.

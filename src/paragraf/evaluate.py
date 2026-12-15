@@ -12,7 +12,7 @@ from statistics import mean
 from pydantic import BaseModel
 from pydantic_ai.exceptions import ModelRateLimitError, ModelUnavailableError
 
-from paragraf import answer, db, rerank, retrieval
+from paragraf import answer, db, language, rerank, retrieval
 from paragraf.embed import embed
 from paragraf.llm import complete, model_name
 
@@ -41,6 +41,7 @@ class Result:
     rank: int | None  # 1-based rank of the first expected chunk, None if not in the top K
     answered: bool | None = None  # None when answers were not evaluated
     cited: frozenset[Key] = frozenset()
+    answer_lang: str | None = None  # detected language of the answer, None if refused
 
 
 def load_questions(path: Path = QUESTIONS) -> list[Question]:
@@ -93,6 +94,10 @@ def answer_metrics(results: list[Result]) -> dict[str, float]:
         "citation recall": mean(
             len(r.cited & r.question.expected) / len(r.question.expected) for r in answerable
         ),
+        # Over every answered question, including wrongly answered unanswerable ones.
+        "answer language": mean(r.answer_lang == r.question.lang for r in replied)
+        if (replied := [r for r in results if r.answered])
+        else 0.0,
     }
 
 
@@ -152,7 +157,8 @@ def run(
             top = hits[:answer_k]
             reply = answer.answer(q.question, top, law_names, cached_complete)
             cited = frozenset(key(h) for h in reply.citations)
-            result = Result(q, result.rank, bool(reply.text), cited)
+            lang = language.detect(reply.text) if reply.text else None
+            result = Result(q, result.rank, bool(reply.text), cited, lang)
         results.append(result)
 
     model = model_name() if answer_k else None
