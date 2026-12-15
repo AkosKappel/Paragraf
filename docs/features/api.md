@@ -6,6 +6,7 @@
 | --- | --- |
 | `GET /health` | `{"status": "ok"}`, for the container health check |
 | `GET /search?q=...&k=8&strategy=rerank` | The top `k` provisions (1 to 20), each with its number `n`, law, label, heading, link and text |
+| `/mcp/` | The [MCP tools](mcp.md) over streamable HTTP |
 | `POST /ask` `{"question": "...", "k": 8}` | `{"answer": "... [2]", "citations": [...]}`. `answer` is `null` when the sources do not cover the question. Each citation's `n` is the `[n]` in the answer |
 
 ## How it works

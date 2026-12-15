@@ -54,7 +54,7 @@ query
 | LLM provider | Free tiers with fallback (Gemini via Google AI Studio first, then Groq and OpenRouter). No payment method on any account |
 | API | FastAPI |
 | Observability | OpenTelemetry traces to Langfuse Cloud (free tier): spans per step, tokens and cost per request |
-| Agent tools (M4) | FastMCP server with `search_law`, `get_provision` and `follow_reference` |
+| Agent tools (M4) | FastMCP server with `list_laws`, `search_law` and `get_provision` ([mcp](features/mcp.md)) |
 | UI (M5) | A small web page with the answer and its citations next to the cited text |
 
 No LLM runs locally. The embedding model must run wherever queries are embedded, because queries and documents have to use the same model.

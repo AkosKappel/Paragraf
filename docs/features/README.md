@@ -9,3 +9,4 @@ One file per feature: what it does, how it works, and its known limits. Update t
 | [Answers with citations](answers.md) | `paragraf ask` | M1 |
 | [Evaluation](evaluation.md) | `paragraf eval` | M2 |
 | [HTTP API](api.md) | `uvicorn paragraf.api:app` | M4 |
+| [MCP tools](mcp.md) | `paragraf mcp`, `/mcp/` | M4 |

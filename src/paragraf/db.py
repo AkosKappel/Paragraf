@@ -59,6 +59,15 @@ def vector_search(conn: psycopg.Connection, embedding: np.ndarray, k: int) -> li
     return [Hit(Chunk(*row[:6]), row[6]) for row in rows]
 
 
+def get_chunk(conn: psycopg.Connection, law: str, anchor: str) -> Chunk | None:
+    row = conn.execute(
+        "SELECT law, version, anchor, label, heading, text FROM chunks"
+        " WHERE law = %s AND anchor = %s",
+        (law, anchor),
+    ).fetchone()
+    return Chunk(*row) if row else None
+
+
 def keyword_search(conn: psycopg.Connection, question: str, k: int) -> list[Hit]:
     """Chunks sharing any word with the question, ranked by Postgres ts_rank.
 

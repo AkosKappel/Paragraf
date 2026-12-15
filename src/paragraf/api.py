@@ -8,6 +8,7 @@ from typing import Annotated
 import psycopg
 from fastapi import FastAPI, Query, Request
 from fastapi.responses import JSONResponse
+from fastmcp.utilities.lifespan import combine_lifespans
 from pydantic import BaseModel, Field
 from pydantic_ai.exceptions import ModelAPIError
 
@@ -16,6 +17,7 @@ from paragraf.answer import answer
 from paragraf.embed import embed
 from paragraf.ingest import law_names
 from paragraf.llm import complete
+from paragraf.mcp_server import mcp
 from paragraf.pipeline import TOP_K, retrieve, source_link
 
 NAMES = law_names()
@@ -27,7 +29,14 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     yield
 
 
-app = FastAPI(title="Paragraf", summary=__doc__.splitlines()[0], lifespan=lifespan)
+# Stateless: no MCP session state, so a restarted container serves an open client as is.
+mcp_app = mcp.http_app(path="/", stateless_http=True)
+app = FastAPI(
+    title="Paragraf",
+    summary=__doc__.splitlines()[0],
+    lifespan=combine_lifespans(lifespan, mcp_app.lifespan),
+)
+app.mount("/mcp", mcp_app)
 
 
 class Source(BaseModel):
