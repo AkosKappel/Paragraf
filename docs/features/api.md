@@ -1,0 +1,35 @@
+# HTTP API
+
+`uvicorn paragraf.api:app` serves the same query path as the CLI ([search](search.md), [answers](answers.md)). OpenAPI docs are at `/docs`.
+
+| Endpoint | Does |
+| --- | --- |
+| `GET /health` | `{"status": "ok"}`, for the container health check |
+| `GET /search?q=...&k=8&strategy=rerank` | The top `k` provisions (1 to 20), each with its number `n`, law, label, heading, link and text |
+| `POST /ask` `{"question": "...", "k": 8}` | `{"answer": "... [2]", "citations": [...]}`. `answer` is `null` when the sources do not cover the question. Each citation's `n` is the `[n]` in the answer |
+
+## How it works
+
+- `pipeline.py` holds the query path shared by the CLI and the API: embed, retrieve, link to Slov-Lex.
+- Endpoints are sync functions, so FastAPI runs each in a worker thread while the embedding, the database and the LLM block.
+- The embedding model loads at startup. The first start of a container downloads it into `PARAGRAF_MODEL_DIR` ([0010](../decisions/0010-model-downloaded-into-a-volume.md)).
+- If the reranker's LLM call fails, the request keeps the vector order instead of failing ([search](search.md#rerank-default)).
+- If the answer's LLM call fails, or the database is down, the API returns 503 with a short message.
+- Questions must be 3 to 1,000 characters; anything else is a 422.
+
+## Docker
+
+The `Dockerfile` builds a two-stage image: uv installs the locked dependencies, and the final `python:3.14-slim` image runs uvicorn on port 8000 as a non-root user. CI builds it on every push and publishes `ghcr.io/<owner>/paragraf` (`latest` and the commit SHA) from `main`.
+
+```bash
+docker run -p 127.0.0.1:8000:8000 -v paragraf-models:/models --env-file .env \
+  -e DATABASE_URL=postgresql://... ghcr.io/<owner>/paragraf
+```
+
+The image is 660 MB; the running container uses about 1 GB of RAM, mostly the embedding model.
+
+## Limits
+
+- One database connection per request, no pool. Enough for a rate-limited demo.
+- No rate limit or bot check yet: the public demo needs them (M5), because every question costs free-tier quota.
+- The answer comes back in one piece, not streamed.

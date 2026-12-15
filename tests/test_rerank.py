@@ -1,7 +1,9 @@
 from datetime import date
 
+from pydantic_ai.exceptions import ModelAPIError
+
 from paragraf.db import Chunk, Hit
-from paragraf.rerank import reorder
+from paragraf.rerank import reorder, rerank_or_keep
 
 HITS = [Hit(Chunk("40/1964", date(2026, 7, 31), a, a, "", ""), 0.5) for a in "abcd"]
 
@@ -17,3 +19,10 @@ def test_ranked_sources_first_then_the_rest_in_old_order():
 def test_unknown_and_repeated_numbers_are_ignored():
     assert anchors(reorder([0, 4, 4, 9, 2], HITS)) == ["d", "b", "a", "c"]
     assert anchors(reorder([], HITS)) == ["a", "b", "c", "d"]
+
+
+def test_failed_rerank_keeps_the_vector_order():
+    def failing(prompt, output_type, instructions):
+        raise ModelAPIError("test-model", "503 busy")
+
+    assert rerank_or_keep("?", HITS, {"40/1964": "Občiansky zákonník"}, failing) == HITS

@@ -1,0 +1,100 @@
+"""HTTP API: `uvicorn paragraf.api:app`. Endpoints are sync, so FastAPI runs each in a
+worker thread while the embedding, the database and the LLM block."""
+
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+from typing import Annotated
+
+import psycopg
+from fastapi import FastAPI, Query, Request
+from fastapi.responses import JSONResponse
+from pydantic import BaseModel, Field
+from pydantic_ai.exceptions import ModelAPIError
+
+from paragraf import db, retrieval
+from paragraf.answer import answer
+from paragraf.embed import embed
+from paragraf.ingest import law_names
+from paragraf.llm import complete
+from paragraf.pipeline import TOP_K, retrieve, source_link
+
+NAMES = law_names()
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+    embed(["warm-up"])  # loads the model now, not on the first request (downloads it once)
+    yield
+
+
+app = FastAPI(title="Paragraf", summary=__doc__.splitlines()[0], lifespan=lifespan)
+
+
+class Source(BaseModel):
+    n: int = Field(description="Position among the retrieved sources; [n] in the answer")
+    law: str
+    law_name: str
+    label: str
+    heading: str
+    url: str
+    text: str
+
+
+class Question(BaseModel):
+    question: str = Field(min_length=3, max_length=1000)
+    k: int = Field(TOP_K, ge=1, le=20, description="Sources given to the model")
+
+
+class AskResponse(BaseModel):
+    answer: str | None = Field(description="None when the sources do not cover the question")
+    citations: list[Source]
+
+
+def to_source(n: int, hit: db.Hit) -> Source:
+    chunk = hit.chunk
+    return Source(
+        n=n,
+        law=chunk.law,
+        law_name=NAMES[chunk.law],
+        label=chunk.label,
+        heading=chunk.heading,
+        url=source_link(hit),
+        text=chunk.text,
+    )
+
+
+@app.exception_handler(psycopg.OperationalError)
+def database_down(request: Request, error: psycopg.OperationalError) -> JSONResponse:
+    return JSONResponse({"detail": "The database is unavailable."}, status_code=503)
+
+
+@app.exception_handler(ModelAPIError)
+def model_down(request: Request, error: ModelAPIError) -> JSONResponse:
+    return JSONResponse(
+        {"detail": "The language model is busy or out of quota. Try again later."},
+        status_code=503,
+    )
+
+
+@app.get("/health")
+def health() -> dict[str, str]:
+    return {"status": "ok"}
+
+
+@app.get("/search")
+def search(
+    q: Annotated[str, Query(min_length=3, max_length=1000)],
+    k: Annotated[int, Query(ge=1, le=20)] = TOP_K,
+    strategy: retrieval.Strategy = retrieval.DEFAULT,
+) -> list[Source]:
+    hits = retrieve(q, k, strategy, NAMES)
+    return [to_source(n, hit) for n, hit in enumerate(hits, start=1)]
+
+
+@app.post("/ask")
+def ask(body: Question) -> AskResponse:
+    hits = retrieve(body.question, body.k, retrieval.DEFAULT, NAMES)
+    result = answer(body.question, hits, NAMES, complete)
+    numbers = {id(hit): n for n, hit in enumerate(hits, start=1)}
+    citations = [to_source(numbers[id(hit)], hit) for hit in result.citations]
+    return AskResponse(answer=result.text or None, citations=citations)

@@ -26,6 +26,7 @@ uv only (`uv.lock`). Commands that call an LLM need `--env-file .env` (copy `.en
 | `uv run --env-file .env paragraf search "..." [--retrieval vector\|hybrid]` | Prints the top provisions. The default `rerank` calls the LLM; `--retrieval vector` needs no key |
 | `uv run --env-file .env paragraf ask "..."` | Answer with citations |
 | `uv run paragraf eval --label <name> [--answers]` | Runs `evals/questions.jsonl`, writes `evals/results/<date>-<name>.md`. `--answers` calls the LLM (needs `--env-file .env`) |
+| `uv run --env-file .env uvicorn paragraf.api:app` | HTTP API on port 8000, OpenAPI docs at `/docs` |
 | `uv run pytest` | Unit tests (no database, network or model needed) |
 | `uv run ruff check && uv run ruff format --check` | Lint and format check; CI runs the same plus the tests |
 
@@ -42,9 +43,12 @@ uv only (`uv.lock`). Commands that call an LLM need `--env-file .env` (copy `.en
 | `src/paragraf/ingest.py` | Corpus download, parse, embed, store |
 | `src/paragraf/answer.py` | The LLM call with structured output and citation checks |
 | `src/paragraf/evaluate.py` | Eval runner, metrics and report |
+| `src/paragraf/pipeline.py` | The query path shared by the CLI and the API |
+| `src/paragraf/api.py` | FastAPI app |
 | `src/paragraf/cli.py` | `paragraf` command |
 | `evals/` | Questions, dated reports in `results/`, cached model responses in `cache/` |
 | `corpus.toml` | Laws and their pinned version dates |
+| `Dockerfile` | API image; CI publishes it to GHCR from `main` |
 | `db/schema.sql` | Idempotent schema: applied when the dev database is first created; re-apply after a change with `docker compose exec -T db psql -U paragraf < db/schema.sql` |
 
 ## Rules

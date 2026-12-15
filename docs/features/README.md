@@ -8,3 +8,4 @@ One file per feature: what it does, how it works, and its known limits. Update t
 | [Search](search.md) (vector, hybrid) | `paragraf search` | M1, hybrid M3 |
 | [Answers with citations](answers.md) | `paragraf ask` | M1 |
 | [Evaluation](evaluation.md) | `paragraf eval` | M2 |
+| [HTTP API](api.md) | `uvicorn paragraf.api:app` | M4 |

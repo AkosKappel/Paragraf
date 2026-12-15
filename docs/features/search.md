@@ -51,6 +51,6 @@ On the eval set (2026-12-11), hybrid lowers hit@1 from 0.74 to 0.57 and MRR from
 - No exact lookup: "§ 62 Zákonníka práce" is searched by meaning, not resolved to that §. A direct lookup tool comes with the MCP server (M4).
 - Scores from the int8 model sit in a narrow band (about 0.3 for unrelated and 0.7 for close text), so a fixed score threshold is not a reliable "nothing relevant" signal. The answer step decides that.
 - The first call loads the model, which takes a few seconds.
-- Rerank depends on the LLM: a 503 or an exhausted quota fails the search, and it doubles the free-tier requests per question. A fallback to vector order when the reranker fails comes with the API (M4).
+- Rerank depends on the LLM and doubles the free-tier requests per question. When its call fails (a 503 or an exhausted quota), `search`, `ask` and the API keep the vector order (`rerank_or_keep`); evals call `rerank` directly, so a failure there stops the run instead of skewing the numbers.
 - Rerank only reorders the vector top 20. A § that vector search ranks below 20 cannot be found.
 - Everyday wording is the weak spot: with rerank, 7 of 10 everyday questions get the right § first, and the misses are § that vector search does not put in the top 20 ([evaluation](evaluation.md#all-82-questions-by-kind)).
