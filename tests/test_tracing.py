@@ -23,7 +23,11 @@ class FakeConnection:
         return False
 
 
-def fake_complete(prompt, output_type, instructions):
+fallbacks = {}
+
+
+def fake_complete(prompt, output_type, instructions, fallback=True):
+    fallbacks[output_type] = fallback
     if output_type is Ranking:
         return Ranking(order=[2, 1])
     return ModelAnswer(supported=True, answer="Dva mesiace [1].", sources=[1])
@@ -47,3 +51,5 @@ def test_ask_traces_each_step(monkeypatch):
     # The reranker put § 63 first, so the answer's source 1 is § 63.
     assert spans["ask"].attributes["paragraf.cited"] == ("311/2001 § 63",)
     assert spans["ask"].attributes["paragraf.answered"] is True
+    # Reranking may fall back to another model; answering may not (decision 0012).
+    assert fallbacks == {Ranking: True, ModelAnswer: False}

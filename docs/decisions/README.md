@@ -15,5 +15,6 @@ One file per decision that shapes the project, numbered in the order they were m
 | [0009](0009-llm-reranker-by-default.md) | An LLM reranks the vector top 20, by default | Accepted |
 | [0010](0010-model-downloaded-into-a-volume.md) | The API image downloads the embedding model into a volume | Accepted |
 | [0011](0011-answer-language-named-in-the-prompt.md) | Code detects the question's language and names it in the prompt | Accepted |
+| [0012](0012-fallback-model-for-reranking-only.md) | A fallback model for reranking, not for answers | Accepted |
 
 New decisions use [_template.md](_template.md).

@@ -1,12 +1,18 @@
-"""The one place that calls a hosted LLM (docs/decisions/0004, 0008)."""
+"""The one place that calls a hosted LLM (docs/decisions/0004, 0008, 0012)."""
 
 import os
 from typing import Protocol
 
 from pydantic import BaseModel
-from pydantic_ai import Agent
+from pydantic_ai import Agent, FallbackExceptionGroup
+from pydantic_ai.models import Model
+from pydantic_ai.models.fallback import FallbackModel
 
 DEFAULT_MODEL = "google:gemini-3.5-flash-lite"
+# Another Gemini model has its own free-tier quota, so it covers a busy or exhausted
+# default without a second account. It ranks as well as the default but refuses less
+# reliably, so only reranking uses it (docs/decisions/0012).
+DEFAULT_FALLBACK = "google:gemini-3.1-flash-lite"
 
 
 class Complete(Protocol):
@@ -19,9 +25,26 @@ def model_name() -> str:
     return os.environ.get("PARAGRAF_MODEL", DEFAULT_MODEL)
 
 
-def complete[T: BaseModel](prompt: str, output_type: type[T], instructions: str) -> T:
+def fallback_names() -> list[str]:
+    """PARAGRAF_FALLBACK_MODELS: comma-separated model strings, tried in order; empty for none."""
+    value = os.environ.get("PARAGRAF_FALLBACK_MODELS", DEFAULT_FALLBACK)
+    return [name.strip() for name in value.split(",") if name.strip()]
+
+
+def complete[T: BaseModel](
+    prompt: str, output_type: type[T], instructions: str, fallback: bool = True
+) -> T:
+    """Asks the model, then each fallback in turn when a call fails with a provider error.
+    The eval passes fallback=False: its numbers and cache belong to one model."""
+    model: Model | str = model_name()
+    if fallback and (fallbacks := fallback_names()):
+        model = FallbackModel(model, *fallbacks)
     # The name labels its spans in traces: ModelAnswer, Ranking.
     agent = Agent(
-        model_name(), output_type=output_type, instructions=instructions, name=output_type.__name__
+        model, output_type=output_type, instructions=instructions, name=output_type.__name__
     )
-    return agent.run_sync(prompt).output
+    try:
+        return agent.run_sync(prompt).output
+    except FallbackExceptionGroup as group:
+        # Callers handle one ModelAPIError; the last model's error says why nothing answered.
+        raise group.exceptions[-1] from group

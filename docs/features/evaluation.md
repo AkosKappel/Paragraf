@@ -75,6 +75,10 @@ Retrieval (68 answerable):
 
 Answers with rerank: refusal accuracy 0.98, citation precision 0.85, recall 0.96; on everyday questions 0.80, 0.80 and 0.80.
 
+### Fallback model (2026-12-15)
+
+[fallback-3.1-flash-lite](../../evals/results/2026-12-15-fallback-3.1-flash-lite.md) runs everything with `gemini-3.1-flash-lite`, the candidate fallback. Ranking matches the default (hit@1 0.94, hit@5 0.97), but refusal accuracy drops to 0.94 and citation precision to 0.79: it answered all four near-miss questions about laws outside the corpus. So it backs up reranking only ([0012](../decisions/0012-fallback-model-for-reranking-only.md)).
+
 ### Answer language (2026-12-15)
 
 The first measurement of answer language showed that English questions were almost always answered in Slovak. Each run covers all 82 questions with rerank retrieval and `gemini-3.5-flash-lite`:

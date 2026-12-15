@@ -18,7 +18,7 @@ client = TestClient(api.app)  # outside a `with` block, so the model is not load
 def test_ask_returns_the_answer_with_numbered_citations(monkeypatch):
     monkeypatch.setattr(pipeline, "retrieve", lambda *args: HITS)
     output = ModelAnswer(supported=True, answer="Dva mesiace [2].", sources=[2])
-    monkeypatch.setattr(pipeline, "complete", lambda *args: output)
+    monkeypatch.setattr(pipeline, "complete", lambda *args, **kwargs: output)
 
     response = client.post("/ask", json={"question": "Aká je výpovedná doba?"})
 
@@ -33,7 +33,7 @@ def test_ask_returns_the_answer_with_numbered_citations(monkeypatch):
 def test_ask_without_support_returns_no_answer(monkeypatch):
     monkeypatch.setattr(pipeline, "retrieve", lambda *args: HITS)
     output = ModelAnswer(supported=False, answer="", sources=[])
-    monkeypatch.setattr(pipeline, "complete", lambda *args: output)
+    monkeypatch.setattr(pipeline, "complete", lambda *args, **kwargs: output)
 
     body = client.post("/ask", json={"question": "Koľko stojí diaľničná známka?"}).json()
 
@@ -41,7 +41,7 @@ def test_ask_without_support_returns_no_answer(monkeypatch):
 
 
 def test_model_failure_is_a_503(monkeypatch):
-    def failing(*args):
+    def failing(*args, **kwargs):
         raise ModelAPIError("test-model", "429 quota")
 
     monkeypatch.setattr(pipeline, "retrieve", lambda *args: HITS)

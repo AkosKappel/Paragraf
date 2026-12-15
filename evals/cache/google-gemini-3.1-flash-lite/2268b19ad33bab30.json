@@ -1,0 +1,11 @@
+{
+  "supported": true,
+  "answer": "The personal income tax rates for individuals are as follows:\n\n*   **19%** on the portion of the tax base that does not exceed 154.8 times the amount of the current living minimum [1].\n*   **25%** on the portion of the tax base exceeding 154.8 times and not exceeding 212.4 times the current living minimum [1].\n*   **30%** on the portion of the tax base exceeding 212.4 times and not exceeding 264 times the current living minimum [1].\n*   **35%** on the portion of the tax base exceeding 264 times the current living minimum [1].\n\nAdditionally, for taxpayers with taxable income from business activities (under § 6 paragraphs 1 and 2) not exceeding 100,000 euros, the tax rate is **15%** [1]. For those exceeding this amount, the progressive rates mentioned above apply [1].\n\nSpecific rates also apply to other types of income:\n*   **19%** on the separate tax base from capital assets (under § 7) [1].\n*   **7%** or **35%** on income included in the special tax base (under § 51e paragraph 3) [1, 4].\n*   **13%** on the special tax base from specific government bonds and treasury bills (under § 51ea) [1, 7].\n*   A **10%** special tax rate applies to the income of certain constitutional officials in addition to the standard tax rates [2].\n\nFurthermore, withholding tax rates (tax collected by deduction) are 7%, 19%, 35%, or 13%, depending on the type of income [6].",
+  "sources": [
+    1,
+    2,
+    4,
+    6,
+    7
+  ]
+}

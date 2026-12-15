@@ -1,5 +1,7 @@
 """The query path shared by the CLI and the API, with a trace span per step."""
 
+from functools import partial
+
 from paragraf import db, rerank, retrieval
 from paragraf.answer import Answer, answer
 from paragraf.embed import embed
@@ -38,7 +40,9 @@ def ask(
         span.set_attribute("paragraf.question", question)
         hits = retrieve(question, k, strategy, names)
         with tracer.start_as_current_span("answer"):
-            result = answer(question, hits, names, complete)
+            # No fallback model for answers: the fallback answered questions the corpus
+            # does not cover, and an honest "try again" beats an invented answer (0012).
+            result = answer(question, hits, names, partial(complete, fallback=False))
         span.set_attributes(
             {
                 "paragraf.answered": bool(result.text),

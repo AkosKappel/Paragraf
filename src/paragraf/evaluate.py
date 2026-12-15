@@ -123,7 +123,7 @@ def _complete_with_retries[T: BaseModel](
     the last failure propagates, and cached answers make the next run resume."""
     for attempt in range(attempts):
         try:
-            return complete(prompt, output_type, instructions)
+            return complete(prompt, output_type, instructions, fallback=False)
         except ModelUnavailableError, ModelRateLimitError:
             if attempt == attempts - 1:
                 raise

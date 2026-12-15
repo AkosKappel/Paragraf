@@ -1,0 +1,8 @@
+{
+  "supported": true,
+  "answer": "The portion of your taxable income that is tax-free is represented by the non-taxable part of the tax base for the taxpayer, which is determined based on the amount of your tax base [1]. If your tax base is equal to or lower than 91.8 times the valid subsistence minimum, the annual non-taxable amount is 21.0 times the subsistence minimum; if your tax base exceeds 91.8 times the subsistence minimum, the non-taxable amount is reduced or may be zero [3].\n\nFor the calculation of tax advances from your taxable wages on a monthly basis, your employer reduces the tax base by 1/12 of this annual non-taxable amount [1].\n\nThe rest of your taxable wage is taxed at the following rates:\n*   **19%** for the portion of the taxable wage that does not exceed 1/12 of 154.8 times the valid subsistence minimum [1].\n*   **25%** for the portion that exceeds 1/12 of 154.8 times but does not exceed 1/12 of 212.4 times the valid subsistence minimum [1].\n*   **30%** for the portion that exceeds 1/12 of 212.4 times but does not exceed 1/12 of 264 times the valid subsistence minimum [1].\n*   **35%** for the portion that exceeds 1/12 of 264 times the valid subsistence minimum [1].",
+  "sources": [
+    1,
+    3
+  ]
+}
