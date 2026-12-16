@@ -100,6 +100,20 @@ The middle two runs were not kept as reports; their numbers are from the run out
 - **By-number questions** work even with vector search alone, because the § label is part of the embedded text, and the reranker ranks all four first.
 - **Next:** more candidates (50 would reach `ev-05`) or rewriting the question into legal terms before searching (needed for `ev-07`).
 
+### Cost per question (2026-12-16)
+
+All 164 calls made fresh, into an empty cache folder ([report](../../evals/results/2026-12-16-live-cost.md)):
+
+| Call | Input tokens | Output tokens | Seconds, median | Seconds, max |
+| --- | --- | --- | --- | --- |
+| Rerank | 16,092 | 16 | 1.5 | 21.0 |
+| Answer | 7,053 | 113 | 1.7 | 12.8 |
+
+- **A question costs about 23,000 input tokens and two requests.** Reranking takes twice the tokens of answering: it reads 20 full § to pick 8. The free tier counts requests, not tokens, so two requests per question is what limits the demo (500 a day).
+- **The model calls take about 3 seconds per question at the median,** plus embedding and the database. The slowest calls took 13 to 21 seconds.
+- **The free tier was the bottleneck, not the pipeline.** The run took about an hour, because Flash-Lite answered 503 "high demand" for long stretches. The measured seconds cover successful calls only, not those waits.
+- **The quality numbers repeat.** Retrieval matched the cached run exactly, and refusal accuracy, citation recall and answer language matched overall; citation precision moved from 0.86 to 0.87. On single kinds, answers moved by up to 0.11 (multi-provision precision 0.89 to 0.78): differences that small between two runs are noise.
+
 ## Limits
 
 - Runs locally only: retrieval needs the ingested database, which takes about 90 minutes to build ([0006](../decisions/0006-evals-run-locally.md)). CI checks only that the question set is well formed.

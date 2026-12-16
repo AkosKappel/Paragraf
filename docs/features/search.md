@@ -22,7 +22,7 @@ Questions in English find Slovak provisions because bge-m3 maps both languages i
 3. **Reorder:** `rerank.reorder` puts the ranked sources first and the rest after them in vector order. Unknown or repeated numbers are ignored, so a sloppy ranking never drops a candidate.
 4. The top `k` go on to the answer step, which therefore costs two LLM calls per question.
 
-A rerank prompt averages about 13,000 tokens (46,000 characters; at most about 40,000 tokens when long § such as the Income Tax Act's come up), and the call takes 2 to 5 seconds on `gemini-3.5-flash-lite`.
+A rerank prompt averaged 16,100 input tokens over the 82 eval questions (measured 2026-12-16; the earlier estimate from character counts was 13,000), with 16 output tokens. The call takes 1.5 s at the median and up to 21 s on `gemini-3.5-flash-lite`.
 
 ### Why not a local cross-encoder
 

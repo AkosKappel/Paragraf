@@ -33,5 +33,5 @@ Checked on 2026-12-15 against a local OTLP receiver. On one Slovak question in a
 
 - Traces include the question, the prompts and the answers. Questions to a public demo would be stored in the tracing backend: the demo page must say so, or `InstrumentationSettings(include_content=False)` keeps them out.
 - The MCP tools add no Paragraf spans of their own.
-- No metrics or logs over OpenTelemetry, only traces. The eval does not yet report latency or tokens.
+- No metrics or logs over OpenTelemetry, only traces. The eval reports tokens and seconds per call ([evaluation](evaluation.md#cost-per-question-2026-12-16)).
 - Not yet sent to Langfuse itself: that needs the owner's keys.

@@ -70,6 +70,8 @@ Answers, with reranking:
 | Citation precision / recall | 0.86 / 0.96 |
 | Answer in the language of the question | 0.98 |
 
+A question costs two model calls, about 23,000 input tokens and 3 seconds at the median: reranking reads 20 § (16,000 tokens), answering reads 8 (7,000). A second run with no cache reproduced the numbers above.
+
 The full tables, by language and question kind, are in [docs/features/evaluation.md](docs/features/evaluation.md).
 
 ## What did not work
