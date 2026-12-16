@@ -1,16 +1,17 @@
 # Paragraf
 
+[![CI](https://github.com/AkosKappel/Paragraf/actions/workflows/ci.yml/badge.svg)](https://github.com/AkosKappel/Paragraf/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
 Paragraf answers questions about Slovak law, in Slovak or English, and cites the exact provision for every claim. When the laws it knows do not cover a question, it says so instead of guessing.
 
 It is a retrieval-augmented generation (RAG) project built around evaluation: every change to search or prompting is measured against a hand-written question set, and the numbers decide what stays, including the changes that made things worse.
 
-> **How long can a probation period be?**
->
-> The probation period can be a maximum of three months, or up to six months for a managing employee directly under the statutory body [1]. For an employee on a fixed-term contract, it cannot be longer than half of the agreed duration of the employment [1].
->
-> (Shortened from a real answer.)
->
-> [1] Zákonník práce, [§ 45](https://static.slov-lex.sk/static/SK/ZZ/2001/311/20261202.html#paragraf-45)
+![The answer to "How long can a probation period be?" with numbered citations, next to the full text of § 45 of the Labour Code and a link to Slov-Lex](docs/screenshots/answer.webp)
+
+A question outside the covered laws gets a clear "not covered" instead of a guess:
+
+![A question about child allowance, which is outside the covered laws: Paragraf says the laws it knows do not answer it](docs/screenshots/refusal.webp)
 
 Answers are not legal advice. Every citation links to the official text on [Slov-Lex](https://www.slov-lex.sk).
 
@@ -86,7 +87,7 @@ Kept because they shaped the design as much as what did work:
 
 ## Using it
 
-Commands that call the LLM need a `GOOGLE_API_KEY` in `.env` (see [.env.example](.env.example)).
+Set up the database and ingest the laws first (see [Development](#development)). Commands that call the LLM need a `GOOGLE_API_KEY` in `.env` (see [.env.example](.env.example)).
 
 ```bash
 uv run --env-file .env paragraf ask "Koľko dní dovolenky mi patrí?"
@@ -107,6 +108,7 @@ claude mcp add paragraf -- uv run --directory /path/to/paragraf paragraf mcp
 Requires [uv](https://docs.astral.sh/uv/) and Docker.
 
 ```bash
+git clone https://github.com/AkosKappel/Paragraf.git && cd Paragraf
 uv sync
 docker compose up -d
 uv run paragraf ingest
