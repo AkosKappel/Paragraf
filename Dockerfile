@@ -11,7 +11,7 @@ COPY pyproject.toml uv.lock README.md ./
 COPY src ./src
 RUN --mount=type=cache,target=/root/.cache/uv uv sync --locked --no-editable
 
-FROM python:3.14-slim-trixie
+FROM python:3.15-slim-trixie
 RUN groupadd --system --gid 999 paragraf \
     && useradd --system --gid 999 --uid 999 --no-create-home paragraf \
     && mkdir /models && chown paragraf:paragraf /models
