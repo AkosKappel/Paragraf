@@ -1,13 +1,18 @@
+from pydantic import BaseModel
 from pytest import approx
 
+from paragraf import evaluate
 from paragraf.evaluate import (
     Question,
     Result,
     answer_metrics,
+    cached_complete,
     load_questions,
     rank,
+    report,
     retrieval_metrics,
 )
+from paragraf.llm import Usage
 
 A, B, C = ("311/2001", "paragraf-45"), ("311/2001", "paragraf-62"), ("40/1964", "paragraf-7")
 
@@ -69,3 +74,45 @@ def test_answer_language_counts_answered_questions_only():
     ]
 
     assert answer_metrics(results)["answer language"] == approx(1 / 2)
+
+
+class Out(BaseModel):
+    text: str
+
+
+def test_cache_keeps_usage_and_reads_old_entries(monkeypatch, tmp_path):
+    monkeypatch.setattr(evaluate, "model_name", lambda: "test:model")
+    asked = []
+
+    def complete(prompt, output_type, instructions, fallback, busy_waits, on_usage):
+        asked.append(prompt)
+        on_usage(Usage(100, 7, 1.5))
+        return output_type(text="fresh")
+
+    monkeypatch.setattr(evaluate, "complete", complete)
+
+    assert cached_complete("p", Out, "i", tmp_path) == (Out(text="fresh"), Usage(100, 7, 1.5))
+    assert cached_complete("p", Out, "i", tmp_path) == (Out(text="fresh"), Usage(100, 7, 1.5))
+    assert asked == ["p"]
+
+    (cached,) = tmp_path.rglob("*.json")
+    cached.write_text('{"text": "old"}', encoding="utf-8")
+    assert cached_complete("p", Out, "i", tmp_path) == (Out(text="old"), None)
+
+    other = tmp_path / "measure"
+    assert cached_complete("p", Out, "i", other) == (Out(text="fresh"), Usage(100, 7, 1.5))
+    assert cached.read_text(encoding="utf-8") == '{"text": "old"}'
+
+
+def test_report_shows_llm_calls():
+    calls = [
+        ("Ranking", Usage(8000, 20, 2.0)),
+        ("Ranking", Usage(6000, 10, 4.0)),
+        ("Ranking", None),
+    ]
+
+    text = results = [Result(question(), 1), Result(question(lang="sk"), 2)]
+    text = report("t", results, "rerank", None, None, calls)
+
+    assert "| Ranking | 3 | 2 | 7,000 | 15 | 3.0 | 4.0 |" in text
+    assert "have no recorded tokens" in text

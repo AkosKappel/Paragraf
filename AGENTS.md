@@ -25,7 +25,7 @@ uv only (`uv.lock`). Commands that call an LLM need `--env-file .env` (copy `.en
 | `uv run paragraf ingest [108/2024 ...]` | Downloads the laws in `corpus.toml` (cached in `data/`), embeds them and replaces their rows. All laws take about 90 minutes; name only the ones that changed |
 | `uv run --env-file .env paragraf search "..." [--retrieval vector\|hybrid]` | Prints the top provisions. The default `rerank` calls the LLM; `--retrieval vector` needs no key |
 | `uv run --env-file .env paragraf ask "..."` | Answer with citations |
-| `uv run paragraf eval --label <name> [--answers]` | Runs `evals/questions.jsonl`, writes `evals/results/<date>-<name>.md`. `--answers` calls the LLM (needs `--env-file .env`) |
+| `uv run paragraf eval --label <name> [--answers] [--cache DIR]` | Runs `evals/questions.jsonl`, writes `evals/results/<date>-<name>.md` with tokens and seconds per LLM call. `--answers` calls the LLM (needs `--env-file .env`); an empty `--cache` folder measures with fresh calls |
 | `uv run --env-file .env uvicorn paragraf.api:app` | Web page at `/`, HTTP API on port 8000, OpenAPI docs at `/docs` |
 | `uv run paragraf mcp` | MCP tools over stdio (the API also serves them at `/mcp/`) |
 | `uv run pytest` | Unit tests (no database, network or model needed) |

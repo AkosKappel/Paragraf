@@ -2,6 +2,7 @@
 
 import argparse
 import sys
+from pathlib import Path
 
 import psycopg
 from pydantic_ai.exceptions import ModelAPIError, UserError
@@ -40,6 +41,9 @@ def run() -> None:
     run_eval = commands.add_parser("eval", help="run evals/questions.jsonl and write a report")
     run_eval.add_argument("--label", default="run", help="report name, e.g. baseline")
     run_eval.add_argument("--answers", action="store_true", help="also evaluate answers (LLM)")
+    run_eval.add_argument(
+        "--cache", type=Path, default=evaluate.CACHE, help="response cache (default: %(default)s)"
+    )
     commands.add_parser("mcp", help="serve the MCP tools over stdio")
     for command in (search, ask_cmd, run_eval):
         command.add_argument("--retrieval", choices=retrieval.STRATEGIES, default=retrieval.DEFAULT)
@@ -47,7 +51,7 @@ def run() -> None:
 
     if args.command == "eval":
         answer_k = TOP_K if args.answers else None
-        path = evaluate.run(args.label, law_names(), args.retrieval, answer_k)
+        path = evaluate.run(args.label, law_names(), args.retrieval, answer_k, args.cache)
         print(path.read_text(encoding="utf-8").split("## Per question")[0].strip())
         print(f"\nReport: {path}")
         return

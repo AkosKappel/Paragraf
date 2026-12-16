@@ -7,14 +7,14 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
-from statistics import mean
+from statistics import mean, median
 
 from pydantic import BaseModel
 from pydantic_ai.exceptions import ModelRateLimitError, ModelUnavailableError
 
 from paragraf import answer, db, language, rerank, retrieval
 from paragraf.embed import embed
-from paragraf.llm import complete, model_name
+from paragraf.llm import Usage, complete, model_name
 
 QUESTIONS = Path("evals/questions.jsonl")
 RESULTS = Path("evals/results")
@@ -101,29 +101,48 @@ def answer_metrics(results: list[Result]) -> dict[str, float]:
     }
 
 
-def cached_complete[T: BaseModel](prompt: str, output_type: type[T], instructions: str) -> T:
+Call = tuple[str, Usage | None]  # output type name, usage if it was recorded
+
+
+def cached_complete[T: BaseModel](
+    prompt: str, output_type: type[T], instructions: str, cache: Path = CACHE
+) -> tuple[T, Usage | None]:
     """Model responses are cached by model and prompt, so reruns cost no quota. Each task's
     prompt is distinct (answer and rerank prompts start differently), so the key needs no
-    task name, and the cache of earlier runs stays valid."""
+    task name, and the cache of earlier runs stays valid. A cached response keeps the tokens
+    and time of the call that made it; responses cached before 2026-12-16 have none. An empty
+    `cache` folder measures the current setup with fresh calls, and resumes after a failure."""
     model = model_name()
     digest = hashlib.sha256(f"{model}\n{prompt}".encode()).hexdigest()[:16]
-    path = CACHE / model.replace(":", "-").replace("/", "-") / f"{digest}.json"
+    path = cache / model.replace(":", "-").replace("/", "-") / f"{digest}.json"
     if path.exists():
-        return output_type.model_validate_json(path.read_text(encoding="utf-8"))
-    output = _complete_with_retries(prompt, output_type, instructions)
+        data = json.loads(path.read_text(encoding="utf-8"))
+        if "usage" not in data:
+            return output_type.model_validate(data), None
+        return output_type.model_validate(data["output"]), Usage(**data["usage"])
+    usages: list[Usage] = []
+    output = _complete_with_retries(prompt, output_type, instructions, usages.append)
+    usage = usages[0] if usages else None
+    record = {"output": output.model_dump(), "usage": usage and vars(usage)}
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(output.model_dump_json(indent=2) + "\n", encoding="utf-8")
-    return output
+    path.write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return output, usage
 
 
 def _complete_with_retries[T: BaseModel](
-    prompt: str, output_type: type[T], instructions: str, attempts: int = 5
+    prompt: str,
+    output_type: type[T],
+    instructions: str,
+    on_usage: Callable[[Usage], None],
+    attempts: int = 5,
 ) -> T:
     """Free tiers answer 503 or 429 in bursts. Waits 15, 30, 60 and 120 s between tries;
     the last failure propagates, and cached answers make the next run resume."""
     for attempt in range(attempts):
         try:
-            return complete(prompt, output_type, instructions, fallback=False, busy_waits=())
+            return complete(
+                prompt, output_type, instructions, False, busy_waits=(), on_usage=on_usage
+            )
         except ModelUnavailableError, ModelRateLimitError:
             if attempt == attempts - 1:
                 raise
@@ -136,13 +155,20 @@ def run(
     law_names: dict[str, str],
     strategy: retrieval.Strategy,
     answer_k: int | None = None,
+    cache: Path = CACHE,
 ) -> Path:
     """Evaluate retrieval, and answers too when `answer_k` is given; return the report path."""
     questions = load_questions()
     vectors = embed(q.question for q in questions)
+    calls: list[Call] = []
+
+    def recorded[T: BaseModel](prompt: str, output_type: type[T], instructions: str) -> T:
+        output, usage = cached_complete(prompt, output_type, instructions, cache)
+        calls.append((output_type.__name__, usage))
+        return output
 
     def reranker(question: str, hits: list[db.Hit]) -> list[db.Hit]:
-        return rerank.rerank(question, hits, law_names, cached_complete)
+        return rerank.rerank(question, hits, law_names, recorded)
 
     with db.connect() as conn:
         all_hits = [
@@ -155,7 +181,7 @@ def run(
         result = Result(q, rank(q.expected, [key(h) for h in hits]))
         if answer_k:
             top = hits[:answer_k]
-            reply = answer.answer(q.question, top, law_names, cached_complete)
+            reply = answer.answer(q.question, top, law_names, recorded)
             cited = frozenset(key(h) for h in reply.citations)
             lang = language.detect(reply.text) if reply.text else None
             result = Result(q, result.rank, bool(reply.text), cited, lang)
@@ -164,7 +190,7 @@ def run(
     model = model_name() if answer_k else None
     path = RESULTS / f"{date.today()}-{label}.md"
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(report(label, results, strategy, model, answer_k), encoding="utf-8")
+    path.write_text(report(label, results, strategy, model, answer_k, calls), encoding="utf-8")
     return path
 
 
@@ -174,6 +200,7 @@ def report(
     strategy: str,
     model: str | None,
     answer_k: int | None,
+    calls: list[Call] = (),
 ) -> str:
     groups = {"all": results} | {
         lang: [r for r in results if r.question.lang == lang] for lang in ("sk", "en")
@@ -198,6 +225,8 @@ def report(
     ]
     if model:
         lines += ["", "## Answers", "", *_table(groups, answer_metrics)]
+    if calls:
+        lines += ["", "## LLM calls", "", *_cost_table(calls)]
     lines += [
         "",
         "## Per question",
@@ -212,6 +241,30 @@ def report(
         expected = "n/a" if not q.answerable else (r.rank or f">{K}")
         lines.append(f"| {q.id} | {q.lang} | {q.kind} | {expected} | {answered} | {cited} |")
     return "\n".join(lines) + "\n"
+
+
+def _cost_table(calls: list[Call]) -> list[str]:
+    """Tokens and seconds per call, from the calls whose usage was recorded."""
+    rows = [
+        "| Call | Calls | Measured | Input tokens | Output tokens"
+        " | Seconds, median | Seconds, max |",
+        "| --- | --- | --- | --- | --- | --- | --- |",
+    ]
+    for name in dict.fromkeys(name for name, _ in calls):
+        all_calls = [usage for n, usage in calls if n == name]
+        measured = [u for u in all_calls if u]
+        cells = ["", "", "", ""]
+        if measured:
+            cells = [
+                f"{mean(u.input_tokens for u in measured):,.0f}",
+                f"{mean(u.output_tokens for u in measured):,.0f}",
+                f"{median(u.seconds for u in measured):.1f}",
+                f"{max(u.seconds for u in measured):.1f}",
+            ]
+        rows.append(f"| {name} | {len(all_calls)} | {len(measured)} | " + " | ".join(cells) + " |")
+    if any(usage is None for _, usage in calls):
+        rows += ["", "Responses cached before 2026-12-16 have no recorded tokens or time."]
+    return rows
 
 
 def _table(groups: dict[str, list[Result]], metrics: Callable) -> list[str]:

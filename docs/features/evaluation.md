@@ -37,6 +37,8 @@ Each metric is reported for all questions and for Slovak and English separately.
 
 The answer step gets the same top 8 as `paragraf ask`. Model responses are cached in `evals/cache/<model>/` by a hash of the model and the prompt, and committed, so a rerun with unchanged retrieval and prompt costs no quota and gives the same numbers.
 
+Each response cached since 2026-12-16 keeps the input and output tokens and the seconds of the call that made it, and the report's "LLM calls" table gives them per call type (`Ranking`, `ModelAnswer`): mean tokens, median and slowest time. Older cached responses count as calls without measurements. To measure the current setup, run against an empty cache folder, for example `--cache /tmp/measure`: every call is fresh, the committed cache stays as it is, and a run that fails part way resumes. A full run with answers takes 164 calls, a third of the free tier's 500 requests per model per day.
+
 ## Results
 
 Each run's full report is in `evals/results/`.
@@ -103,4 +105,5 @@ The middle two runs were not kept as reports; their numbers are from the run out
 - Runs locally only: retrieval needs the ingested database, which takes about 90 minutes to build ([0006](../decisions/0006-evals-run-locally.md)). CI checks only that the question set is well formed.
 - Expected provisions are whole §. A question answered by one odsek still counts the whole § as the hit.
 - One expected provision per question in most cases. Where a second § also answers a question (for example the 14-day withdrawal period in both § 19 and § 20 of the Consumer Protection Act), both are listed, but others may still be missing, which lowers precision unfairly.
-- Faithfulness (an LLM judge) and latency and cost are not measured yet. They come with tracing in M4.
+- Faithfulness (an LLM judge) is not measured yet.
+- Latency is measured per call in the eval, not per request in production; tracing covers production.

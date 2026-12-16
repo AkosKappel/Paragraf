@@ -55,7 +55,7 @@ def test_retries_a_busy_model(monkeypatch):
     use(monkeypatch, TestModel())
     replies = iter([ModelUnavailableError("m", "503 busy"), Out(text="after a wait")])
 
-    def run(agent, prompt):
+    def run(agent, prompt, on_usage):
         reply = next(replies)
         if isinstance(reply, Exception):
             raise reply
@@ -78,3 +78,14 @@ def test_gives_up_when_still_busy(monkeypatch):
     with pytest.raises(ModelUnavailableError):
         llm.complete("q", Out, "i", busy_waits=(1, 1))
     assert len(calls) == 3
+
+
+def test_reports_tokens_and_time(monkeypatch):
+    use(monkeypatch, TestModel(custom_output_args={"text": "hi"}))
+    usages = []
+
+    llm.complete("q", Out, "i", on_usage=usages.append)
+
+    assert len(usages) == 1
+    assert usages[0].input_tokens > 0 and usages[0].output_tokens > 0
+    assert usages[0].seconds >= 0

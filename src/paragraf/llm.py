@@ -2,6 +2,8 @@
 
 import os
 import time
+from collections.abc import Callable
+from dataclasses import dataclass
 from typing import Protocol
 
 from pydantic import BaseModel
@@ -17,6 +19,13 @@ DEFAULT_MODEL = "google:gemini-3.5-flash-lite"
 DEFAULT_FALLBACK = "google:gemini-3.1-flash-lite"
 # Free tiers answer 503 "high demand" in short spikes; a person waits a few seconds more.
 BUSY_WAITS = (2, 5)
+
+
+@dataclass(frozen=True)
+class Usage:
+    input_tokens: int
+    output_tokens: int
+    seconds: float  # the successful run only, not busy waits
 
 
 class Complete(Protocol):
@@ -41,6 +50,7 @@ def complete[T: BaseModel](
     instructions: str,
     fallback: bool = True,
     busy_waits: tuple[float, ...] = BUSY_WAITS,
+    on_usage: Callable[[Usage], None] | None = None,
 ) -> T:
     """Asks the model, then each fallback in turn when a call fails with a provider error,
     and tries again after each of `busy_waits` seconds while every model is busy. The eval
@@ -55,15 +65,20 @@ def complete[T: BaseModel](
     )
     for wait in busy_waits:
         try:
-            return _run(agent, prompt)
+            return _run(agent, prompt, on_usage)
         except ModelUnavailableError:
             time.sleep(wait)
-    return _run(agent, prompt)
+    return _run(agent, prompt, on_usage)
 
 
-def _run[T](agent: Agent[None, T], prompt: str) -> T:
+def _run[T](agent: Agent[None, T], prompt: str, on_usage: Callable[[Usage], None] | None) -> T:
+    start = time.perf_counter()
     try:
-        return agent.run_sync(prompt).output
+        result = agent.run_sync(prompt)
     except FallbackExceptionGroup as group:
         # Callers handle one ModelAPIError; the last model's error says why nothing answered.
         raise group.exceptions[-1] from group
+    if on_usage:
+        seconds = round(time.perf_counter() - start, 2)
+        on_usage(Usage(result.usage.input_tokens, result.usage.output_tokens, seconds))
+    return result.output

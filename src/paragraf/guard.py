@@ -44,7 +44,7 @@ class RateLimiter:
 limiter = RateLimiter(
     per_client=int(os.environ.get("PARAGRAF_LIMIT_PER_HOUR", "10")),
     window=3600,
-    per_day=int(os.environ.get("PARAGRAF_LIMIT_PER_DAY", "300")),
+    per_day=int(os.environ.get("PARAGRAF_LIMIT_PER_DAY", "200")),
 )
 
 
