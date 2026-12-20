@@ -1,7 +1,7 @@
 # The API image, with the web page built into the Python package. The embedding model is not
 # baked in: it downloads on first start into /models (about 570 MB), which the deploy mounts
 # as a volume.
-FROM node:24-trixie-slim AS frontend
+FROM node:25-trixie-slim AS frontend
 RUN corepack enable
 WORKDIR /app/frontend
 COPY frontend/package.json frontend/pnpm-lock.yaml frontend/pnpm-workspace.yaml ./
