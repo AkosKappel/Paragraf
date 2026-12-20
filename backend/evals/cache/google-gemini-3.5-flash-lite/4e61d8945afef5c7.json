@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Áno, obchodník je povinný označiť tovar predajnou cenou a jednotkovou cenou jednoznačným a ľahko čitateľným spôsobom, pričom jednotková cena nemusí byť vyznačená, ak je zhodná s predajnou cenou, alebo ak ide o špecifické výnimky ustanovené zákonom [1]. Tovar predávaný na množstvo sa označuje len jednotkovou cenou [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 9953,
+    "output_tokens": 126,
+    "seconds": 1.17
+  }
+}

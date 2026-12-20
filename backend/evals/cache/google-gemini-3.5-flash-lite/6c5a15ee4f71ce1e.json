@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "vymáhanie pohľadávok spotrebiteľov kontaktovanie čas víkend obťažovanie"
+  },
+  "usage": {
+    "input_tokens": 158,
+    "output_tokens": 36,
+    "seconds": 0.84
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "daňové priznanie k dani z príjmov povinnosť podať fyzická osoba právnická osoba"
+  },
+  "usage": {
+    "input_tokens": 153,
+    "output_tokens": 38,
+    "seconds": 0.9
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "When a shop announces a price reduction for a good, it must state the previous price [1]. The previous price is the lowest price at which the merchant sold or provided the good during the 30-day period prior to the price reduction, or since the beginning of the sale or provision of the good if it was sold for less than 30 days [1]. In cases of consecutive price reductions, the merchant may state the price that was the previous price before the first price reduction, regardless of the time of sale or provision [1]. These rules do not apply to goods subject to rapid quality reduction or spoilage [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 8461,
+    "output_tokens": 152,
+    "seconds": 1.16
+  }
+}

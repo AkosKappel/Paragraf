@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "mzda za nadčasy ročný limit hodín nadčasovej práce Zákonník práce"
+  },
+  "usage": {
+    "input_tokens": 166,
+    "output_tokens": 34,
+    "seconds": 1.15
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "všeobecná premlčacia doba premlčanie plynutie premlčacej doby Občiansky zákonník"
+  },
+  "usage": {
+    "input_tokens": 152,
+    "output_tokens": 43,
+    "seconds": 0.7
+  }
+}

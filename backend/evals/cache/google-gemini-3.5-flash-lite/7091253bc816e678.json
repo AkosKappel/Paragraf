@@ -1,0 +1,15 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Nie, takáto výpoveď nie je platná. Výpoveď musí byť písomná a doručená (okrem iných zákonných požiadaviek), inak je neplatná [1]. Písomnosti zamestnávateľa týkajúce sa skončenia pracovného pomeru sa navyše musia doručovať do vlastných rúk na pracovisku, v byte, kdekoľvek bude zamestnanec zastihnutý, alebo prostredníctvom poštového podniku ako doporučená zásielka [2].",
+    "sources": [
+      1,
+      2
+    ]
+  },
+  "usage": {
+    "input_tokens": 4628,
+    "output_tokens": 149,
+    "seconds": 5.51
+  }
+}

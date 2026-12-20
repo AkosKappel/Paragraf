@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "To become the owner of land (real estate) through in good faith possession (vydržanie), you must have it in continuous possession for a period of ten years [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 2685,
+    "output_tokens": 60,
+    "seconds": 1.09
+  }
+}

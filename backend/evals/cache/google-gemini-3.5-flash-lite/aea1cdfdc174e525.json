@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "pracovný čas nadčas ročný limit obmedzenie nariadenie zamestnávateľom Zákonník práce"
+  },
+  "usage": {
+    "input_tokens": 175,
+    "output_tokens": 39,
+    "seconds": 1.44
+  }
+}

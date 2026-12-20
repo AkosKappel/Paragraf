@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "úhrada diaľničnej známky cena ročná známka vymedzené úseky diaľnic"
+  },
+  "usage": {
+    "input_tokens": 153,
+    "output_tokens": 38,
+    "seconds": 0.89
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "output": {
+    "supported": false,
+    "answer": "Answering requires external knowledge not found in the sources.",
+    "sources": []
+  },
+  "usage": {
+    "input_tokens": 3186,
+    "output_tokens": 33,
+    "seconds": 0.98
+  }
+}

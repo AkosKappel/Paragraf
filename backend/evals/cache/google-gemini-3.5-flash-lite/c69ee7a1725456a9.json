@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Súhlas autora na to nepotrebujete. Do autorského práva nezasahuje osoba, ktorá bez súhlasu autora použije dielo trvalo umiestnené na verejnom priestranstve (napríklad na námestí) vyhotovením rozmnoženiny alebo verejným rozširovaním prevodom vlastníckeho práva [1]. Toto neplatí len pre vyhotovenie rozmnoženiny architektonického diela stavbou a pre verejné rozširovanie odplatným prevodom vlastníckeho práva hmotnej trojrozmernej rozmnoženiny diela výtvarného umenia, ktorá nemá formu rytiny alebo reliéfu [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 3325,
+    "output_tokens": 178,
+    "seconds": 1.02
+  }
+}

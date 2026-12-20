@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "zákon o dani z príjmov nezdaniteľná časť základu dane sadzba dane príjmy zo závislej činnosti"
+  },
+  "usage": {
+    "input_tokens": 163,
+    "output_tokens": 47,
+    "seconds": 1.21
+  }
+}

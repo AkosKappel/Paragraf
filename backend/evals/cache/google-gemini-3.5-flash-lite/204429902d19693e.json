@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "odpovednosť za vady predanej veci reklamácia práva spotrebiteľa výmena veci oprava lehota"
+  },
+  "usage": {
+    "input_tokens": 174,
+    "output_tokens": 42,
+    "seconds": 0.6
+  }
+}

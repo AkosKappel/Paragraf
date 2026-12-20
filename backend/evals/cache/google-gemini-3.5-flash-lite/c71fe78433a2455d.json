@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "sadzba dane z príjmov fyzických osób základ základu dane"
+  },
+  "usage": {
+    "input_tokens": 148,
+    "output_tokens": 32,
+    "seconds": 0.81
+  }
+}

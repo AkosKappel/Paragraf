@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "oprávnenia inšpektorov Slovenskej obchodnej inšpekcie kontrolná činnosť kontrolný nákup anonymný nákup zákona o ochrane spotrebiteľa"
+  },
+  "usage": {
+    "input_tokens": 149,
+    "output_tokens": 56,
+    "seconds": 2.62
+  }
+}

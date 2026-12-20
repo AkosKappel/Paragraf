@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "výška prídavku na dieťa mesačne suma zákon o prídavku na dieťa"
+  },
+  "usage": {
+    "input_tokens": 154,
+    "output_tokens": 36,
+    "seconds": 0.51
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "You get at least five weeks of holiday in a calendar year [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 3284,
+    "output_tokens": 38,
+    "seconds": 13.05
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "splatnosť mzdy výplatný termín predchádzajúci kalendárny mesiac Zákonník práce"
+  },
+  "usage": {
+    "input_tokens": 161,
+    "output_tokens": 39,
+    "seconds": 0.62
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "výmera dovolenky základná výmera vek zamestnanca Zákonník práce"
+  },
+  "usage": {
+    "input_tokens": 159,
+    "output_tokens": 34,
+    "seconds": 0.66
+  }
+}

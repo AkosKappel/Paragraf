@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "dedenie zo zákona dedičská skupina manželka deti účasť na dedičstve poručiteľ závet"
+  },
+  "usage": {
+    "input_tokens": 161,
+    "output_tokens": 41,
+    "seconds": 0.61
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Áno, do autorského práva nezasahuje fyzická osoba, ktorá bez súhlasu autora použije dielo vyhotovením rozmnoženiny pre svoju súkromnú potrebu na účel, ktorý nie je priamo ani nepriamo obchodný. [1]",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 2136,
+    "output_tokens": 82,
+    "seconds": 2.15
+  }
+}

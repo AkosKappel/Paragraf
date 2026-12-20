@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "materská dovolenka trvanie zákaz výpovede pracovný pomer"
+  },
+  "usage": {
+    "input_tokens": 163,
+    "output_tokens": 30,
+    "seconds": 0.57
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "No, an announcement of a price reduction must be based on the previous price, which is defined as the lowest price at which the trader sold or provided the goods in the 30-day period prior to the price reduction (or since the beginning of sales if the goods were sold for less than 30 days) [1]. Raising the price shortly before to artificially inflate the discount would violate this requirement.",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 7343,
+    "output_tokens": 106,
+    "seconds": 1.2
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Za prácu vo sviatok (Veľkonočný pondelok) vám patrí dosiahnutá mzda a mzdové zvýhodnenie najmenej 100 % vášho priemerného zárobku. Za prácu v nedeľu vám patrí dosiahnutá mzda a mzdové zvýhodnenie za každú hodinu práce v nedeľu najmenej v sume 100 % minimálnej mzdy v eurách za hodinu (pričom za určitých podmienok u konkrétnych zamestnávateľov možno dohodnúť nižšiu sumu mzdového zvýhodnenia, najmenej však 90 % minimálnej mzdy). [1, 2]",
+    "sources": [
+      1,
+      2
+    ]
+  },
+  "usage": {
+    "input_tokens": 5437,
+    "output_tokens": 191,
+    "seconds": 4.28
+  }
+}

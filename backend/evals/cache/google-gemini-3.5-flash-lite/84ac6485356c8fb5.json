@@ -1,0 +1,16 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Income from the rental of real estate is subject to tax under Section 6 of the Income Tax Act [1, 2], but if the total of these rental income and certain other income does not exceed 500 euros in the tax period, it is exempt from tax (if they exceed 500 euros, only the amount above 500 euros is included in the tax base) [3].",
+    "sources": [
+      1,
+      2,
+      3
+    ]
+  },
+  "usage": {
+    "input_tokens": 15574,
+    "output_tokens": 112,
+    "seconds": 4.12
+  }
+}

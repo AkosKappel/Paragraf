@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "premlčacia doba premlčanie právo vrátiť pôžičku zmluva o pôžičke premlčanie práva na vydanie bezdôvodného obohatenia premlčacia doba päť rokov Občiansky zákonník"
+  },
+  "usage": {
+    "input_tokens": 174,
+    "output_tokens": 72,
+    "seconds": 0.73
+  }
+}

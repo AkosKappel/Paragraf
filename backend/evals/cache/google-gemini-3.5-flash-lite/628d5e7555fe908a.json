@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Income from the sale of a movable item (such as a car) is exempt from tax, provided it was not included in business assets within five years of being removed from them [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 19935,
+    "output_tokens": 61,
+    "seconds": 1.1
+  }
+}

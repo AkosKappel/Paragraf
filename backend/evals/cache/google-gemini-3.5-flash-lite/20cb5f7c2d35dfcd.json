@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "sposobilosť na právne úkony plnoletosť uzavretie manželstva maloletá osoba"
+  },
+  "usage": {
+    "input_tokens": 156,
+    "output_tokens": 39,
+    "seconds": 0.77
+  }
+}

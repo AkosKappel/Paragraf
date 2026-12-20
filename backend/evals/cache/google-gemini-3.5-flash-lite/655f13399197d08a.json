@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "odstupné výpoveď pracovný pomer trvanie zamestnania výška odstupné§ 76 Zákonník práce"
+  },
+  "usage": {
+    "input_tokens": 159,
+    "output_tokens": 43,
+    "seconds": 0.74
+  }
+}

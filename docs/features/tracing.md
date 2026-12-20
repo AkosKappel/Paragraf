@@ -6,6 +6,8 @@ Every `ask`, `search` and API request can send an OpenTelemetry trace: a span pe
 ask                                  question, answered, cited §
 ├── retrieve                         strategy, k, retrieved §
 │   ├── embed
+│   ├── rewrite                      the rewritten query
+│   │   └── invoke_agent Query
 │   └── rerank
 │       └── invoke_agent Ranking     input and output tokens
 │           └── chat gemini-3.5-flash-lite

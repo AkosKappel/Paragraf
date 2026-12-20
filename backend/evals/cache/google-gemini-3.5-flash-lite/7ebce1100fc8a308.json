@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "oznámenie zriadenia prevádzkarne lehota živnostenský úrad"
+  },
+  "usage": {
+    "input_tokens": 162,
+    "output_tokens": 35,
+    "seconds": 0.54
+  }
+}

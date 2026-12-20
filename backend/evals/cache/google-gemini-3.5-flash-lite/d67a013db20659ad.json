@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "predmet autorského práva dielo § 7 Autorský zákon"
+  },
+  "usage": {
+    "input_tokens": 152,
+    "output_tokens": 31,
+    "seconds": 0.91
+  }
+}

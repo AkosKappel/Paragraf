@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "skusobna doba dlzka trvania pracovny pomer"
+  },
+  "usage": {
+    "input_tokens": 148,
+    "output_tokens": 27,
+    "seconds": 1.38
+  }
+}

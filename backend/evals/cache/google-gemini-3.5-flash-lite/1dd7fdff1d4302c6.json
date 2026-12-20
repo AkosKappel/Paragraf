@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "agresívna obchodná praktika vymedzenie klamlivé a agresívne obchodné praktiky zákon o ochrane spotrebiteľa"
+  },
+  "usage": {
+    "input_tokens": 148,
+    "output_tokens": 45,
+    "seconds": 1.17
+  }
+}

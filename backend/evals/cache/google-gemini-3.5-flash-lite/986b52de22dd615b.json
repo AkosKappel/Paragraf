@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "písomná forma zmluvy prevod nehnuteľnosti kúpna zmluva"
+  },
+  "usage": {
+    "input_tokens": 153,
+    "output_tokens": 36,
+    "seconds": 0.63
+  }
+}

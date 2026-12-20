@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "odpočet daňovej straty doba uplatnenia zákona o dani z príjmov"
+  },
+  "usage": {
+    "input_tokens": 152,
+    "output_tokens": 37,
+    "seconds": 4.57
+  }
+}

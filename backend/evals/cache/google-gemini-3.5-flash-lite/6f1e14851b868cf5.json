@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "autorské právo verejné priestranstvo dielá umiestnené na verejnom priestranstve vyhotovenie rozmnoženiny šírenie verejná licenčná obmedzenia autorského práva súsošie fotografia"
+  },
+  "usage": {
+    "input_tokens": 155,
+    "output_tokens": 70,
+    "seconds": 1.46
+  }
+}

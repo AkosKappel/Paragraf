@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Yes, a legal transaction (contract) made by a non-entrepreneur individual is invalid if someone exploits their financial distress, among other factors, and makes them promise or provide performance whose asset value is in gross disproportion to the mutual performance [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 4702,
+    "output_tokens": 73,
+    "seconds": 1.64
+  }
+}

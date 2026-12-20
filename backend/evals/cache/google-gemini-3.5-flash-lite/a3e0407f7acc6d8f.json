@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "zodpovednosť za vady premlčacia doba uplatnenie reklamácie spotrebiteľ kúpna zmluva"
+  },
+  "usage": {
+    "input_tokens": 162,
+    "output_tokens": 43,
+    "seconds": 0.88
+  }
+}

@@ -42,7 +42,8 @@ Two projects: `backend/` (Python, uv only, `uv.lock`) and `frontend/` (SvelteKit
 | `backend/src/paragraf/embed.py` | bge-m3 embeddings (int8 ONNX through fastembed) |
 | `backend/src/paragraf/db.py` | Storing chunks, vector and keyword search |
 | `backend/src/paragraf/retrieval.py` | Retrieval strategies (vector, hybrid with RRF, rerank) |
-| `backend/src/paragraf/rerank.py` | LLM reranking of the vector top 20 |
+| `backend/src/paragraf/rewrite.py` | LLM rewrite of the question into legal Slovak, searched alongside it |
+| `backend/src/paragraf/rerank.py` | LLM reranking of the 20 candidates |
 | `backend/src/paragraf/llm.py` | The one place that calls the hosted LLM |
 | `backend/src/paragraf/ingest.py` | Corpus download, parse, embed, store |
 | `backend/src/paragraf/language.py` | English or Slovak, for the answer prompt and the eval |

@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "odstúpenie od zmluvy uzatvorenej na diaľku lehota spotrebiteľa"
+  },
+  "usage": {
+    "input_tokens": 155,
+    "output_tokens": 38,
+    "seconds": 0.74
+  }
+}

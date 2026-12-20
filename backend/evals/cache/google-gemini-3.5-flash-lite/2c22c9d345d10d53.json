@@ -1,0 +1,15 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Yes, for night work you are entitled to a wage enhancement (mzdové zvýhodnenie) for each hour of night work in addition to your achieved wage, which is at least 40% of the hourly minimum wage, or at least 50% if you perform risky work [1]. (Night work is defined as work performed between 22:00 and 6:00 [3].)",
+    "sources": [
+      1,
+      3
+    ]
+  },
+  "usage": {
+    "input_tokens": 4064,
+    "output_tokens": 112,
+    "seconds": 0.98
+  }
+}

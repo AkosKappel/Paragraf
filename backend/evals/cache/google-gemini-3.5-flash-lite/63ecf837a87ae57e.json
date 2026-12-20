@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Based on the law, the basic holiday entitlement is at least four weeks [1]. However, your holiday is at least five weeks if you reach at least 33 years of age by the end of the respective calendar year, or if you permanently care for a child [1]. Since you turn 35 this year, your holiday entitlement is at least five weeks [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 2098,
+    "output_tokens": 100,
+    "seconds": 0.92
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Áno, ak otec zomrel bez závetu, dedia v prvej skupine jeho deti a manžel (vaša mama) rovnakým dielom [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 1896,
+    "output_tokens": 60,
+    "seconds": 0.69
+  }
+}

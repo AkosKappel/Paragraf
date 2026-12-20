@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Paragraph 52 Zákonníka práce upravuje domácku prácu a teleprácu [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 11498,
+    "output_tokens": 48,
+    "seconds": 5.42
+  }
+}

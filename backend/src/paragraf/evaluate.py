@@ -12,7 +12,7 @@ from statistics import mean, median
 from pydantic import BaseModel
 from pydantic_ai.exceptions import ModelRateLimitError, ModelUnavailableError
 
-from paragraf import answer, db, language, rerank, retrieval
+from paragraf import answer, db, language, rerank, retrieval, rewrite
 from paragraf.embed import embed
 from paragraf.llm import Usage, complete, model_name
 
@@ -170,9 +170,13 @@ def run(
     def reranker(question: str, hits: list[db.Hit]) -> list[db.Hit]:
         return rerank.rerank(question, hits, law_names, recorded)
 
+    def rewriter(question: str):
+        [vector] = embed([rewrite.rewrite(question, recorded)])
+        return vector
+
     with db.connect() as conn:
         all_hits = [
-            retrieval.retrieve(conn, q.question, v, K, strategy, reranker)
+            retrieval.retrieve(conn, q.question, v, K, strategy, reranker, rewriter)
             for q, v in zip(questions, vectors, strict=True)
         ]
 

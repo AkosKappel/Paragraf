@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "určenie výživného maloletého dieťaťa rozsah vyživovacej povinnosti schopnosti možnosti a majetkové pomery rodičov životná úroveň"
+  },
+  "usage": {
+    "input_tokens": 160,
+    "output_tokens": 52,
+    "seconds": 0.75
+  }
+}

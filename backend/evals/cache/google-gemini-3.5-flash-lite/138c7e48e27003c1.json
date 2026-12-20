@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Všeobecná premlčacia doba je trojročná a plynie odo dňa, keď sa právo mohlo vykonať po prvý raz, pokiaľ v ďalších ustanoveniach nie je uvedené inak.",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 1410,
+    "output_tokens": 76,
+    "seconds": 4.9
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "označenie tovaru jednotkovou cenou spotrebiteľ predaj \topotrebenie\tcena\todborné\tinformácie"
+  },
+  "usage": {
+    "input_tokens": 160,
+    "output_tokens": 46,
+    "seconds": 7.21
+  }
+}

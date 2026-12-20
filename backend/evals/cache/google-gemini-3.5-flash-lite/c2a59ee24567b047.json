@@ -1,0 +1,16 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Obchodník (e-shop) je povinný vrátiť spotrebiteľovi všetky platby do 14 dní odo dňa doručenia oznámenia o odstúpení od zmluvy uzavretej na diaľku alebo uzavretej mimo prevádzkových priestorov [1, 3]. Pri kúpnych zmluvách však obchodník nemusí vrátiť platby pred tým, ako mu je tovar doručený, alebo kým spotrebiteľ nepreukáže zaslanie tovaru späť, ibaže navrhne osobné vyzdvihnutie [1]. Pri odstúpení od kúpnej zmluvy podľa Občianskeho zákonníka predávajúci vráti kúpnu cenu najneskôr do 14 dní odo dňa vrátenia veci alebo po preukázaní jej zaslania predávajúcemu, podľa toho, čo nastane skôr [2].",
+    "sources": [
+      1,
+      2,
+      3
+    ]
+  },
+  "usage": {
+    "input_tokens": 8365,
+    "output_tokens": 239,
+    "seconds": 2.41
+  }
+}

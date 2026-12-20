@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "No, that is not allowed. A trader must determine the price reduction based on the previous price, which is defined as the lowest price at which the trader sold or provided the goods in the 30-day period prior to the price reduction [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 5271,
+    "output_tokens": 75,
+    "seconds": 1.48
+  }
+}

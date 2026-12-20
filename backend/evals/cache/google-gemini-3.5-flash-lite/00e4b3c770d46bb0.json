@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "vznik živnostenského oprávnenia deň živnostník fyzická osoba podnikateľ živnostenský zákon"
+  },
+  "usage": {
+    "input_tokens": 155,
+    "output_tokens": 39,
+    "seconds": 1.27
+  }
+}

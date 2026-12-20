@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "odstúpenie od zmluvy spotrebiteľom lehota vrátenie plnení peňažných prostriedkov e-shop"
+  },
+  "usage": {
+    "input_tokens": 164,
+    "output_tokens": 47,
+    "seconds": 1.11
+  }
+}

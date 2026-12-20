@@ -51,7 +51,7 @@ question
 
 ## Evaluation
 
-[backend/evals/questions.jsonl](backend/evals/questions.jsonl) holds 82 hand-written questions, half in Slovak and half in English. 14 have no answer in the corpus and test that Paragraf declines. The first 57 paraphrase the text of their provision; the rest are harder on purpose: everyday wording ("my boss wants me to work on Christmas Day"), answers spread over two §, questions about laws that are not in the corpus, and § asked for by number.
+[backend/evals/questions.jsonl](backend/evals/questions.jsonl) holds 98 hand-written questions, half in Slovak and half in English. 14 have no answer in the corpus and test that Paragraf declines. The first 57 paraphrase the text of their provision; the rest are harder on purpose: everyday wording ("my boss wants me to work on Christmas Day"), answers spread over two §, questions about laws that are not in the corpus, and § asked for by number.
 
 Each run writes a dated report to [backend/evals/results/](backend/evals/results/). Model responses are cached and committed, so a rerun reproduces the numbers without spending quota.
 
@@ -59,8 +59,9 @@ Finding the right provision, on the answerable questions:
 
 | Strategy | Right § first | In the top 5 | On everyday wording, first |
 | --- | --- | --- | --- |
-| Vector search | 0.66 | 0.88 | 0.20 |
-| **Vector top 20, reranked by the LLM** | **0.94** | **0.97** | **0.70** |
+| Vector search (82 questions) | 0.66 | 0.88 | 0.20 |
+| Vector top 20, reranked by the LLM | 0.89 | 0.93 | 0.69 |
+| **The question also rewritten into legal terms, then reranked** | **0.95** | **1.00** | **0.92** |
 
 Hybrid search (vector and keyword results fused) was measured on the first 57 questions and ranked worse than vector search alone (right § first 0.57 against 0.74).
 
@@ -68,11 +69,11 @@ Answers, with reranking:
 
 | Metric | Result |
 | --- | --- |
-| Refusal accuracy (answers what it can, declines what it cannot) | 0.98 |
-| Citation precision / recall | 0.86 / 0.96 |
-| Answer in the language of the question | 0.98 |
+| Refusal accuracy (answers what it can, declines what it cannot) | 0.99 |
+| Citation precision / recall | 0.84 / 0.97 |
+| Answer in the language of the question | 0.99 |
 
-A question costs two model calls, about 23,000 input tokens and 3 seconds at the median: reranking reads 20 § (16,000 tokens), answering reads 8 (7,000). A second run with no cache reproduced the numbers above.
+A question costs three model calls, about 22,000 input tokens and 4 seconds at the median: the rewrite is small, reranking reads 20 § (15,000 tokens), answering reads 8 (7,000).
 
 The full tables, by language and question kind, are in [docs/features/evaluation.md](docs/features/evaluation.md).
 
@@ -84,7 +85,7 @@ Kept because they shaped the design as much as what did work:
 - **A local cross-encoder was too slow.** `bge-reranker-v2-m3` ranked well but took 145 to 200 seconds per question on the CPU. One extra LLM call takes 2 to 5 seconds ([0009](docs/decisions/0009-llm-reranker-by-default.md)).
 - **"Answer in the language of the question" was ignored.** After pages of Slovak sources, the model answered 91 % of English questions in Slovak. Repeating the rule and letting the model name the language first both failed; naming the language from code fixed it ([0011](docs/decisions/0011-answer-language-named-in-the-prompt.md)).
 - **The fallback model invented answers.** It ranked as well as the default, but answered all four questions about laws outside the corpus, so it backs up reranking only ([0012](docs/decisions/0012-fallback-model-for-reranking-only.md)).
-- **Everyday wording is still the weak spot.** "I lent a friend money five years ago" never reaches limitation periods (premlčanie): the right § is not in the top 50. Rewriting the question into legal terms before searching is the next step.
+- **More candidates did not fix everyday wording.** "I lent a friend money five years ago" never reaches limitation periods (premlčanie): the right § is not even in the vector top 50. Rewriting the question into legal terms did, but only mixed with the question's own results; the rewrite alone lost questions that were already worded like the law ([0014](docs/decisions/0014-rewrite-the-question-before-searching.md)).
 
 ## Using it
 

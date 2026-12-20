@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "klamlivá obchodná praktika zľava zvýšenie ceny pred akciou zákon o ochrane spotrebiteľa"
+  },
+  "usage": {
+    "input_tokens": 163,
+    "output_tokens": 40,
+    "seconds": 0.75
+  }
+}

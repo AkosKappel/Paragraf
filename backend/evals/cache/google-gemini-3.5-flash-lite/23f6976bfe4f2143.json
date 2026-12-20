@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Áno, dedičia môžu po smrti živnostníka pokračovať v živnosti až do skončenia konania o prejednaní dedičstva, a to dedičia zo zákona (ak niet dedičov zo závetu) alebo dedičia zo závetu. Po skončení konania o dedičstve môžu v živnosti pokračovať tie osoby, ktoré nadobudli majetkový podiel používaný na prevádzkovanie živnosti, ak do šiestich mesiacov od skončenia konania o dedičstve získajú vlastné živnostenské oprávnenie.",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 3083,
+    "output_tokens": 156,
+    "seconds": 1.17
+  }
+}

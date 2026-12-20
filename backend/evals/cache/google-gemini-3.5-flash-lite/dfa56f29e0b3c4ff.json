@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "vedenie motorového vozidla vekový limit vodičské oprávnenie skupina vodičského oprávnenia vek"
+  },
+  "usage": {
+    "input_tokens": 150,
+    "output_tokens": 42,
+    "seconds": 1.04
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Yes, a school can use a student's school work under certain conditions. The author of a school work is required, upon the school's request, to conclude a non-exclusive and gratuitous license agreement for the use of the work in a manner that is neither directly nor indirectly commercial, provided it can be reasonably required [1]. Additionally, a school may use a school work without the author's consent for the free performance of tasks belonging to the subject of its activity [2]. Furthermore, a university or external institution is entitled to use a work created by a student for the purposes of promoting the institution, the work, or its author [1].",
+    "sources": [
+      1,
+      2
+    ]
+  },
+  "usage": {
+    "input_tokens": 4637,
+    "output_tokens": 159,
+    "seconds": 2.25
+  }
+}

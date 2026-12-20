@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "vyhotovenie rozmnoženiny pre osobnú potrebu autorský zákon dielo"
+  },
+  "usage": {
+    "input_tokens": 157,
+    "output_tokens": 34,
+    "seconds": 0.96
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "A fixed-term employment contract can be extended or re-agreed within a two-year period a maximum of two times [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 4568,
+    "output_tokens": 51,
+    "seconds": 1.59
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Yes, the employer and employee can agree in the employment contract that the employee will not perform a competing gainful activity after the termination of the employment for a specified period of up to one year [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 6446,
+    "output_tokens": 64,
+    "seconds": 4.16
+  }
+}

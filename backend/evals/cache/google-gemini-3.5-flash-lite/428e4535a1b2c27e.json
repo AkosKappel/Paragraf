@@ -1,0 +1,12 @@
+{
+  "output": {
+    "supported": false,
+    "answer": "AI-generated response placeholder, relying only on provided sources: The provided sources do not contain information about whether you have to pay tax on rent received from renting out a flat.",
+    "sources": []
+  },
+  "usage": {
+    "input_tokens": 8765,
+    "output_tokens": 57,
+    "seconds": 4.96
+  }
+}

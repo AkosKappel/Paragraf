@@ -1,0 +1,17 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Áno, práčku môžete reklamovať, pretože zodpovednosť predávajúceho za vady trvá dva roky od dodania veci [1, 2, 6]. Pokiaľ ide o spôsob odstránenia vady, máte právo zvoliť si výmenu veci alebo opravu veci [1]. Nemôžete si však zvoliť spôsob, ktorý nie je možný alebo by v porovnaní s druhým spôsobom spôsobil predávajúcemu neprimerané náklady s ohľadom na hodnotu veci bez vady, závažnosť vady a ďalšie okolnosti [1].",
+    "sources": [
+      1,
+      2,
+      3,
+      6
+    ]
+  },
+  "usage": {
+    "input_tokens": 5326,
+    "output_tokens": 165,
+    "seconds": 2.52
+  }
+}

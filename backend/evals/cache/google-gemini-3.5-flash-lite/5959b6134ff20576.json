@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "vymedzenie živnosti podmienky prevádzkovania živnostenský zákon"
+  },
+  "usage": {
+    "input_tokens": 146,
+    "output_tokens": 33,
+    "seconds": 1.98
+  }
+}

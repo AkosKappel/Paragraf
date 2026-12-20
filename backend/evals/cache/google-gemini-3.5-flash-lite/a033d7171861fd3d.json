@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "ohlasenie zmeny udajov zivnostensky urad lehota"
+  },
+  "usage": {
+    "input_tokens": 159,
+    "output_tokens": 31,
+    "seconds": 0.69
+  }
+}

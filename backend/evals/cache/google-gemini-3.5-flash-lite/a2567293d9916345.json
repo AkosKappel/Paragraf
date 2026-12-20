@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "rozdiel medzi zmluvou o pôžičke a zmluvou o výpožičke predmet zmluvy peňažné prostriedky vrátenie rovnakého druhu vec na dočasné bezplatné užívanie"
+  },
+  "usage": {
+    "input_tokens": 155,
+    "output_tokens": 66,
+    "seconds": 0.93
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "As an employee, your taxable income from dependent activity is reduced by the non-taxable part of the tax base on the taxpayer [2]. The annual non-taxable part of the tax base per taxpayer is 21.0 times the living minimum if your tax base is equal to or lower than 91.8 times the living minimum [1]. If your tax base exceeds 91.8 times the living minimum, the non-taxable part is the difference between 51.6 times the living minimum and one-third of your tax base (or zero if the result is lower than zero) [1]. \n\nThe rest of the tax base for an individual is taxed at the following rates:\n- 19% of the part of the tax base that does not exceed 154.8 times the valid living minimum [3];\n- 25% of the part of the tax base that exceeds 154.8 times and does not exceed 212.4 times the valid living minimum [3];\n- 30% of the part of the tax base that exceeds 212.4 times and does not exceed 264 times the valid living minimum [3];\n- 35% of the part of the tax base that exceeds 264 times the valid living minimum [3].",
+    "sources": [
+      1,
+      2,
+      3
+    ]
+  },
+  "usage": {
+    "input_tokens": 19895,
+    "output_tokens": 311,
+    "seconds": 1.68
+  }
+}

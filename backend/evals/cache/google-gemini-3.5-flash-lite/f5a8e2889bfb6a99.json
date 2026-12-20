@@ -1,0 +1,15 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Nie, dar (okrem darov poskytnutých v súvislosti s výkonom činnosti alebo poskytovateľovi zdravotnej starostlivosti od držiteľa) a príjem získaný darovaním nie je predmetom dane [1, 8].",
+    "sources": [
+      1,
+      8
+    ]
+  },
+  "usage": {
+    "input_tokens": 23313,
+    "output_tokens": 78,
+    "seconds": 1.12
+  }
+}

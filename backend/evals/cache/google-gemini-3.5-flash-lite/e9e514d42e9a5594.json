@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "živnostenský zákon oprava bicyklov remeselná živnosť viazaná živnosť odborná spôsobilosť výučný list"
+  },
+  "usage": {
+    "input_tokens": 168,
+    "output_tokens": 46,
+    "seconds": 1.12
+  }
+}

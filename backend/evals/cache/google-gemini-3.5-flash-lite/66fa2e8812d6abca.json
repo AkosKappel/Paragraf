@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "skončenie nájmu bytu výpoveď výpovedná lehota nájomca prenajímateľ"
+  },
+  "usage": {
+    "input_tokens": 174,
+    "output_tokens": 41,
+    "seconds": 1.74
+  }
+}

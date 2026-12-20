@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "autorské dielo študenta školské dielo použitie školského diela licencia mzda odmena pre školy"
+  },
+  "usage": {
+    "input_tokens": 151,
+    "output_tokens": 40,
+    "seconds": 0.95
+  }
+}

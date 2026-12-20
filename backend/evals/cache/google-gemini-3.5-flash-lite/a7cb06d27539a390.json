@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "predmet dane darovanie nehnuteľnosti oslobodenie od dane príjem z daru peňažný dar príbuzný v priamom rade"
+  },
+  "usage": {
+    "input_tokens": 165,
+    "output_tokens": 48,
+    "seconds": 1.13
+  }
+}

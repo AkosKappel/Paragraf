@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "nehnuteľnosť prečnievajúce konáre stromov imisia obťažovanie úprava stromov vlastnícke právo susedské práva"
+  },
+  "usage": {
+    "input_tokens": 162,
+    "output_tokens": 50,
+    "seconds": 3.82
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "skončenie pracovného pomeru v skúšobnej dobe zamestnancom"
+  },
+  "usage": {
+    "input_tokens": 158,
+    "output_tokens": 34,
+    "seconds": 1.01
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "Trestný čin krádeže trestná sadzba Zákonník trestný"
+  },
+  "usage": {
+    "input_tokens": 152,
+    "output_tokens": 33,
+    "seconds": 1.76
+  }
+}

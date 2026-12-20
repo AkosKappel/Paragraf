@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "predchádzajúca cena zľava z ceny informovanie o spotrebiteľovi cenová zvýhodnenie"
+  },
+  "usage": {
+    "input_tokens": 157,
+    "output_tokens": 39,
+    "seconds": 0.79
+  }
+}

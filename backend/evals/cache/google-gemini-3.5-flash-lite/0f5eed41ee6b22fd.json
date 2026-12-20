@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "Zákonník práce pracovný čas prestávka v práci na odpočinok a jedenie právo zamestnanca"
+  },
+  "usage": {
+    "input_tokens": 173,
+    "output_tokens": 42,
+    "seconds": 1.21
+  }
+}

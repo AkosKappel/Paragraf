@@ -1,6 +1,7 @@
 """Retrieval strategies (docs/features/search.md). Evaluation decides the default."""
 
 from collections.abc import Callable
+from itertools import chain, zip_longest
 from typing import Literal
 
 import numpy as np
@@ -14,9 +15,12 @@ DEFAULT: Strategy = "rerank"
 
 # (question, candidates) -> the same candidates, best first
 Reranker = Callable[[str, list[db.Hit]], list[db.Hit]]
+# question -> the embedding of the question in the statutes' words, None if unavailable
+Rewriter = Callable[[str], np.ndarray | None]
 
 CANDIDATES = 50  # taken from each list before fusing
-# Vector search has every expected § in its top 20 on the eval set (recall@20 1.00).
+# Interleaving the rewritten and the original question's results puts every expected §
+# of the eval set into the top 20 (docs/decisions/0014).
 RERANK_CANDIDATES = 20
 RRF_K = 60  # the usual constant from the RRF paper; damps the weight of top ranks
 
@@ -36,6 +40,15 @@ def rrf(rankings: list[list[db.Hit]], k: int) -> list[db.Hit]:
     return [db.Hit(chunks[key], scores[key]) for key in best]
 
 
+def interleave(first: list[db.Hit], second: list[db.Hit]) -> list[db.Hit]:
+    """Takes the two rankings in turn and drops repeats, so the top of each gets in."""
+    merged: dict[tuple[str, str], db.Hit] = {}
+    for hit in chain.from_iterable(zip_longest(first, second)):
+        if hit is not None:
+            merged.setdefault((hit.chunk.law, hit.chunk.anchor), hit)
+    return list(merged.values())
+
+
 def retrieve(
     conn: psycopg.Connection,
     question: str,
@@ -43,13 +56,17 @@ def retrieve(
     k: int,
     strategy: Strategy,
     reranker: Reranker | None = None,
+    rewriter: Rewriter | None = None,
 ) -> list[db.Hit]:
     if strategy == "vector":
         return db.vector_search(conn, vector, k)
     if strategy == "rerank":
         if reranker is None:
             raise ValueError("the rerank strategy needs a reranker")
-        candidates = db.vector_search(conn, vector, max(k, RERANK_CANDIDATES))
+        n = max(k, RERANK_CANDIDATES)
+        candidates = db.vector_search(conn, vector, n)
+        if rewriter is not None and (rewritten := rewriter(question)) is not None:
+            candidates = interleave(db.vector_search(conn, rewritten, n), candidates)[:n]
         return reranker(question, candidates)[:k]
     return rrf(
         [

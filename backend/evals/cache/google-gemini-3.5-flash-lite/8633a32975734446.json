@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Predávajúci musí odstránić vadu v primeranej lehote, ktorá nesmie byť dlhšia ako 30 dní odo dňa vytknutia vady, pokiaľ dlhšiu lehotu neodôvodňuje objektívny dôvod, ktorý predávajúci nemôže ovplyvniť [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 3910,
+    "output_tokens": 97,
+    "seconds": 2.65
+  }
+}

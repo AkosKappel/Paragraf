@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "obmedzenie zárobkovej činnosti po skončení pracovného pomeru konkurenčná doložka trvanie"
+  },
+  "usage": {
+    "input_tokens": 159,
+    "output_tokens": 38,
+    "seconds": 0.61
+  }
+}

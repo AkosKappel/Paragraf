@@ -2,7 +2,7 @@
 
 from functools import partial
 
-from paragraf import db, rerank, retrieval
+from paragraf import db, rerank, retrieval, rewrite
 from paragraf.answer import Answer, answer
 from paragraf.embed import embed
 from paragraf.llm import complete
@@ -19,12 +19,21 @@ def retrieve(
         with tracer.start_as_current_span("rerank"):
             return rerank.rerank_or_keep(question, hits, names, complete)
 
+    def rewriter(question: str):
+        with tracer.start_as_current_span("rewrite") as span:
+            text = rewrite.rewrite_or_none(question, complete)
+            if text is None:
+                return None
+            span.set_attribute("paragraf.rewritten", text)
+            [vector] = embed([text])
+            return vector
+
     with tracer.start_as_current_span("retrieve") as span:
         span.set_attributes({"paragraf.strategy": strategy, "paragraf.k": k})
         with tracer.start_as_current_span("embed"):
             [vector] = embed([question])
         with db.connect() as conn:
-            hits = retrieval.retrieve(conn, question, vector, k, strategy, reranker)
+            hits = retrieval.retrieve(conn, question, vector, k, strategy, reranker, rewriter)
         span.set_attribute("paragraf.retrieved", [f"{h.chunk.law} {h.chunk.label}" for h in hits])
         return hits
 

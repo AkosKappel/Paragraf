@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "No, if you find a lost item, you are required to return it to the owner, or if the owner is unknown, to hand it over to the appropriate state authority [1]. If the owner does not claim it within one year from its handover, the item becomes the property of the state [1]. However, as a finder, you have the right to reimbursement of necessary expenses and a finder's fee amounting to ten percent of the finding's value [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 4405,
+    "output_tokens": 120,
+    "seconds": 0.97
+  }
+}

@@ -4,7 +4,7 @@
 
 | Strategy | hit@1 | hit@5 | MRR@10 | LLM calls |
 | --- | --- | --- | --- | --- |
-| `rerank` (default) | 0.98 | 1.00 | 0.99 | 1 |
+| `rerank` (default) | 0.98 | 1.00 | 0.99 | 2 |
 | `vector` | 0.74 | 0.94 | 0.83 | 0 |
 | `hybrid` | 0.57 | 0.94 | 0.72 | 0 |
 
@@ -17,10 +17,11 @@ Questions in English find Slovak provisions because bge-m3 maps both languages i
 
 ## Rerank (default)
 
-1. **Candidates:** the vector top 20. On the eval set every expected § is among them (recall@20 1.00), so the problem left is their order.
-2. **Ranking:** one LLM call gets the question and the 20 numbered candidates (law, § label, heading, full text) and returns a `Ranking`: the numbers of the helpful sources, most useful first (`rerank.py`).
-3. **Reorder:** `rerank.reorder` puts the ranked sources first and the rest after them in vector order. Unknown or repeated numbers are ignored, so a sloppy ranking never drops a candidate.
-4. The top `k` go on to the answer step, which therefore costs two LLM calls per question.
+1. **Rewrite:** one LLM call turns the question into Slovak legal terms (`rewrite.py`): "I lent a friend money five years ago" becomes a query about premlčanie and the loan contract. Without it, everyday wording left 6 of 26 everyday eval questions with no right § among the candidates ([0014](../decisions/0014-rewrite-the-question-before-searching.md)).
+2. **Candidates:** the vector top 20 of the rewrite and of the question, taken in turn with repeats dropped, 20 in all (`retrieval.interleave`). On the eval set every expected § is among them, so the problem left is their order.
+3. **Ranking:** one LLM call gets the question and the 20 numbered candidates (law, § label, heading, full text) and returns a `Ranking`: the numbers of the helpful sources, most useful first (`rerank.py`).
+4. **Reorder:** `rerank.reorder` puts the ranked sources first and the rest after them in vector order. Unknown or repeated numbers are ignored, so a sloppy ranking never drops a candidate.
+5. The top `k` go on to the answer step, which therefore costs three LLM calls per question. The rewrite is small: about 160 input and 40 output tokens, 0.9 s at the median.
 
 A rerank prompt averaged 16,100 input tokens over the 82 eval questions (measured 2026-12-16; the earlier estimate from character counts was 13,000), with 16 output tokens. The call takes 1.5 s at the median and up to 21 s on `gemini-3.5-flash-lite`.
 
@@ -51,6 +52,6 @@ On the eval set (2026-12-11), hybrid lowers hit@1 from 0.74 to 0.57 and MRR from
 - No exact lookup: "§ 62 Zákonníka práce" is searched by meaning, not resolved to that §. Only the MCP tool `get_provision` looks a § up directly ([MCP tools](mcp.md)).
 - Scores from the int8 model sit in a narrow band (about 0.3 for unrelated and 0.7 for close text), so a fixed score threshold is not a reliable "nothing relevant" signal. The answer step decides that.
 - The first call loads the model, which takes a few seconds.
-- Rerank depends on the LLM and doubles the free-tier requests per question. When the default model fails, `PARAGRAF_FALLBACK_MODELS` (default `gemini-3.1-flash-lite`, its own free quota, same hit@1) takes over; when every model fails, `search`, `ask` and the API keep the vector order (`rerank_or_keep`). Evals call `rerank` without a fallback, so a failure there stops the run instead of skewing the numbers ([0012](../decisions/0012-fallback-model-for-reranking-only.md)).
-- Rerank only reorders the vector top 20. A § that vector search ranks below 20 cannot be found.
-- Everyday wording is the weak spot: with rerank, 7 of 10 everyday questions get the right § first, and the misses are § that vector search does not put in the top 20 ([evaluation](evaluation.md#all-82-questions-by-kind)).
+- Rerank depends on the LLM and triples the free-tier requests per question (rewrite, rerank, answer). When the default model fails, `PARAGRAF_FALLBACK_MODELS` (default `gemini-3.1-flash-lite`, its own free quota, same hit@1) takes over; when every model fails, `search`, `ask` and the API keep the vector order (`rerank_or_keep`). Evals call `rerank` without a fallback, so a failure there stops the run instead of skewing the numbers ([0012](../decisions/0012-fallback-model-for-reranking-only.md)).
+- Rerank only reorders 20 candidates. A § that neither the question nor its rewrite brings into the top 20 cannot be found.
+- Everyday wording was the weak spot and is mostly fixed by the rewrite: with it, 24 of 26 everyday questions get the right § first ([evaluation](evaluation.md#question-rewrite-2026-12-20)). The rewrite is one more model call that can fail; then the question's own results are the candidates.

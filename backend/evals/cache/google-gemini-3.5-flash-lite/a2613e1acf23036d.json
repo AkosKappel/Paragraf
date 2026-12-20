@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "stavebné konanie lehota na vydanie stavebného povolenia"
+  },
+  "usage": {
+    "input_tokens": 154,
+    "output_tokens": 32,
+    "seconds": 1.76
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "zahrnutie prestávky v práci do pracovného času, právo na prestávku na odpočinok a jedenie, trvanie prestávky v práci"
+  },
+  "usage": {
+    "input_tokens": 161,
+    "output_tokens": 51,
+    "seconds": 0.96
+  }
+}

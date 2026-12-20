@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Yes, a work created by an author to fulfill duties arising from an employment or similar relationship is considered an employee work [1]. For such works, the employer exercises the author's property rights in their own name and on their own account, unless agreed otherwise [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 3223,
+    "output_tokens": 78,
+    "seconds": 1.43
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "výmera dovolenki vek zamestnanca Zákonník práce"
+  },
+  "usage": {
+    "input_tokens": 157,
+    "output_tokens": 30,
+    "seconds": 0.57
+  }
+}

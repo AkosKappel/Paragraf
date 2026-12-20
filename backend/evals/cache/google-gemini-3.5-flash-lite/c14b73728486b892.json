@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "práca nadčas maximálny rozsah v kalendárnom roku Zákonník práce"
+  },
+  "usage": {
+    "input_tokens": 160,
+    "output_tokens": 34,
+    "seconds": 2.05
+  }
+}

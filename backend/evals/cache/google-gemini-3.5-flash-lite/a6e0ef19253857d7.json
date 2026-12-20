@@ -1,0 +1,17 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Yes, you can terminate your employment during the probation period in writing for any reason or without stating a reason, provided it was agreed upon in your employment contract [1, 2]. The written notice should generally be delivered at least three days before the day the employment is to end [1]. Alternatively, you can give notice for any reason or without stating a reason [5], or end the employment by agreement [3].",
+    "sources": [
+      1,
+      2,
+      3,
+      5
+    ]
+  },
+  "usage": {
+    "input_tokens": 3439,
+    "output_tokens": 114,
+    "seconds": 0.88
+  }
+}

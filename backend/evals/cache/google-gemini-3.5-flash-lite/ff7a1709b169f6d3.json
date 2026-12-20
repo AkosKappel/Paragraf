@@ -1,0 +1,16 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Pohľadávka sa vo všeobecnosti premlčuje v trojročnej premlčacej dobe, ktorá plynie odo dňa, keď sa právo mohlo vykonať po prvý raz [1, 2]. Ak uplynulo päť rokov, právo je pravdepodobne premlčané [1, 2]. Súd však na premlčanie prihliadne len na námietku dlžníka; ak sa dlžník premlčania nedovolá, právo vám možno priznať [1]. Ak by bolo právo predtým priznané súdom alebo písomne uznané dlžníkom, premlčacia doba by bola desaťročná [3].",
+    "sources": [
+      1,
+      2,
+      3
+    ]
+  },
+  "usage": {
+    "input_tokens": 2706,
+    "output_tokens": 186,
+    "seconds": 1.3
+  }
+}

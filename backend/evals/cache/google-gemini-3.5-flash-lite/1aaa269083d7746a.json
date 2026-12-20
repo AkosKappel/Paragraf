@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "hospodárenie so spoločnou vecou spoluvlastníctvo rozhodnutie väčšiny podiel spoluvlastníkov prenajatie veci"
+  },
+  "usage": {
+    "input_tokens": 171,
+    "output_tokens": 51,
+    "seconds": 1.49
+  }
+}

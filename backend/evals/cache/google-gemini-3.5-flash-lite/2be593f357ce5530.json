@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "neplatnosť právneho úkonu tieseň nápadne nevýhodné podmienky"
+  },
+  "usage": {
+    "input_tokens": 159,
+    "output_tokens": 36,
+    "seconds": 0.64
+  }
+}

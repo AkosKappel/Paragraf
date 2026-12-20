@@ -1,0 +1,15 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Ak vám zamestnávateľ dá výpoveď pre nadbytočnosť a váš pracovný pomer u neho trval najmenej jeden rok a menej ako päť rokov (v tomto prípade tri roky), výpovedná doba je najmenej dva mesiace [1, 3].",
+    "sources": [
+      1,
+      3
+    ]
+  },
+  "usage": {
+    "input_tokens": 5247,
+    "output_tokens": 89,
+    "seconds": 2.56
+  }
+}

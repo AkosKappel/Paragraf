@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "An income tax return is generally filed within three calendar months after the end of the tax period, unless the law provides otherwise [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 15428,
+    "output_tokens": 50,
+    "seconds": 1.19
+  }
+}

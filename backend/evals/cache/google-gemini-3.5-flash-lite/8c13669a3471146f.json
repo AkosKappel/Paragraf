@@ -1,0 +1,16 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "To run a trade (živnosť), a physical person must meet the general conditions of reaching the age of 18, having legal capacity, and integrity (clean criminal record regarding specific offenses related to the business subject) [1]. Additionally, they must meet special conditions if required by law or special regulations (such as professional or other competence) [2], and must not be subject to any barriers to operating a trade, such as bankruptcy-related restrictions or a court/administrative ban on the activity [5].",
+    "sources": [
+      1,
+      2,
+      5
+    ]
+  },
+  "usage": {
+    "input_tokens": 2320,
+    "output_tokens": 130,
+    "seconds": 1.56
+  }
+}

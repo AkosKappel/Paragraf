@@ -1,0 +1,15 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Podiel zaplatenej dane do výšky 2 % môžete poukázať:\n1. Ním určenej právnickej osobe (prijímateľovi), ktorou môže byť občianske združenie alebo organizačná jednotka združenia, nadácia, neinvestičný fond, nezisková organizácia poskytujúca všeobecne prospešné služby, účelové zariadenie cirkvi a náboženskej spoločnosti, organizácia s medzinárodným prvkom, Slovenský Červený kríž alebo subjekty výskumu a vývoja [1].\n2. Každému ním určenému rodičovi, ak ide o fyzickú osobu, ktorá je k 31. decembru príslušného kalendárneho roka poberateľom starobného dôchodku, invalidného dôchodku vyplácaného po dovŕšení dôchodkového veku, výsluhového dôchodku vyplácaného po dovŕšení dôchodkového veku alebo invalidného výsluhového dôchodku vyplácaného po dovŕšení dôchodkového veku, a je vaším rodičom (vlastným alebo osvojiteme) alebo osobou, ktorej ste boli zverení do starostlivosti nahrádzajúcej starostlivosť rodičov [2].",
+    "sources": [
+      1,
+      2
+    ]
+  },
+  "usage": {
+    "input_tokens": 17758,
+    "output_tokens": 318,
+    "seconds": 1.58
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "neoprávnene obťažovanie v ma vymáhanie pohľadávok ochrana osobnosti spotrebiteľ trefné konanie"
+  },
+  "usage": {
+    "input_tokens": 166,
+    "output_tokens": 45,
+    "seconds": 6.5
+  }
+}

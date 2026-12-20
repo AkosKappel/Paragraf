@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Section 7 of the Copyright Act deals with the joining of works (Spojenie diel), which includes the consent of authors to join two or more separate works into a single whole, how authors handle such combined works together, and that the rights of authors to deal with their individual connected works remain unaffected [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 3371,
+    "output_tokens": 86,
+    "seconds": 1.2
+  }
+}

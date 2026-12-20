@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "Zákonník práce § 52 prekážky v práci dôvody na strane zamestnávateľa hromadné prepúšťanie"
+  },
+  "usage": {
+    "input_tokens": 153,
+    "output_tokens": 46,
+    "seconds": 1.71
+  }
+}

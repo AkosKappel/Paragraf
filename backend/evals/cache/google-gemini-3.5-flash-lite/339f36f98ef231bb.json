@@ -1,0 +1,21 @@
+{
+  "output": {
+    "order": [
+      2,
+      19,
+      9,
+      1,
+      8,
+      10,
+      12,
+      13,
+      16,
+      17
+    ]
+  },
+  "usage": {
+    "input_tokens": 9007,
+    "output_tokens": 38,
+    "seconds": 5.49
+  }
+}

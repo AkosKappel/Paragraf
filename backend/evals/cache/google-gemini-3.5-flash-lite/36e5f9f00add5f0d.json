@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Yes, zmluvy o prevodoch nehnuteľností (contracts for the transfer of real estate, which includes houses) must be in writing.",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 1615,
+    "output_tokens": 55,
+    "seconds": 1.76
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "autorské právo umelecké dielo na verejnom priestranstve rozmnožovanie rozšírenie predaj pohľadníc súhlas autora panoráma"
+  },
+  "usage": {
+    "input_tokens": 172,
+    "output_tokens": 52,
+    "seconds": 0.7
+  }
+}

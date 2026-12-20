@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "výpovedná doba výpovedný dôvod nadbytočnosť odstupné pracovný pomեր"
+  },
+  "usage": {
+    "input_tokens": 163,
+    "output_tokens": 37,
+    "seconds": 0.91
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "If your employment is terminated by the employer with a notice due to redundancy after working for at least five years and less than ten years, you are entitled to severance pay of at least twice your average monthly earnings [1]. If the employment is terminated by agreement for the same reason after working for the same duration, you are entitled to severance pay of at least three times your average monthly earnings [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 5661,
+    "output_tokens": 103,
+    "seconds": 4.14
+  }
+}

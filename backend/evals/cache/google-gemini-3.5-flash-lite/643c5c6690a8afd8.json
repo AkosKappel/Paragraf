@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "doba trvania autorského práva po smrti autora"
+  },
+  "usage": {
+    "input_tokens": 152,
+    "output_tokens": 27,
+    "seconds": 0.65
+  }
+}

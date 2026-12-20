@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "výpovedná doba zamestnanec nadbytočnosť § 63 ods. 1 písm. b) Zákonník práce trvanie pracovného pomeru najmenej tri roky"
+  },
+  "usage": {
+    "input_tokens": 177,
+    "output_tokens": 57,
+    "seconds": 0.65
+  }
+}

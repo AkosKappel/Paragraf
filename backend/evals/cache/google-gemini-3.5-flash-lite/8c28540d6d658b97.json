@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "okamžité skončenie pracovného pomeru zamestnancom z dôvodu nevyplatenia mzdy výpovedná doba"
+  },
+  "usage": {
+    "input_tokens": 170,
+    "output_tokens": 44,
+    "seconds": 0.54
+  }
+}

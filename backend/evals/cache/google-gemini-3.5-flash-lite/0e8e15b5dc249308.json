@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "lehota na podanie daňového priznania k dani z príjmov"
+  },
+  "usage": {
+    "input_tokens": 151,
+    "output_tokens": 32,
+    "seconds": 0.79
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "oslobodenie od dane z príjmov z predaja nehnuteľnosti nadobudnutej dedením v priamom rade v zákone o dani z príjmov"
+  },
+  "usage": {
+    "input_tokens": 163,
+    "output_tokens": 56,
+    "seconds": 1.36
+  }
+}

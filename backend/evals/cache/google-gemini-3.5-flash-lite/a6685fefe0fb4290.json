@@ -1,0 +1,15 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Nie, nemôže. Nájom bytu zaniká písomnou dohodou, uplynutím času (ak bol dohodnutý na určitý čas), alebo písomnou výpoveďou, pričom výpovedná lehota je najmenej tri mesiace a začína plynúť prvým dňom mesiaca nasledujúceho po mesiaci, v ktorom bola doručená [2]. Navyše, ak nie je pre nájomcu zabezpečená zodpovedajúca bytová náhrada, nie je povinný sa z bytu vysťahovať a byt vypratať [1].",
+    "sources": [
+      1,
+      2
+    ]
+  },
+  "usage": {
+    "input_tokens": 2579,
+    "output_tokens": 168,
+    "seconds": 1.15
+  }
+}

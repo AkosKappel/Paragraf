@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "pracovný pomer na určitú dobu opakovanie predĺženie"
+  },
+  "usage": {
+    "input_tokens": 153,
+    "output_tokens": 30,
+    "seconds": 0.56
+  }
+}

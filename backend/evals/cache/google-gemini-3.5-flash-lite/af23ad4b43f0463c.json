@@ -1,0 +1,15 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "If you are given a notice due to organizational reasons (redundancy) and your employment has lasted at least one year and less than five years, your notice period is at least two months [1]. Regarding severance pay, if your employer terminates the employment by notice or by agreement for redundancy reasons and your employment lasted at least two years and less than five years, you are entitled to severance pay of at least your average monthly earnings (or double your average monthly earnings in the case of termination by agreement) [2].",
+    "sources": [
+      1,
+      2
+    ]
+  },
+  "usage": {
+    "input_tokens": 5040,
+    "output_tokens": 128,
+    "seconds": 5.12
+  }
+}

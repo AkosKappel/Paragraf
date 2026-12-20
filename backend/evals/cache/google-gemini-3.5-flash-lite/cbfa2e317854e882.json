@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "materské denný vymeriavací základ výška dávky"
+  },
+  "usage": {
+    "input_tokens": 150,
+    "output_tokens": 29,
+    "seconds": 0.86
+  }
+}

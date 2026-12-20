@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Áno, na takýto postup potrebujete súhlas autora. Hoci zákon povoľuje bez súhlasu autora použiť dielo trvalo umiestnené na verejnom priestranstve (napríklad jeho vyhotovením rozmnoženiny), toto ustanovenie sa nevzťahuje na verejné rozširovanie odplatným prevodom vlastníckeho práva hmotnej trojrozmernej rozmnoženiny diela výtvarného umenia, ktorá nemá formu rytiny alebo reliéfu [1]. Pohľadnica predstavuje hmotnú trojrozmernú (resp. v tomto kontexte hmotnú) rozmnoženinu diela výtvarného umenia, a jej predaj za odplatu (odplatný prevod) bez súhlasu autora možný nie je [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 2969,
+    "output_tokens": 202,
+    "seconds": 1.46
+  }
+}

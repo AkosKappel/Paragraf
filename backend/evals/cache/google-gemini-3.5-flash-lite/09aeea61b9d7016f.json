@@ -1,0 +1,12 @@
+{
+  "output": {
+    "supported": false,
+    "answer": "Odpoveď na túto otázku nie je možné poskytnúť, pretože poskytnuté zdroje neobsahujú informácie o zdanení peňažných darov od príbuzných.",
+    "sources": []
+  },
+  "usage": {
+    "input_tokens": 18202,
+    "output_tokens": 65,
+    "seconds": 1.39
+  }
+}

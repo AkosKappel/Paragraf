@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Zriadenie novej prevádzkarne je podnikateľ povinný oznámiť príslušnému živnostenskému úradu do 15 dní od jej zriadenia [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 9310,
+    "output_tokens": 66,
+    "seconds": 2.98
+  }
+}

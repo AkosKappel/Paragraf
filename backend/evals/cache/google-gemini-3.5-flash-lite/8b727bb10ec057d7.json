@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "A trade licence for individuals comes into existence on the day of notification, or on a later day of commencement of the trade stated in the notification [1]. For individuals with a residence in a non-EU, non-EEA, or non-OECD state who do not have granted residence in the Slovak Republic, the trade licence arises no earlier than the day they are granted a residence permit in the Slovak Republic [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 5872,
+    "output_tokens": 108,
+    "seconds": 1.05
+  }
+}

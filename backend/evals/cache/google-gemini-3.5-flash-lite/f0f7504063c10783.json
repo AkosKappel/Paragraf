@@ -1,0 +1,15 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "For a natural person, the income tax rates are:\n- 19% on the part of the tax base that does not exceed 154.8 times the valid subsistence minimum [1].\n- 25% on the part of the tax base exceeding 154.8 times up to 212.4 times the valid subsistence minimum [1].\n- 30% on the part of the tax base exceeding 212.4 times up to 264 times the valid subsistence minimum [1].\n- 35% on the part of the tax base exceeding 264 times the valid subsistence minimum [1].\n- 15% on the tax base from business and self-employment income (reduced by tax loss) for taxpayers with taxable revenues not exceeding 100,000 euros [1].\n- 19%, 25%, 30%, and 35% on parts of the tax base from business and self-employment income exceeding 100,000 euros (structured similarly according to multiples of the subsistence minimum) [1].\n- 19% on the special tax base from § 7 [1].\n- 7% on the special tax base from § 51e ods. 3 písm. a) [1].\n- 35% on the special tax base from § 51e ods. 3 písm. b) [1].\n- 13% on the special tax base from § 51ea ods. 2 [1].\n- A special tax rate of 10% applies to taxable employment income for selected constitutional officials as specified in § 15a [2].",
+    "sources": [
+      1,
+      2
+    ]
+  },
+  "usage": {
+    "input_tokens": 27871,
+    "output_tokens": 393,
+    "seconds": 1.92
+  }
+}

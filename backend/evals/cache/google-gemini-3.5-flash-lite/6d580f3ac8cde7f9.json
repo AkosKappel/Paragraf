@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "pracovný posudok povinnosť zamestnávateľa vydať pri skončení pracovného pomeru"
+  },
+  "usage": {
+    "input_tokens": 162,
+    "output_tokens": 38,
+    "seconds": 0.78
+  }
+}

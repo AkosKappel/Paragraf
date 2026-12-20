@@ -1,7 +1,7 @@
 from datetime import date
 
 from paragraf.db import Chunk, Hit
-from paragraf.retrieval import RRF_K, rrf
+from paragraf.retrieval import RRF_K, interleave, rrf
 
 
 def hits(*anchors: str) -> list[Hit]:
@@ -20,3 +20,9 @@ def test_rrf_favours_chunks_found_by_both_lists():
 
 def test_rrf_with_one_empty_list_keeps_the_other_order():
     assert [h.chunk.anchor for h in rrf([hits("x", "y"), []], k=5)] == ["x", "y"]
+
+
+def test_interleave_alternates_and_drops_repeats():
+    merged = interleave(hits("a", "b", "c"), hits("b", "d"))
+
+    assert [h.chunk.anchor for h in merged] == ["a", "b", "d", "c"]

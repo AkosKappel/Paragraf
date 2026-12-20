@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "výpoveď, písomná forma, doručenie, neplatnosť skončenia pracovného pomeru"
+  },
+  "usage": {
+    "input_tokens": 171,
+    "output_tokens": 39,
+    "seconds": 2.4
+  }
+}

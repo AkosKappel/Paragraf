@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "oslobodenie od dane z príjmov z predaja motorového vozidla majetok v podnikaní vs osobný majetok § 9 zákona o dani z príjmov"
+  },
+  "usage": {
+    "input_tokens": 161,
+    "output_tokens": 57,
+    "seconds": 0.66
+  }
+}

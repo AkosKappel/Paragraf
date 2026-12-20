@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "You can withdraw from an online contract (distance contract) within 14 days, specifically:\n- 14 days from the day you (or a third party designated by you, other than the carrier) take over the goods [1].\n- 14 days from the conclusion of the contract if it involves the provision of a service, the supply of water (not for sale in a limited volume or specified quantity), the supply of heating, or the supply of digital content not delivered on a tangible medium [1].\n\nIf the trader provided information about the right to withdraw late (within 12 months from the start of the withdrawal period), the 14-day period applies from the day the trader additionally fulfilled this information duty [1]. If the trader completely failed to provide this information, the withdrawal period is 12 months from the expiration of the original 14-day period [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 9355,
+    "output_tokens": 210,
+    "seconds": 2.97
+  }
+}

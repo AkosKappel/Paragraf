@@ -4,12 +4,12 @@
 
 ## Question set
 
-82 hand-written questions: 40 in Slovak, 42 in English, 68 answerable and 14 that the corpus cannot answer. Every expected provision was chosen by reading the law text, not from what search returns. Each question has a `kind`:
+98 hand-written questions: 48 in Slovak, 50 in English, 84 answerable and 14 that the corpus cannot answer. Every expected provision was chosen by reading the law text, not from what search returns. Each question has a `kind`:
 
 | Kind | Questions | What it tests |
 | --- | --- | --- |
 | `paraphrase` | 57 (10 unanswerable) | The first set (2026-12-03): written from the text of the expected §, spread over all six laws |
-| `everyday` | 10 | How people ask, in words the law does not use ("my boss wants me to work on Christmas Day") |
+| `everyday` | 26 | How people ask, in words the law does not use ("my boss wants me to work on Christmas Day") |
 | `multi` | 6 | Answers that need two provisions (notice period and severance pay) |
 | `near-miss` | 5 (4 unanswerable) | Sounds like another law: maternity benefit, child allowance, patents, alimony are not in the corpus; camera monitoring at work sounds like data protection but is in the Labour Code |
 | `by-number` | 4 | A provision named by its number ("Čo upravuje § 52 Zákonníka práce?") |
@@ -98,7 +98,21 @@ The middle two runs were not kept as reports; their numbers are from the run out
 - **Multi-provision questions** are found, but the answer sometimes cites only one of the two: `mp-05` (tax-free allowance and tax rate) cited § 11 and § 35, not § 15.
 - **Near misses work:** all four questions about laws outside the corpus were refused, and the camera question found Labour Code § 13.
 - **By-number questions** work even with vector search alone, because the § label is part of the embedded text, and the reranker ranks all four first.
-- **Next:** more candidates (50 would reach `ev-05`) or rewriting the question into legal terms before searching (needed for `ev-07`).
+- **Next:** more candidates (50 would reach `ev-05`) or rewriting the question into legal terms before searching (needed for `ev-07`). Both were measured on 2026-12-20, below.
+
+### Question rewrite (2026-12-20)
+
+16 more everyday questions came first (26 in all, 98 questions), so the fixes could be told apart. Vector recall@20 on everyday questions: 20 of 26 with the question alone, 22 with 50 candidates, 25 with an LLM rewrite of the question into legal Slovak alone (but one paraphrase and one by-number question lost), and 26 with the rewrite's and the question's results interleaved, which lost nothing elsewhere ([0014](../decisions/0014-rewrite-the-question-before-searching.md)).
+
+| Run | Rewrite | hit@1 all / everyday | hit@5 all / everyday | Refusal accuracy all / everyday | Citation precision | Citation recall all / everyday |
+| --- | --- | --- | --- | --- | --- | --- |
+| [rewrite-before](../../backend/evals/results/2026-12-20-rewrite-before.md) | No | 0.89 / 0.69 | 0.93 / 0.77 | 0.94 / 0.77 | 0.84 | 0.92 / 0.75 |
+| [rewrite-after](../../backend/evals/results/2026-12-20-rewrite-after.md) | Yes | **0.95 / 0.92** | **1.00 / 1.00** | **0.99 / 0.96** | 0.84 | **0.97 / 0.94** |
+
+- **Nine everyday questions improved, none got worse.** `ev-05` (the wallet) and `ev-07` (the old loan) are now answered from Civil Code § 135 and § 100/101.
+- **Multi-provision hit@1 fell from 1.00 to 0.67:** `mp-02` and `mp-05` rank their second expected § first. Both are still cited, and `mp-05` now cites § 15, which it missed before.
+- **`ev-22`** (repairing bicycles as a trade) finds Trade Licensing Act § 25 third but is refused: the lists of trades are annexes the corpus does not hold.
+- The rewrite costs one small call: 159 input and 40 output tokens, 0.9 s at the median.
 
 ### Cost per question (2026-12-16)
 

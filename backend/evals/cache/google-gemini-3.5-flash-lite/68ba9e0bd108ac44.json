@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Your employer is generally not allowed to monitor you at the workplace without warning you in advance, and they cannot disrupt your privacy without serious reasons based on the special nature of their activities [1]. Furthermore, if the employer introduces such a control mechanism, they are required to discuss the scope, method, and duration of the control with employee representatives in advance, and inform the employees about these details [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 5291,
+    "output_tokens": 103,
+    "seconds": 3.12
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Majetkové práva trvajú počas autorovho života a 70 rokov po jeho smrti [1]. Pri spoluautorskom diele trvajú počas života posledného zo spoluautorov a 70 rokov po jeho smrti [1]. V prípade audiovizuálneho diela vytvoreného ako spoluautorské dielo trvajú počas života poslednej osoby spomedzi režiséra, autora scenára, autora dialógov a autora hudby a 70 rokov po jej smrti [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 2355,
+    "output_tokens": 132,
+    "seconds": 1.69
+  }
+}

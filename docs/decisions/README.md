@@ -17,5 +17,6 @@ One file per decision that shapes the project, numbered in the order they were m
 | [0011](0011-answer-language-named-in-the-prompt.md) | Code detects the question's language and names it in the prompt | Accepted |
 | [0012](0012-fallback-model-for-reranking-only.md) | A fallback model for reranking, not for answers | Accepted |
 | [0013](0013-sveltekit-prerendered-web-page.md) | The web page is a prerendered SvelteKit app | Accepted |
+| [0014](0014-rewrite-the-question-before-searching.md) | Rewrite the question into the statutes' words before searching | Accepted |
 
 New decisions use [_template.md](_template.md).

@@ -1,0 +1,16 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Daňové priznanie za zdaňovacie obdobie je povinný podať:\n- daňovník, ak za zdaňovacie obdobie dosiahol zdaniteľné príjmy presahujúce 50 % sumy podľa § 11 ods. 2 písm. a) (s výnimkou prípadov podľa § 32 ods. 4) [1],\n- daňovník, ktorého zdaniteľné príjmy nepresiahli túto hranicu, ale vykazuje daňovú stratu [1],\n- daňovník, ktorý dosiahol zdaniteľné príjmy len podľa § 5 presahujúce 50 % sumy podľa § 11 ods. 2 písm. a) za podmienok uvedených v § 32 ods. 2 (napr. príjmy od zamestnávateľa, ktorý nie je platiteľom dane, zo zdrojov v zahraničí, ak nemožno zraziť preddavok, ak nepožiadal o ročné zúčtovanie alebo ak je príslušníkom SIS, vojakom či zamestnancom MO SR a nepožiadal o ročné zúčtovanie) [1],\n- daňovník, ktorému zamestnávateľ vykonal ročné zúčtovanie, ak v danom období poberal príjmy podľa § 5 od viacerých zamestnávateľov a nepredložil požadované doklady od každého z nich, alebo poberal iné druhy zdaniteľných príjmov podľa § 6 až 8 vrátane príjmov z § 43 pri uplatnení postupu podľa § 43 ods. 7, prípadne ak je povinný zvýšiť základ dane podľa § 11 ods. 11 [1].\n- Ďalej existujú špecifické povinnosti podania daňového priznania v súvislosti s úmrtím daňovníka (dedičia alebo určené osoby) [3], zánikom právnickej osoby bez likvidácie (právny nástupca alebo správca konkurznej podstaty) [2], alebo pri zrušení stálej prevádzkarne či zmene zdaňovacieho obdobia [3]. Obchodné spoločnosti a ďalšie subjekty podávajú priznanie v lehotách a za podmienok určených zákonom [2, 3].",
+    "sources": [
+      1,
+      2,
+      3
+    ]
+  },
+  "usage": {
+    "input_tokens": 24363,
+    "output_tokens": 570,
+    "seconds": 3.21
+  }
+}

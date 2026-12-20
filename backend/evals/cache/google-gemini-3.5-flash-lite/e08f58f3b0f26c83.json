@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Yes, supervisory authorities are authorized to carry out test purchases of products, including indirectly or under a covert identity. [1]",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 6115,
+    "output_tokens": 48,
+    "seconds": 3.21
+  }
+}

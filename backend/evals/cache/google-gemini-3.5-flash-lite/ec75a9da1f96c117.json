@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Yes, the employer is obliged to issue a work reference (pracovný posudok) to the employee within 15 days of their request, although the employer is not required to issue it earlier than two months before the end of the employment relationship [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 3961,
+    "output_tokens": 77,
+    "seconds": 3.22
+  }
+}

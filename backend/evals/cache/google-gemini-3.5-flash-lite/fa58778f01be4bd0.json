@@ -1,0 +1,16 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Vlastník veci sa musí zdržať všetkého, čím by nad mieru primeranú pomerom obťažoval iného, vrátane nešetrného alebo nevhodného odstraňovania vetiev stromu presahujúcich na jeho pozemok [1]. Okrem toho je každý povinný počínať si tak, aby nedochádzalo ku škodám na zdraví, na majetku, na prírode a životnom prostredí [7]. Pri zrejmom zásahu do pokojného stavu sa možno domáhať ochrany na obci, ktorá môže predbežne zásah zakázať alebo uložiť obnovenie predošlého stavu, čím nie je dotknuté právo domáhať sa ochrany na súde [8].",
+    "sources": [
+      1,
+      7,
+      8
+    ]
+  },
+  "usage": {
+    "input_tokens": 3472,
+    "output_tokens": 201,
+    "seconds": 1.23
+  }
+}

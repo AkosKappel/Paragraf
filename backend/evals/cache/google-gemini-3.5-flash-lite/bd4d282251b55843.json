@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "základná sadzba dane z pridanej hodnoty"
+  },
+  "usage": {
+    "input_tokens": 149,
+    "output_tokens": 27,
+    "seconds": 0.63
+  }
+}

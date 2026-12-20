@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Section 420 of the Civil Code states that everyone is liable for damage caused by a breach of a legal duty [1]. Damage is considered caused by a legal or natural person when it is caused during their activity by those whom they used for that activity, and these used persons are not independently liable for such damage under this act (though their liability under labor law regulations remains unaffected) [1]. A person is relieved of liability if they prove that they were not at fault for the damage [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 3780,
+    "output_tokens": 125,
+    "seconds": 1.36
+  }
+}

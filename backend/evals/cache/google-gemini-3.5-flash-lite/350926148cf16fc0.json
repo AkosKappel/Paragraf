@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "daň z príjmov prenájom nehnuteľnosti oslobodenie od dane príjmy z prenájmu bytu"
+  },
+  "usage": {
+    "input_tokens": 160,
+    "output_tokens": 45,
+    "seconds": 1.04
+  }
+}

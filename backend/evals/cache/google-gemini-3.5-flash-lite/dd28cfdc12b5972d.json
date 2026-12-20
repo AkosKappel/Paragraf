@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "najvyššia dovolená rýchlosť diaľnica cestná premávka"
+  },
+  "usage": {
+    "input_tokens": 157,
+    "output_tokens": 31,
+    "seconds": 1.28
+  }
+}

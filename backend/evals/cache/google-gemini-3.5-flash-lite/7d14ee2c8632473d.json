@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "závet písaný vlastnou rukou vlastnoručný závet náležitosti OZ"
+  },
+  "usage": {
+    "input_tokens": 153,
+    "output_tokens": 33,
+    "seconds": 7.55
+  }
+}

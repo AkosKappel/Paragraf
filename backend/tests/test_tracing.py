@@ -8,6 +8,7 @@ from paragraf import pipeline
 from paragraf.answer import ModelAnswer
 from paragraf.db import Chunk, Hit
 from paragraf.rerank import Ranking
+from paragraf.rewrite import Query
 
 HITS = [
     Hit(Chunk("311/2001", date(2026, 12, 2), f"paragraf-{n}", f"§ {n}", "", "text"), 0.5)
@@ -28,6 +29,8 @@ fallbacks = {}
 
 def fake_complete(prompt, output_type, instructions, fallback=True):
     fallbacks[output_type] = fallback
+    if output_type is Query:
+        return Query(text="výpovedná doba")
     if output_type is Ranking:
         return Ranking(order=[2, 1])
     return ModelAnswer(supported=True, answer="Dva mesiace [1].", sources=[1])
@@ -46,10 +49,10 @@ def test_ask_traces_each_step(monkeypatch):
     pipeline.ask("Aká je výpovedná doba?", 2, {"311/2001": "Zákonník práce"})
 
     spans = {span.name: span for span in exporter.get_finished_spans()}
-    assert set(spans) == {"ask", "retrieve", "embed", "rerank", "answer"}
+    assert set(spans) == {"ask", "retrieve", "embed", "rewrite", "rerank", "answer"}
     assert spans["retrieve"].parent.span_id == spans["ask"].context.span_id
     # The reranker put § 63 first, so the answer's source 1 is § 63.
     assert spans["ask"].attributes["paragraf.cited"] == ("311/2001 § 63",)
     assert spans["ask"].attributes["paragraf.answered"] is True
     # Reranking may fall back to another model; answering may not (decision 0012).
-    assert fallbacks == {Ranking: True, ModelAnswer: False}
+    assert fallbacks == {Query: True, Ranking: True, ModelAnswer: False}

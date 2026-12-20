@@ -1,0 +1,18 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Yes, you can end your employment relationship during the probationary period in writing for any reason or without stating a reason [1]. Alternatively, you can also end the employment by agreement [2], by giving notice (výpoveď) [3], [4], or by immediate termination under specific statutory conditions [6].",
+    "sources": [
+      1,
+      2,
+      3,
+      4,
+      6
+    ]
+  },
+  "usage": {
+    "input_tokens": 3310,
+    "output_tokens": 95,
+    "seconds": 4.55
+  }
+}

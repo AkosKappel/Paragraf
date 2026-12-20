@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "daňový bonus na vyživované dieťa vek podmienky výška zákona o dani z príjmov"
+  },
+  "usage": {
+    "input_tokens": 163,
+    "output_tokens": 41,
+    "seconds": 0.64
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Certain income provided by an employer or in connection with dependent activity is exempt from tax, such as specific non-monetary benefits for housing up to 100 or 350 euros per month, transportation up to 60 euros per month, and certain social assistance [1]. The taxable part of an individual's tax base from dependent activity is subject to progressive tax rates of 19 %, 25 %, 30 %, and 35 %, depending on the amount of the tax base relative to the subsistence minimum [2]. Employers withhold advance tax payments from taxable wages based on these rates (19 %, 25 %, 30 %, and 35 %) [3].",
+    "sources": [
+      1,
+      2,
+      3
+    ]
+  },
+  "usage": {
+    "input_tokens": 23764,
+    "output_tokens": 171,
+    "seconds": 4.33
+  }
+}

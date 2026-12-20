@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "všeobecné podmienky prevádzkovania živnosti osobitná spôsobilosť živnostenský zákon"
+  },
+  "usage": {
+    "input_tokens": 151,
+    "output_tokens": 39,
+    "seconds": 0.96
+  }
+}

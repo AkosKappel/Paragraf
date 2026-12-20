@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "prijímatelia podielu zaplatenej dane 2 percentá fyzická právnická osoba"
+  },
+  "usage": {
+    "input_tokens": 158,
+    "output_tokens": 38,
+    "seconds": 2.89
+  }
+}

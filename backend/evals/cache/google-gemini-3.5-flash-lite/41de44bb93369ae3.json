@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Nie, verejnú licenciu nemožno vypovedať.",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 3263,
+    "output_tokens": 37,
+    "seconds": 2.15
+  }
+}

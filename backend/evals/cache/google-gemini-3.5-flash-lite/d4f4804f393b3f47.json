@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "zodpovednosť za vady premlčacia doba lehota na uplatnenie práv z vadného plnenia predaj tovaru spotrebiteľská zmluva"
+  },
+  "usage": {
+    "input_tokens": 153,
+    "output_tokens": 54,
+    "seconds": 0.98
+  }
+}

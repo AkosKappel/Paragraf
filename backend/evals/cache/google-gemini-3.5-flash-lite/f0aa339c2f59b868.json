@@ -1,0 +1,19 @@
+{
+  "output": {
+    "supported": false,
+    "answer": "Bez dodatočných zdrojov odpovedajúcich na váš konkrétny typ živnosti (oprava bicyklov) neviem určiť, či na to potrebujete školu alebo skúšky, pretože poskytnuté ustanovenia zákona upravujú všeobecné podmienky odbornej spôsobilosti pre remeselné, viazané, voľné živnosti a osobitné spôsobilosti [1, 2, 3, 5, 6, 8], ale neobsahujú zaradenie konkrétnej činnosti opravy bicyklov do týchto kategórií.",
+    "sources": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      8
+    ]
+  },
+  "usage": {
+    "input_tokens": 2962,
+    "output_tokens": 167,
+    "seconds": 1.79
+  }
+}

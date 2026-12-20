@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Ak dovŕšite najmenej 33 rokov veku do konca príslušného kalendárneho roka, vaša základná výmera dovolenky je najmenej päť týždňov [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 3664,
+    "output_tokens": 71,
+    "seconds": 2.86
+  }
+}

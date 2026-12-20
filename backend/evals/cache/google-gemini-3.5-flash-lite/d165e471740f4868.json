@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "citácia diel autorský zákon použitie na účel kritiky alebo recenzie"
+  },
+  "usage": {
+    "input_tokens": 156,
+    "output_tokens": 32,
+    "seconds": 5.35
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Yes, you can use a work permanently placed on a public square by making a copy (such as a photo), as this does not infringe copyright, provided it does not involve making a copy of an architectural work by construction [1]. However, the law does not permit public distribution of a tangible three-dimensional copy of a fine art work (that is not an engraving or relief) by means of a transfer of ownership for payment [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 3625,
+    "output_tokens": 112,
+    "seconds": 1.0
+  }
+}

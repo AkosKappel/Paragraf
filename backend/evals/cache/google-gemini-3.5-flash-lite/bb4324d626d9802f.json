@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "autorské právo citácia výnimka recenzia bez súhlasu autora"
+  },
+  "usage": {
+    "input_tokens": 158,
+    "output_tokens": 33,
+    "seconds": 0.58
+  }
+}

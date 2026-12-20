@@ -1,0 +1,17 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Your employer can end your employment during the probation period in writing only in exceptional cases that are unrelated to your pregnancy, motherhood, or care for the born child, and they must properly justify it in writing, otherwise it is invalid [1]. However, your employer is prohibited from immediately ending your employment or giving you notice during the protective period when you are pregnant, except for specific statutory reasons such as if the employer is being dissolved or relocated, or if there are grounds for immediate termination (excluding maternity leave) [2, 3, 7].",
+    "sources": [
+      1,
+      2,
+      3,
+      7
+    ]
+  },
+  "usage": {
+    "input_tokens": 4399,
+    "output_tokens": 139,
+    "seconds": 3.91
+  }
+}

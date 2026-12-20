@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "strata veci povinnosť vrátiť nálezovičné vlastníctvo občiansky zákonník"
+  },
+  "usage": {
+    "input_tokens": 157,
+    "output_tokens": 38,
+    "seconds": 0.7
+  }
+}

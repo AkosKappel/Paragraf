@@ -1,0 +1,15 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Yes, for each hour of night work, you are entitled to a wage supplement (mzdové zvýhodnenie) in addition to your achieved wage, which is at least 40% of the hourly minimum wage (or at least 50% if you perform risky work) [1]. For the period between May 1, 2018, and April 30, 2019, the minimum rate was at least 30% of the hourly minimum wage (or at least 35% for risky work) [2].",
+    "sources": [
+      1,
+      2
+    ]
+  },
+  "usage": {
+    "input_tokens": 5648,
+    "output_tokens": 143,
+    "seconds": 1.35
+  }
+}

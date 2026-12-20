@@ -1,0 +1,10 @@
+{
+  "output": {
+    "text": "zamestnanecké dielo autorský zákon majetkové práva autor"
+  },
+  "usage": {
+    "input_tokens": 156,
+    "output_tokens": 32,
+    "seconds": 0.9
+  }
+}
