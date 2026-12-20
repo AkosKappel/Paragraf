@@ -104,7 +104,9 @@ def guarded(request: Request, x_turnstile_token: Annotated[str | None, Header()]
         raise HTTPException(429, reason)
 
 
-@app.get("/health")
+# HEAD too: uptime monitors such as UptimeRobot check with it, and without it the request
+# falls through to the web page mount and gets 404.
+@app.api_route("/health", methods=["GET", "HEAD"])
 def health() -> dict[str, str]:
     return {"status": "ok"}
 

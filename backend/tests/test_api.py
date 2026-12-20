@@ -82,3 +82,8 @@ def test_failed_bot_check_is_a_403(monkeypatch):
 def test_page_data_is_served():
     assert client.get("/config").json() == {"turnstile_site_key": None}
     assert any(law["name"] == "Zákonník práce" for law in client.get("/laws").json())
+
+
+def test_health_answers_get_and_head():
+    assert client.get("/health").json() == {"status": "ok"}
+    assert client.head("/health").status_code == 200
