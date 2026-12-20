@@ -12,7 +12,7 @@ export default defineConfig({
 			compilerOptions: { runes: true },
 			// Every page is prerendered into the Python package, which FastAPI serves as static
 			// files: no Node server in production.
-			adapter: adapter({ pages: '../src/paragraf/web' })
+			adapter: adapter({ pages: '../backend/src/paragraf/web' })
 		})
 	],
 	server: {

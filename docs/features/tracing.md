@@ -16,7 +16,7 @@ ask                                  question, answered, cited §
 
 ## Turning it on
 
-Tracing is off unless one of these is set in `.env` (see `.env.example`):
+Tracing is off unless one of these is set in `.env` (see `backend/.env.example`):
 
 - `LANGFUSE_PUBLIC_KEY` and `LANGFUSE_SECRET_KEY` from a Langfuse project. Langfuse Cloud's free tier is enough; `LANGFUSE_BASE_URL` picks the region (EU by default).
 - `OTEL_EXPORTER_OTLP_ENDPOINT`, plus `OTEL_EXPORTER_OTLP_HEADERS` if the backend needs them, for any other OTLP/HTTP backend (Jaeger, Grafana Tempo, Honeycomb).

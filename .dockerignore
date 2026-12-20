@@ -1,11 +1,11 @@
 *
-!pyproject.toml
-!uv.lock
-!README.md
-!src/
-!corpus.toml
+!backend/pyproject.toml
+!backend/uv.lock
+!backend/README.md
+!backend/src/
+!backend/corpus.toml
+backend/src/paragraf/web
 !frontend/
 frontend/node_modules
 frontend/.svelte-kit
-src/paragraf/web
 **/__pycache__

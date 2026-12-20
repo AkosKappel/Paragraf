@@ -17,7 +17,7 @@ Answers are not legal advice. Every citation links to the official text on [Slov
 
 ## What it covers
 
-Six laws, each pinned to one version in [corpus.toml](corpus.toml): the Civil Code, the Labour Code, the Trade Licensing Act, the Consumer Protection Act, the Copyright Act and the Income Tax Act. Only the ingest step and the eval questions know about law, so the same pipeline can serve another set of documents.
+Six laws, each pinned to one version in [corpus.toml](backend/corpus.toml): the Civil Code, the Labour Code, the Trade Licensing Act, the Consumer Protection Act, the Copyright Act and the Income Tax Act. Only the ingest step and the eval questions know about law, so the same pipeline can serve another set of documents.
 
 ## How it works
 
@@ -40,19 +40,20 @@ question
 
 | Part | Choice |
 | --- | --- |
-| Language and tooling | Python 3.14, uv, ruff, pytest |
+| Backend | Python 3.14, uv, ruff, pytest |
+| Frontend | SvelteKit 3 with TypeScript, prerendered by the static adapter; pnpm, ESLint, Prettier, Vitest |
 | Storage and search | PostgreSQL 18 with pgvector, Postgres full-text search for the keyword side |
 | Embeddings | `BAAI/bge-m3`, int8 ONNX through fastembed |
 | LLM | Gemini 3.5 Flash-Lite (free tier) through Pydantic AI, structured output |
-| Interfaces | CLI, FastAPI, a SvelteKit web page prerendered to static files, MCP tools (FastMCP) |
+| Interfaces | CLI, FastAPI, the web page, MCP tools (FastMCP) |
 | Observability | OpenTelemetry traces with token counts, to Langfuse or any OTLP backend |
 | Delivery | Docker image built in GitHub Actions and published to GHCR |
 
 ## Evaluation
 
-[evals/questions.jsonl](evals/questions.jsonl) holds 82 hand-written questions, half in Slovak and half in English. 14 have no answer in the corpus and test that Paragraf declines. The first 57 paraphrase the text of their provision; the rest are harder on purpose: everyday wording ("my boss wants me to work on Christmas Day"), answers spread over two §, questions about laws that are not in the corpus, and § asked for by number.
+[backend/evals/questions.jsonl](backend/evals/questions.jsonl) holds 82 hand-written questions, half in Slovak and half in English. 14 have no answer in the corpus and test that Paragraf declines. The first 57 paraphrase the text of their provision; the rest are harder on purpose: everyday wording ("my boss wants me to work on Christmas Day"), answers spread over two §, questions about laws that are not in the corpus, and § asked for by number.
 
-Each run writes a dated report to [evals/results/](evals/results/). Model responses are cached and committed, so a rerun reproduces the numbers without spending quota.
+Each run writes a dated report to [backend/evals/results/](backend/evals/results/). Model responses are cached and committed, so a rerun reproduces the numbers without spending quota.
 
 Finding the right provision, on the answerable questions:
 
@@ -87,7 +88,7 @@ Kept because they shaped the design as much as what did work:
 
 ## Using it
 
-Set up the database and ingest the laws first (see [Development](#development)). Commands that call the LLM need a `GOOGLE_API_KEY` in `.env` (see [.env.example](.env.example)).
+The repository has two parts: [backend/](backend/), the Python package with the API, and [frontend/](frontend/), the web page. Set up the database and ingest the laws first (see [Development](#development)). Commands that call the LLM need a `GOOGLE_API_KEY` in `backend/.env` (see [backend/.env.example](backend/.env.example)). From `backend/`:
 
 ```bash
 uv run --env-file .env paragraf ask "Koľko dní dovolenky mi patrí?"
@@ -100,7 +101,7 @@ uv run --env-file .env uvicorn paragraf.api:app
 The second command serves the web page at `/` (once built, see [Development](#development)), the HTTP API (`/ask`, `/search`, OpenAPI docs at `/docs`) and the MCP tools at `/mcp/`. To give an agent such as Claude the MCP tools over stdio:
 
 ```bash
-claude mcp add paragraf -- uv run --directory /path/to/paragraf paragraf mcp
+claude mcp add paragraf -- uv run --directory /path/to/paragraf/backend paragraf mcp
 ```
 
 ## Development
@@ -108,7 +109,7 @@ claude mcp add paragraf -- uv run --directory /path/to/paragraf paragraf mcp
 Requires [uv](https://docs.astral.sh/uv/), Docker, and Node 24 with pnpm for the web page.
 
 ```bash
-git clone https://github.com/AkosKappel/Paragraf.git && cd Paragraf
+git clone https://github.com/AkosKappel/Paragraf.git && cd Paragraf/backend
 uv sync
 docker compose up -d
 uv run paragraf ingest
@@ -116,17 +117,18 @@ uv run pytest
 uv run ruff check && uv run ruff format --check
 ```
 
-The web page is a SvelteKit app in [frontend/](frontend/), prerendered to static files that the API serves:
+`docker compose up -d` starts PostgreSQL 18 with pgvector on `localhost:5438`. `paragraf ingest` downloads the laws and embeds them on the CPU, which takes about 90 minutes for all six. `uv run paragraf eval --label <name> [--answers]` runs the question set.
+
+The web page is a SvelteKit app, prerendered to static files that the API serves. From `frontend/`:
 
 ```bash
-cd frontend
 pnpm install
 pnpm dev      # http://localhost:5173, passes API calls to uvicorn on port 8000
-pnpm build    # writes the site into src/paragraf/web for the API to serve
+pnpm build    # writes the site into backend/src/paragraf/web for the API to serve
 pnpm lint && pnpm check && pnpm test
 ```
 
-`docker compose up -d` starts PostgreSQL 18 with pgvector on `localhost:5438`. `paragraf ingest` downloads the laws and embeds them on the CPU, which takes about 90 minutes for all six. `uv run paragraf eval --label <name> [--answers]` runs the question set.
+The [Dockerfile](Dockerfile) at the root builds both into one image.
 
 The project's context lives in [docs/](docs/): the [spec](docs/spec.md), the [backlog](docs/backlog.md), one file per [feature](docs/features/) and one record per [design decision](docs/decisions/).
 

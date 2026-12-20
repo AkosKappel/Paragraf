@@ -15,8 +15,11 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  check:
+  backend:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
     steps:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v10.4.2
@@ -47,7 +50,7 @@ jobs:
       - run: pnpm build
 
   image:
-    needs: [check, frontend]
+    needs: [backend, frontend]
     runs-on: ubuntu-latest
     permissions:
       contents: read

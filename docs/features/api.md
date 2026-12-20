@@ -4,7 +4,7 @@
 
 | Endpoint | Does |
 | --- | --- |
-| `GET /` | The [web page](web.md) |
+| `GET /`, `GET /sk/` | The [web page](web.md) in English and Slovak, prerendered static files from `backend/src/paragraf/web/` (a 404 until `pnpm build` has run) |
 | `GET /config`, `GET /laws` | What the page needs: the Turnstile site key, the laws and their versions |
 | `GET /health` | `{"status": "ok"}`, for the container health check |
 | `GET /search?q=...&k=8&strategy=rerank` | The top `k` provisions (1 to 20), each with its number `n`, law, label, heading, link and text |
@@ -24,10 +24,10 @@
 
 ## Docker
 
-The `Dockerfile` builds a two-stage image: uv installs the locked dependencies, and the final `python:3.14-slim` image runs uvicorn on port 8000 as a non-root user. CI builds it on every push and publishes `ghcr.io/<owner>/paragraf` (`latest` and the commit SHA) from `main`.
+The `Dockerfile` at the repository root builds the image in three stages: Node and pnpm prerender the web page, uv installs the locked dependencies and the package with the page inside, and the final `python:3.14-slim` image runs uvicorn on port 8000 as a non-root user. CI builds it on every push and publishes `ghcr.io/<owner>/paragraf` (`latest` and the commit SHA) from `main`.
 
 ```bash
-docker run -p 127.0.0.1:8000:8000 -v paragraf-models:/models --env-file .env \
+docker run -p 127.0.0.1:8000:8000 -v paragraf-models:/models --env-file backend/.env \
   -e DATABASE_URL=postgresql://... ghcr.io/<owner>/paragraf
 ```
 

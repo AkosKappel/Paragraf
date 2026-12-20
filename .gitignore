@@ -6,4 +6,4 @@ __pycache__/
 # Downloaded Slov-Lex pages
 data/
 # The web page, built from frontend/
-/src/paragraf/web/
+/backend/src/paragraf/web/

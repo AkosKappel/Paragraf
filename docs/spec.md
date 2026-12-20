@@ -55,7 +55,7 @@ query
 | API | FastAPI |
 | Observability | OpenTelemetry traces to Langfuse Cloud (free tier): spans per step, tokens and cost per request |
 | Agent tools (M4) | FastMCP server with `list_laws`, `search_law` and `get_provision` ([mcp](features/mcp.md)) |
-| UI (M5) | A small web page with the answer and its citations next to the cited text |
+| UI (M5) | A web page in English and Slovak with the answer and its citations next to the cited text: SvelteKit, prerendered to static files the API serves ([web](features/web.md)) |
 
 No LLM runs locally. The embedding model must run wherever queries are embedded, because queries and documents have to use the same model.
 
@@ -78,7 +78,7 @@ Citations not found among the retrieved chunks are removed. If no citation is le
 
 ## Evaluation
 
-`evals/questions.jsonl` has about 50 hand-written questions, about half in Slovak and half in English:
+`backend/evals/questions.jsonl` has about 50 hand-written questions, about half in Slovak and half in English:
 
 ```json
 {"id": "lc-012", "lang": "sk", "question": "...", "expected": [{"law": "311/2001", "anchor": "paragraf-52"}], "answerable": true}
@@ -94,7 +94,7 @@ About 10 questions have no answer in the corpus (`answerable: false`) and test t
 | Faithfulness | An LLM judge checks each claim against the cited text. The judge is spot-checked by hand |
 | Latency and cost | p50 and p95 per request, tokens per answer |
 
-Every run writes a dated report to `evals/results/`. The README shows the comparison table. Retrieval metrics need no LLM; answer metrics use LLM calls and cache the responses. Both run locally against the ingested database ([0006](decisions/0006-evals-run-locally.md)).
+Every run writes a dated report to `backend/evals/results/`. The README shows the comparison table. Retrieval metrics need no LLM; answer metrics use LLM calls and cache the responses. Both run locally against the ingested database ([0006](decisions/0006-evals-run-locally.md)).
 
 Strategies to compare, one change at a time:
 

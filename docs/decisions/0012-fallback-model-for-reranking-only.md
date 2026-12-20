@@ -8,7 +8,7 @@ The free tier of the default model, `gemini-3.5-flash-lite`, answers 503 or runs
 
 ## Options
 
-The full eval with `gemini-3.1-flash-lite` as the only model ([report](../../evals/results/2026-12-15-fallback-3.1-flash-lite.md)), against the default ([report](../../evals/results/2026-12-15-language-after.md)):
+The full eval with `gemini-3.1-flash-lite` as the only model ([report](../../backend/evals/results/2026-12-15-fallback-3.1-flash-lite.md)), against the default ([report](../../backend/evals/results/2026-12-15-language-after.md)):
 
 | | Default 3.5 Flash-Lite | 3.1 Flash-Lite |
 | --- | --- | --- |

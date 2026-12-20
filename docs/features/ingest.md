@@ -6,7 +6,7 @@ The pinned corpus has 1,567 provisions: Civil Code 687, Labour Code 294, Copyrig
 
 ## How it works
 
-1. **Download:** each law's pinned version from `static.slov-lex.sk` ([0001](../decisions/0001-slov-lex-static-html-pinned-versions.md)), cached in `data/slovlex/` and never fetched twice.
+1. **Download:** each law's pinned version from `static.slov-lex.sk` ([0001](../decisions/0001-slov-lex-static-html-pinned-versions.md)), cached in `backend/data/slovlex/` and never fetched twice.
 2. **Parse:** `slovlex.parse_provisions` turns the HTML into one provision per §: the element id (`paragraf-52`), the label (`§ 52`), the heading if the § has one, and the text with its odseky and písmená in order. Footnote markers are dropped, and so are § quoted inside a `citat` block: a law that amends another quotes the amended § (the Consumer Protection Act quotes 65 Civil Code §), and those belong to the other law.
 3. **Chunk:** one chunk per §. This is the baseline (spec strategy 1).
 4. **Embed:** bge-m3 int8 on the CPU with 4 threads, input truncated at 1,024 tokens ([0003](../decisions/0003-local-bge-m3-no-local-llm.md)). The embedded text starts with the law's name, the § label and the heading, because the body of a § rarely names its law.

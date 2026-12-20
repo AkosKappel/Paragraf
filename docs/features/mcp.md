@@ -15,7 +15,7 @@ Every provision carries the law, its name, the § label, the heading and a link 
 Over stdio, from a checkout with the database running:
 
 ```bash
-claude mcp add paragraf -- uv run --directory /path/to/paragraf paragraf mcp
+claude mcp add paragraf -- uv run --directory /path/to/paragraf/backend paragraf mcp
 ```
 
 Over HTTP, the API serves the same tools at `/mcp/` (streamable HTTP, stateless).
@@ -30,4 +30,4 @@ Over HTTP, the API serves the same tools at `/mcp/` (streamable HTTP, stateless)
 
 - Vector order only: on the eval set the right § is first 66 % of the time and in the top 5 88 % (rerank: 94 % and 97 %). An agent should search with `k` of 8 or more.
 - No `follow_reference` tool, which the spec planned: references to other laws are footnotes the parser drops, and a reference inside the same law is a `get_provision` call.
-- No authentication or rate limit on `/mcp/` yet; the public deploy needs them with the rest of the API (M5).
+- No authentication or rate limit on `/mcp/`: the tools make no LLM calls, so they spend no quota. Each search still embeds the query on the CPU, so a busy public deploy may want a limit here too.

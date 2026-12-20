@@ -1,4 +1,6 @@
 # Local development database. Production compose files live in ~/deploy/paragraf.
+# Named, so the volume keeps its name (paragraf_db-data) whatever folder this file is in.
+name: paragraf
 services:
   db:
     image: pgvector/pgvector:pg18

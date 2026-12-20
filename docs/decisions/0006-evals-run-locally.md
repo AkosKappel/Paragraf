@@ -10,7 +10,7 @@ The spec planned retrieval metrics in CI, since they need no LLM. They do need t
 
 - **Ingest in CI:** 90 minutes per run on a shared runner, and the model download each time.
 - **Ship a database dump to CI:** about 1,567 vectors of 1,024 floats plus text, a few tens of MB that change with every chunking experiment, and the embedder is still needed for the questions.
-- **Run locally and commit the reports:** every run leaves a dated report in `evals/results/`, so the history is in git.
+- **Run locally and commit the reports:** every run leaves a dated report in `backend/evals/results/`, so the history is in git.
 
 ## Decision
 

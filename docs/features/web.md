@@ -1,6 +1,6 @@
 # Web page
 
-The API serves the web page: ask a question in Slovak or English, read the answer next to the provisions it cites. It is a SvelteKit app in `frontend/`, prerendered into `src/paragraf/web/` and served by FastAPI as static files ([0013](../decisions/0013-sveltekit-prerendered-web-page.md)).
+The API serves the web page: ask a question in Slovak or English, read the answer next to the provisions it cites. It is a SvelteKit app in `frontend/`, prerendered into `backend/src/paragraf/web/` and served by FastAPI as static files ([0013](../decisions/0013-sveltekit-prerendered-web-page.md)).
 
 ## What it does
 
@@ -34,7 +34,7 @@ Checked at 1360 px and 390 px wide, light and dark.
 | `frontend/src/app.css` | One global stylesheet: tokens, light and dark palettes, every component's styles |
 | `frontend/static/` | Fonts, favicon, Open Graph image, `robots.txt`, `sitemap.xml` |
 
-`pnpm dev` in `frontend/` serves the page on port 5173 and passes `/ask`, `/laws`, `/config` and the other API paths through to uvicorn on port 8000. `pnpm build` writes the prerendered site to `src/paragraf/web/` (ignored by git); the Docker image does the same in a Node stage.
+`pnpm dev` in `frontend/` serves the page on port 5173 and passes `/ask`, `/laws`, `/config` and the other API paths through to uvicorn on port 8000. `pnpm build` writes the prerendered site to `backend/src/paragraf/web/` (ignored by git); the Docker image does the same in a Node stage.
 
 ## Accessibility and search
 

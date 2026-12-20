@@ -1,6 +1,6 @@
 # Evaluation
 
-`uv run paragraf eval --label baseline` runs every question in `evals/questions.jsonl` through retrieval and writes `evals/results/<date>-<label>.md`. `uv run --env-file .env paragraf eval --answers --label baseline` also runs the answer step and adds the answer metrics.
+`uv run paragraf eval --label baseline` runs every question in `backend/evals/questions.jsonl` through retrieval and writes `backend/evals/results/<date>-<label>.md`. `uv run --env-file .env paragraf eval --answers --label baseline` also runs the answer step and adds the answer metrics.
 
 ## Question set
 
@@ -35,13 +35,13 @@ The last four kinds were added on 2026-12-11, when the reranker brought the firs
 
 Each metric is reported for all questions and for Slovak and English separately. The per-question table gives the rank, whether it answered and what it cited, so failures can be read directly.
 
-The answer step gets the same top 8 as `paragraf ask`. Model responses are cached in `evals/cache/<model>/` by a hash of the model and the prompt, and committed, so a rerun with unchanged retrieval and prompt costs no quota and gives the same numbers.
+The answer step gets the same top 8 as `paragraf ask`. Model responses are cached in `backend/evals/cache/<model>/` by a hash of the model and the prompt, and committed, so a rerun with unchanged retrieval and prompt costs no quota and gives the same numbers.
 
 Each response cached since 2026-12-16 keeps the input and output tokens and the seconds of the call that made it, and the report's "LLM calls" table gives them per call type (`Ranking`, `ModelAnswer`): mean tokens, median and slowest time. Older cached responses count as calls without measurements. To measure the current setup, run against an empty cache folder, for example `--cache /tmp/measure`: every call is fresh, the committed cache stays as it is, and a run that fails part way resumes. A full run with answers takes 164 calls, a third of the free tier's 500 requests per model per day.
 
 ## Results
 
-Each run's full report is in `evals/results/`.
+Each run's full report is in `backend/evals/results/`.
 
 ### The first set (57 questions)
 
@@ -49,16 +49,16 @@ Retrieval on the 47 answerable questions:
 
 | Run | Strategy | hit@1 | hit@5 | MRR@10 | hit@5 sk / en |
 | --- | --- | --- | --- | --- | --- |
-| [2026-12-03 baseline](../../evals/results/2026-12-03-baseline.md) | Vector, one chunk per § | 0.74 | 0.94 | 0.83 | 0.87 / 1.00 |
-| [2026-12-11 hybrid](../../evals/results/2026-12-11-hybrid.md) | Vector + keyword (`ts_rank`), RRF | 0.57 | 0.94 | 0.72 | 0.91 / 0.96 |
-| [2026-12-11 rerank](../../evals/results/2026-12-11-rerank.md) | Vector top 20, reranked by the LLM | **0.98** | **1.00** | **0.99** | 1.00 / 1.00 |
+| [2026-12-03 baseline](../../backend/evals/results/2026-12-03-baseline.md) | Vector, one chunk per § | 0.74 | 0.94 | 0.83 | 0.87 / 1.00 |
+| [2026-12-11 hybrid](../../backend/evals/results/2026-12-11-hybrid.md) | Vector + keyword (`ts_rank`), RRF | 0.57 | 0.94 | 0.72 | 0.91 / 0.96 |
+| [2026-12-11 rerank](../../backend/evals/results/2026-12-11-rerank.md) | Vector top 20, reranked by the LLM | **0.98** | **1.00** | **0.99** | 1.00 / 1.00 |
 
 Answers on all 57 questions, from the top 8 provisions:
 
 | Run | Retrieval | Model | Refusal accuracy | Citation precision | Citation recall |
 | --- | --- | --- | --- | --- | --- |
-| [2026-12-11 baseline](../../evals/results/2026-12-11-baseline.md) | Vector | `gemini-3.5-flash-lite` | 0.95 | 0.84 | 0.93 |
-| [2026-12-11 rerank](../../evals/results/2026-12-11-rerank.md) | Rerank | `gemini-3.5-flash-lite` | **1.00** | 0.85 | **0.99** |
+| [2026-12-11 baseline](../../backend/evals/results/2026-12-11-baseline.md) | Vector | `gemini-3.5-flash-lite` | 0.95 | 0.84 | 0.93 |
+| [2026-12-11 rerank](../../backend/evals/results/2026-12-11-rerank.md) | Rerank | `gemini-3.5-flash-lite` | **1.00** | 0.85 | **0.99** |
 
 - **Hybrid search did worse**, mostly on English questions, where keyword search matches nothing ([search](search.md#why-it-is-not-the-default)).
 - **The baseline's Slovak misses:** `tl-06` (a sentence deep inside the long § 17 of the Trade Licensing Act) and `ca-04` (the short § 42 of the Copyright Act) missed the top 10, and both were refused, the honest answer. `ca-05` was a model miss: the right § ranked 3rd. The reranker fixed all three; the one question it does not rank first is `cc-05`, at 2nd ([0009](../decisions/0009-llm-reranker-by-default.md)).
@@ -72,14 +72,14 @@ Retrieval (68 answerable):
 
 | Run | Strategy | all | paraphrase | everyday | multi | near-miss | by-number |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| [2026-12-11 vector-hard](../../evals/results/2026-12-11-vector-hard.md) | Vector, hit@1 / hit@5 | 0.66 / 0.88 | 0.74 / 0.94 | **0.20 / 0.50** | 0.83 / 1.00 | 0.00 / 1.00 | 0.75 / 1.00 |
-| [2026-12-11 rerank-hard](../../evals/results/2026-12-11-rerank-hard.md) | Rerank, hit@1 / hit@5 | 0.94 / 0.97 | 0.98 / 1.00 | **0.70 / 0.80** | 1.00 / 1.00 | 1.00 / 1.00 | 1.00 / 1.00 |
+| [2026-12-11 vector-hard](../../backend/evals/results/2026-12-11-vector-hard.md) | Vector, hit@1 / hit@5 | 0.66 / 0.88 | 0.74 / 0.94 | **0.20 / 0.50** | 0.83 / 1.00 | 0.00 / 1.00 | 0.75 / 1.00 |
+| [2026-12-11 rerank-hard](../../backend/evals/results/2026-12-11-rerank-hard.md) | Rerank, hit@1 / hit@5 | 0.94 / 0.97 | 0.98 / 1.00 | **0.70 / 0.80** | 1.00 / 1.00 | 1.00 / 1.00 | 1.00 / 1.00 |
 
 Answers with rerank: refusal accuracy 0.98, citation precision 0.85, recall 0.96; on everyday questions 0.80, 0.80 and 0.80.
 
 ### Fallback model (2026-12-15)
 
-[fallback-3.1-flash-lite](../../evals/results/2026-12-15-fallback-3.1-flash-lite.md) runs everything with `gemini-3.1-flash-lite`, the candidate fallback. Ranking matches the default (hit@1 0.94, hit@5 0.97), but refusal accuracy drops to 0.94 and citation precision to 0.79: it answered all four near-miss questions about laws outside the corpus. So it backs up reranking only ([0012](../decisions/0012-fallback-model-for-reranking-only.md)).
+[fallback-3.1-flash-lite](../../backend/evals/results/2026-12-15-fallback-3.1-flash-lite.md) runs everything with `gemini-3.1-flash-lite`, the candidate fallback. Ranking matches the default (hit@1 0.94, hit@5 0.97), but refusal accuracy drops to 0.94 and citation precision to 0.79: it answered all four near-miss questions about laws outside the corpus. So it backs up reranking only ([0012](../decisions/0012-fallback-model-for-reranking-only.md)).
 
 ### Answer language (2026-12-15)
 
@@ -87,10 +87,10 @@ The first measurement of answer language showed that English questions were almo
 
 | Run | Prompt | Answer language (all / sk / en) | Refusal accuracy | Citation precision | Citation recall |
 | --- | --- | --- | --- | --- | --- |
-| [language-before](../../evals/results/2026-12-15-language-before.md) | "Answer in the language of the question" in the instructions | 0.53 / 1.00 / **0.09** | 0.98 | 0.85 | 0.96 |
+| [language-before](../../backend/evals/results/2026-12-15-language-before.md) | "Answer in the language of the question" in the instructions | 0.53 / 1.00 / **0.09** | 0.98 | 0.85 | 0.96 |
 | Rule repeated after the question | "... in the language of the question, even if the sources are in Slovak" | 0.61 / 1.00 / 0.24 | 0.99 | 0.85 | 0.96 |
 | Model names the language first | A `language` field before `answer` in the structured output | 0.48 / 1.00 / 0.00 | 0.98 | 0.84 | 0.96 |
-| [language-after](../../evals/results/2026-12-15-language-after.md) | Code detects the language and the prompt ends "Write the answer in English." | **0.98 / 1.00 / 0.97** | 0.98 | 0.86 | 0.96 |
+| [language-after](../../backend/evals/results/2026-12-15-language-after.md) | Code detects the language and the prompt ends "Write the answer in English." | **0.98 / 1.00 / 0.97** | 0.98 | 0.86 | 0.96 |
 
 The middle two runs were not kept as reports; their numbers are from the run output. In the third, the model labelled most English questions `sk`, following the pages of Slovak sources rather than the question. Naming the language from code fixed it without moving the other metrics ([0011](../decisions/0011-answer-language-named-in-the-prompt.md)).
 
@@ -102,7 +102,7 @@ The middle two runs were not kept as reports; their numbers are from the run out
 
 ### Cost per question (2026-12-16)
 
-All 164 calls made fresh, into an empty cache folder ([report](../../evals/results/2026-12-16-live-cost.md)):
+All 164 calls made fresh, into an empty cache folder ([report](../../backend/evals/results/2026-12-16-live-cost.md)):
 
 | Call | Input tokens | Output tokens | Seconds, median | Seconds, max |
 | --- | --- | --- | --- | --- |

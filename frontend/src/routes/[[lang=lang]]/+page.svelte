@@ -135,6 +135,12 @@
 		document.head.append(script);
 	}
 
+	// The prerendered page has the right <html lang>; switching languages in the browser
+	// keeps the document, so it is updated here.
+	$effect(() => {
+		document.documentElement.lang = lang;
+	});
+
 	onMount(() => {
 		// / is English by default; a visitor who chose Slovak, or whose browser prefers it,
 		// goes to /sk/. An explicit /sk/ address is never redirected.

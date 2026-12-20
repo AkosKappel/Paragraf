@@ -7,19 +7,19 @@ WORKDIR /app/frontend
 COPY frontend/package.json frontend/pnpm-lock.yaml frontend/pnpm-workspace.yaml ./
 RUN --mount=type=cache,target=/root/.cache/pnpm pnpm install --frozen-lockfile
 COPY frontend ./
-# Writes the prerendered pages to /app/src/paragraf/web.
+# Writes the prerendered pages to /app/backend/src/paragraf/web.
 RUN pnpm build
 
 FROM ghcr.io/astral-sh/uv:python3.14-trixie-slim AS build
 ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy UV_NO_DEV=1 UV_PYTHON_DOWNLOADS=0
 WORKDIR /app
 RUN --mount=type=cache,target=/root/.cache/uv \
-    --mount=type=bind,source=uv.lock,target=uv.lock \
-    --mount=type=bind,source=pyproject.toml,target=pyproject.toml \
+    --mount=type=bind,source=backend/uv.lock,target=uv.lock \
+    --mount=type=bind,source=backend/pyproject.toml,target=pyproject.toml \
     uv sync --locked --no-install-project
-COPY pyproject.toml uv.lock README.md ./
-COPY src ./src
-COPY --from=frontend /app/src/paragraf/web ./src/paragraf/web
+COPY backend/pyproject.toml backend/uv.lock backend/README.md ./
+COPY backend/src ./src
+COPY --from=frontend /app/backend/src/paragraf/web ./src/paragraf/web
 RUN --mount=type=cache,target=/root/.cache/uv uv sync --locked --no-editable
 
 FROM python:3.14-slim-trixie
@@ -28,7 +28,7 @@ RUN groupadd --system --gid 999 paragraf \
     && mkdir /models && chown paragraf:paragraf /models
 WORKDIR /app
 COPY --from=build /app/.venv /app/.venv
-COPY corpus.toml ./
+COPY backend/corpus.toml ./
 ENV PATH="/app/.venv/bin:$PATH" PYTHONUNBUFFERED=1 PARAGRAF_MODEL_DIR=/models
 USER paragraf
 EXPOSE 8000
