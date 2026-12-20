@@ -5,6 +5,8 @@
 
 Paragraf answers questions about Slovak law, in Slovak or English, and cites the exact provision for every claim. When the laws it knows do not cover a question, it says so instead of guessing.
 
+**Try it: [paragraf.akoskappel.dev](https://paragraf.akoskappel.dev)** (English) or [in Slovak](https://paragraf.akoskappel.dev/sk/). The demo runs on free model tiers, so it allows a limited number of questions per hour and per day.
+
 It is a retrieval-augmented generation (RAG) project built around evaluation: every change to search or prompting is measured against a hand-written question set, and the numbers decide what stays, including the changes that made things worse.
 
 ![The answer to "How long can a probation period be?" with numbered citations, next to the full text of § 45 of the Labour Code and a link to Slov-Lex](docs/screenshots/answer.webp)
