@@ -16,5 +16,6 @@ One file per decision that shapes the project, numbered in the order they were m
 | [0010](0010-model-downloaded-into-a-volume.md) | The API image downloads the embedding model into a volume | Accepted |
 | [0011](0011-answer-language-named-in-the-prompt.md) | Code detects the question's language and names it in the prompt | Accepted |
 | [0012](0012-fallback-model-for-reranking-only.md) | A fallback model for reranking, not for answers | Accepted |
+| [0013](0013-sveltekit-prerendered-web-page.md) | The web page is a prerendered SvelteKit app | Accepted |
 
 New decisions use [_template.md](_template.md).

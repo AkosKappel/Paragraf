@@ -79,8 +79,6 @@ def test_failed_bot_check_is_a_403(monkeypatch):
     assert response.status_code == 403
 
 
-def test_page_and_its_data_are_served():
-    assert "<h1" in client.get("/").text
-    assert "Disallow: /ask" in client.get("/robots.txt").text
+def test_page_data_is_served():
     assert client.get("/config").json() == {"turnstile_site_key": None}
     assert any(law["name"] == "Zákonník práce" for law in client.get("/laws").json())

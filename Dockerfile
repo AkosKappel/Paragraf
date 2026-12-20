@@ -1,5 +1,15 @@
-# The API image. The embedding model is not baked in: it downloads on first start into
-# /models (about 570 MB), which the deploy mounts as a volume.
+# The API image, with the web page built into the Python package. The embedding model is not
+# baked in: it downloads on first start into /models (about 570 MB), which the deploy mounts
+# as a volume.
+FROM node:24-trixie-slim AS frontend
+RUN corepack enable
+WORKDIR /app/frontend
+COPY frontend/package.json frontend/pnpm-lock.yaml frontend/pnpm-workspace.yaml ./
+RUN --mount=type=cache,target=/root/.cache/pnpm pnpm install --frozen-lockfile
+COPY frontend ./
+# Writes the prerendered pages to /app/src/paragraf/web.
+RUN pnpm build
+
 FROM ghcr.io/astral-sh/uv:python3.14-trixie-slim AS build
 ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy UV_NO_DEV=1 UV_PYTHON_DOWNLOADS=0
 WORKDIR /app
@@ -9,6 +19,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --locked --no-install-project
 COPY pyproject.toml uv.lock README.md ./
 COPY src ./src
+COPY --from=frontend /app/src/paragraf/web ./src/paragraf/web
 RUN --mount=type=cache,target=/root/.cache/uv uv sync --locked --no-editable
 
 FROM python:3.14-slim-trixie

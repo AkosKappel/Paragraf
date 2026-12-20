@@ -1,6 +1,6 @@
 # Web page
 
-The API serves a single page at `/`: ask a question in Slovak or English, read the answer next to the provisions it cites. Plain HTML, CSS and JavaScript in `src/paragraf/web/`, no build step.
+The API serves the web page: ask a question in Slovak or English, read the answer next to the provisions it cites. It is a SvelteKit app in `frontend/`, prerendered into `src/paragraf/web/` and served by FastAPI as static files ([0013](../decisions/0013-sveltekit-prerendered-web-page.md)).
 
 ## What it does
 
@@ -9,10 +9,10 @@ The API serves a single page at `/`: ask a question in Slovak or English, read t
 - When the laws do not cover a question, the page says so and lists the six laws it knows.
 - Errors say what happened: a busy model, a rate limit, a failed bot check, no connection.
 - The footer says it is not legal advice and lists each law with its pinned version.
-- English or Slovak interface: `?lang=`, then the visitor's earlier choice (local storage), then the browser's languages (Slovak for `sk` and `cs`). The switch in the header changes the text in place, including a shown answer. Statute text, law names and the answer carry their own `lang` (the API returns the answer's language), so screen readers pronounce them right.
-- The address carries the question (`?q=`): a shared link asks it on load, once the bot check (if on) has a token. "Copy a link to this question" puts it on the clipboard.
+- English at `/`, Slovak at `/sk/`, each prerendered with its own `<html lang>`, title and description. A visitor to `/` who chose Slovak before (local storage), or whose browser prefers Slovak or Czech, goes to `/sk/`; an explicit `/sk/` address is never redirected. The switch in the header changes the language without losing a shown answer. Statute text, law names and the answer carry their own `lang` (the API returns the answer's language), so screen readers pronounce them right.
+- The address carries the question (`?q=`): a shared link asks it on load, once the bot check (if on) has a token. "Copy link" puts it on the clipboard.
 
-Design: an editorial reference page in a Swiss, minimal style. Cool grey paper with a faint blue wash at the top, ink blue-black, one citation blue and a highlighter yellow, with a dark palette for dark system settings. Literata for answers and statute text, Instrument Sans for the interface, both self-hosted (`web/fonts/`, Latin and Latin Extended subsets as variable woff2), and thin line icons drawn inline as SVG.
+Design: an editorial reference page in a Swiss, minimal style. Cool grey paper with a faint blue wash at the top, ink blue-black, one citation blue and a highlighter yellow, with a dark palette for dark system settings. Literata for answers and statute text, Instrument Sans for the interface, both self-hosted (`frontend/static/fonts/`, Latin and Latin Extended subsets as variable woff2), and thin line icons drawn inline as SVG.
 
 - The hero carries a large, faint § as a watermark. The question box is one raised card with the Ask button inside it, which shows a spinner while a question runs. Three cards below state what Paragraf promises.
 - While waiting, a skeleton in the shape of the answer and two provisions holds the layout, so nothing jumps when the answer arrives.
@@ -22,12 +22,26 @@ Design: an editorial reference page in a Swiss, minimal style. Cool grey paper w
 
 Checked at 1360 px and 390 px wide, light and dark.
 
+## How it is built
+
+| Path | Contents |
+| --- | --- |
+| `frontend/src/routes/[[lang=lang]]/+page.svelte` | The page: form, state, calls to the API, head tags per language |
+| `frontend/src/lib/components/` | Masthead, answer, provision, notices, loading skeleton, features, footer |
+| `frontend/src/lib/i18n.ts` | English and Slovak text, one object each, checked against each other by TypeScript |
+| `frontend/src/lib/text.ts` | The answer's light markdown and the statute's odseky parsed into data, so nothing goes through `{@html}` (tested) |
+| `frontend/src/lib/api.ts` | Types for the API's responses and the `/ask` call |
+| `frontend/src/app.css` | One global stylesheet: tokens, light and dark palettes, every component's styles |
+| `frontend/static/` | Fonts, favicon, Open Graph image, `robots.txt`, `sitemap.xml` |
+
+`pnpm dev` in `frontend/` serves the page on port 5173 and passes `/ask`, `/laws`, `/config` and the other API paths through to uvicorn on port 8000. `pnpm build` writes the prerendered site to `src/paragraf/web/` (ignored by git); the Docker image does the same in a Node stage.
+
 ## Accessibility and search
 
 - Status messages (loading, not found, errors) are read out through one `role="status"` element; a finished answer moves the focus to its heading instead of reading the whole result.
 - While a question runs, the buttons are `aria-disabled` rather than disabled, so the keyboard focus stays put. A too-short question gets an inline message tied to the field.
 - "Show the whole §" is a toggle with `aria-expanded`. Links to Slov-Lex say they open a new tab. In forced-colors mode the lit provision gets an outline, since backgrounds are dropped there.
-- Search engines get a description, canonical address, Open Graph and Twitter cards (`og.png`, 1200 by 630), JSON-LD for a `WebApplication`, `robots.txt` and `sitemap.xml`. These name `https://paragraf.akoskappel.dev/`; change them together if the address changes. `robots.txt` keeps crawlers (and Google's page renderer) off `/ask`, `/search` and `/mcp/`, so indexing spends no LLM quota.
+- Search engines get a description, canonical address, `hreflang` alternates for both languages, Open Graph and Twitter cards (`og.png`, 1200 by 630), JSON-LD for a `WebApplication`, `robots.txt` and `sitemap.xml`. These name `https://paragraf.akoskappel.dev/`; change them together if the address changes. `robots.txt` keeps crawlers (and Google's page renderer) off `/ask`, `/search` and `/mcp/`, so indexing spends no LLM quota.
 
 ## Protecting the free quota
 
@@ -49,6 +63,5 @@ Behind a reverse proxy the client address comes from `X-Forwarded-For`; uvicorn 
 
 - The counts live in memory: they reset on restart and do not add up across several containers. One container is the plan; a shared store is the upgrade.
 - The answer arrives in one piece after 5 to 20 seconds, not streamed.
-- The interface is translated in the browser, so search engines index the English text; the Slovak version has no address of its own beyond `?lang=sk`.
 - The API's error messages are English. The Slovak page shows its own message per status code, which drops details such as the minutes until the rate limit resets.
 - The MCP tools at `/mcp/` are not rate-limited: they make no LLM calls.

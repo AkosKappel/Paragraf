@@ -1,0 +1,3 @@
+engineStrict: true
+minimumReleaseAgeExclude:
+  - svelte@5.62.0

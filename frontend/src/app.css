@@ -1,0 +1,1034 @@
+/* Self-hosted, so visitors' addresses do not go to Google. Latin covers English, latin-ext
+   the Slovak letters; the browser loads latin-ext only when a page uses them. */
+@font-face {
+	font-family: 'Literata';
+	font-style: normal;
+	font-weight: 400 600;
+	font-display: swap;
+	src: url('/fonts/literata-latin.woff2') format('woff2');
+	unicode-range:
+		U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+		U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+	font-family: 'Literata';
+	font-style: normal;
+	font-weight: 400 600;
+	font-display: swap;
+	src: url('/fonts/literata-latin-ext.woff2') format('woff2');
+	unicode-range:
+		U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+		U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+		U+A720-A7FF;
+}
+
+@font-face {
+	font-family: 'Instrument Sans';
+	font-style: normal;
+	font-weight: 400 600;
+	font-display: swap;
+	src: url('/fonts/instrument-sans-latin.woff2') format('woff2');
+	unicode-range:
+		U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+		U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+	font-family: 'Instrument Sans';
+	font-style: normal;
+	font-weight: 400 600;
+	font-display: swap;
+	src: url('/fonts/instrument-sans-latin-ext.woff2') format('woff2');
+	unicode-range:
+		U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+		U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+		U+A720-A7FF;
+}
+
+:root {
+	color-scheme: light dark;
+	--paper: #f2f4f3;
+	--sheet: #ffffff;
+	--sunken: #e8ecea;
+	--ink: #1c2430;
+	--muted: #5b6573;
+	--rule: #d9dedc;
+	--cite: #1f4ba5;
+	--cite-strong: #183c86;
+	--cite-soft: #e3e9f6;
+	--on-cite: #ffffff;
+	--marker: #ffe45c;
+	--marker-edge: #e2c100;
+	--error: #b42318;
+	--shadow: 0 1px 2px rgb(16 24 40 / 0.05), 0 6px 20px -8px rgb(16 24 40 / 0.1);
+	--shadow-lift: 0 2px 4px rgb(16 24 40 / 0.06), 0 16px 32px -12px rgb(16 24 40 / 0.2);
+	--radius: 12px;
+	--ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+	--serif: 'Literata', Georgia, serif;
+	--sans: 'Instrument Sans', system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--paper: #12161c;
+		--sheet: #1a2028;
+		--sunken: #242c36;
+		--ink: #e6e9ee;
+		--muted: #9aa4b2;
+		--rule: #2c3540;
+		--cite: #8fb0ff;
+		--cite-strong: #a9c2ff;
+		--cite-soft: #22304d;
+		--on-cite: #0d1420;
+		--marker: #7a6500;
+		--marker-edge: #b39400;
+		--error: #ff8a80;
+		--shadow: 0 1px 2px rgb(0 0 0 / 0.35), 0 6px 20px -8px rgb(0 0 0 / 0.5);
+		--shadow-lift: 0 2px 4px rgb(0 0 0 / 0.4), 0 16px 32px -12px rgb(0 0 0 / 0.65);
+	}
+}
+
+* {
+	box-sizing: border-box;
+}
+
+/* Elements given a display below would otherwise ignore the hidden attribute. */
+[hidden] {
+	display: none !important;
+}
+
+html {
+	scroll-padding-top: 1.5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	html {
+		scroll-behavior: smooth;
+	}
+}
+
+body {
+	margin: 0;
+	/* A faint wash of the citation blue behind the masthead; the rest stays plain paper. */
+	background:
+		radial-gradient(
+				70rem 32rem at 10% -8rem,
+				color-mix(in srgb, var(--cite) 10%, transparent),
+				transparent 70%
+			)
+			no-repeat,
+		var(--paper);
+	color: var(--ink);
+	font: 1rem/1.55 var(--sans);
+	-webkit-font-smoothing: antialiased;
+}
+
+a {
+	color: var(--cite);
+	text-underline-offset: 0.18em;
+	text-decoration-thickness: 1px;
+}
+
+a:hover {
+	text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+	outline: 2px solid var(--cite);
+	outline-offset: 2px;
+}
+
+button {
+	font: inherit;
+	cursor: pointer;
+}
+
+button[aria-disabled='true'] {
+	cursor: progress;
+}
+
+.icon {
+	width: 1.15em;
+	height: 1.15em;
+	flex: none;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.eyebrow {
+	margin: 0;
+	color: var(--muted);
+	font: 600 0.8125rem/1.4 var(--sans);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.masthead,
+main,
+.colophon {
+	max-width: 76rem;
+	margin: 0 auto;
+	padding: 0 1.5rem;
+}
+
+/* Masthead */
+
+.masthead {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding-top: 1.25rem;
+}
+
+.brand {
+	display: inline-flex;
+	align-items: baseline;
+	gap: 0.35rem;
+	color: var(--ink);
+	font-weight: 600;
+	font-size: 1.125rem;
+	text-decoration: none;
+}
+
+.brand-mark {
+	color: var(--cite);
+	font: 500 1.75rem/1 var(--serif);
+}
+
+.languages {
+	display: flex;
+	padding: 3px;
+	border: 1px solid var(--rule);
+	border-radius: 999px;
+	background: var(--sheet);
+}
+
+.languages a {
+	min-width: 2.75rem;
+	padding: 0.35rem 0.7rem;
+	border-radius: 999px;
+	color: var(--muted);
+	font-size: 0.8125rem;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-align: center;
+	text-decoration: none;
+	transition:
+		background-color 0.2s,
+		color 0.2s;
+}
+
+.languages a:hover {
+	color: var(--ink);
+}
+
+.languages a[aria-current='true'] {
+	background: var(--ink);
+	color: var(--paper);
+}
+
+/* The question */
+
+.ask {
+	position: relative;
+	padding: 5rem 0 3rem;
+}
+
+.ask > * {
+	position: relative;
+	max-width: 46rem;
+}
+
+/* The § as a watermark: the brand's one mark, large and quiet. */
+.ask::before {
+	content: '§' / '';
+	position: absolute;
+	top: 0.5rem;
+	right: 1rem;
+	color: var(--cite);
+	font: 400 26rem/1 var(--serif);
+	opacity: 0.07;
+	pointer-events: none;
+}
+
+h1 {
+	margin: 0;
+	font: 500 clamp(2.5rem, 6vw, 4rem) / 1.02 var(--serif);
+	letter-spacing: -0.02em;
+	text-wrap: balance;
+}
+
+.lede {
+	max-width: 38rem;
+	margin: 1.25rem 0 2.5rem;
+	color: var(--muted);
+	font-size: 1.1875rem;
+	line-height: 1.6;
+	text-wrap: pretty;
+}
+
+label {
+	display: block;
+	margin-bottom: 0.6rem;
+	font-weight: 600;
+}
+
+.field {
+	border: 1px solid var(--rule);
+	border-radius: calc(var(--radius) + 2px);
+	background: var(--sheet);
+	box-shadow: var(--shadow);
+	transition:
+		border-color 0.2s,
+		box-shadow 0.2s;
+}
+
+.field:focus-within {
+	border-color: var(--cite);
+	box-shadow:
+		var(--shadow),
+		0 0 0 4px color-mix(in srgb, var(--cite) 20%, transparent);
+}
+
+.field:has(textarea[aria-invalid='true']) {
+	border-color: var(--error);
+}
+
+textarea {
+	display: block;
+	width: 100%;
+	min-height: 4.75rem;
+	max-height: 14rem;
+	padding: 1.1rem 1.25rem 0.35rem;
+	border: 0;
+	border-radius: calc(var(--radius) + 2px) calc(var(--radius) + 2px) 0 0;
+	background: transparent;
+	color: var(--ink);
+	font: 1.125rem/1.5 var(--serif);
+	field-sizing: content;
+	resize: none;
+}
+
+/* The ring on .field shows the focus. */
+textarea:focus-visible {
+	outline: none;
+}
+
+textarea::placeholder {
+	color: var(--muted);
+	opacity: 0.85;
+}
+
+.field-bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding: 0.5rem 0.5rem 0.5rem 1.25rem;
+}
+
+.hint {
+	margin: 0;
+	color: var(--muted);
+	font-size: 0.8125rem;
+}
+
+@media (pointer: coarse) {
+	.hint {
+		visibility: hidden;
+	}
+}
+
+#ask-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	min-width: 7rem;
+	min-height: 2.75rem;
+	margin-left: auto;
+	padding: 0 1.1rem 0 1.3rem;
+	border: 0;
+	border-radius: var(--radius);
+	background: var(--cite);
+	color: var(--on-cite);
+	font-weight: 600;
+	white-space: nowrap;
+	transition:
+		background-color 0.2s,
+		transform 0.1s;
+}
+
+#ask-button:hover {
+	background: var(--cite-strong);
+}
+
+#ask-button:active {
+	transform: translateY(1px);
+}
+
+#ask-button .icon {
+	transition: transform 0.2s var(--ease);
+}
+
+#ask-button:hover .icon {
+	transform: translateX(2px);
+}
+
+#ask-button[aria-disabled='true'] {
+	background: var(--muted);
+}
+
+#ask-button[aria-disabled='true'] .icon {
+	display: none;
+}
+
+#ask-button[aria-disabled='true']::after {
+	content: '';
+	width: 1em;
+	height: 1em;
+	border: 2px solid currentColor;
+	border-right-color: transparent;
+	border-radius: 50%;
+	animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+	to {
+		rotate: 1turn;
+	}
+}
+
+.field-error {
+	display: flex;
+	gap: 0.4rem;
+	margin: 0.6rem 0 0;
+	color: var(--error);
+	font-size: 0.9375rem;
+	font-weight: 500;
+}
+
+#turnstile:not(:empty) {
+	margin-top: 0.75rem;
+}
+
+.examples {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem;
+	margin-top: 1.25rem;
+	color: var(--muted);
+	font-size: 0.9375rem;
+}
+
+.example {
+	min-height: 2.5rem;
+	padding: 0.4rem 0.95rem;
+	border: 1px solid var(--rule);
+	border-radius: 999px;
+	background: var(--sheet);
+	color: var(--ink);
+	transition:
+		border-color 0.2s,
+		color 0.2s,
+		box-shadow 0.2s;
+}
+
+.example:hover {
+	border-color: var(--cite);
+	color: var(--cite);
+	box-shadow: var(--shadow);
+}
+
+.example[aria-disabled='true'] {
+	opacity: 0.55;
+	box-shadow: none;
+}
+
+/* What Paragraf promises */
+
+.features {
+	padding: 1rem 0 4.5rem;
+}
+
+.features ul {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 1rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.features li {
+	padding: 1.4rem 1.5rem 1.5rem;
+	border: 1px solid var(--rule);
+	border-radius: var(--radius);
+	background: color-mix(in srgb, var(--sheet) 70%, transparent);
+}
+
+.feature-icon {
+	display: grid;
+	place-items: center;
+	width: 2.5rem;
+	height: 2.5rem;
+	margin-bottom: 1rem;
+	border-radius: 10px;
+	background: var(--cite-soft);
+	color: var(--cite);
+	font: 600 1.35rem/1 var(--serif);
+}
+
+.feature-icon .icon {
+	width: 1.25rem;
+	height: 1.25rem;
+}
+
+.features h3 {
+	margin: 0 0 0.35rem;
+	font: 600 1.0625rem/1.35 var(--sans);
+}
+
+.features p {
+	margin: 0;
+	color: var(--muted);
+	font-size: 0.9375rem;
+	text-wrap: pretty;
+}
+
+/* The answer and its sources */
+
+.result {
+	padding: 2.75rem 0 4rem;
+	border-top: 1px solid var(--rule);
+}
+
+.result.has-sources {
+	display: grid;
+	grid-template-columns: minmax(0, 31rem) minmax(0, 1fr);
+	gap: 2.5rem;
+	align-items: start;
+}
+
+.card {
+	border: 1px solid var(--rule);
+	border-radius: var(--radius);
+	background: var(--sheet);
+	box-shadow: var(--shadow);
+}
+
+.answer {
+	position: sticky;
+	top: 1.5rem;
+	padding: 1.6rem 1.75rem 1.1rem;
+}
+
+.card-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	margin-bottom: 1rem;
+}
+
+.card-head h2:focus {
+	outline: none;
+}
+
+.badge {
+	padding: 0.15rem 0.65rem;
+	border-radius: 999px;
+	background: var(--cite-soft);
+	color: var(--cite);
+	font-size: 0.8125rem;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.answer-text {
+	font: 1.1875rem/1.7 var(--serif);
+	text-wrap: pretty;
+}
+
+.answer-text p,
+.answer-text ul {
+	margin: 0 0 1em;
+}
+
+.answer-text ul {
+	padding-left: 1.25em;
+}
+
+.answer-text li {
+	margin-bottom: 0.4em;
+}
+
+.answer-text li::marker {
+	color: var(--cite);
+}
+
+.card-foot {
+	margin-top: 0.5rem;
+	padding-top: 0.75rem;
+	border-top: 1px solid var(--rule);
+}
+
+.copy-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+	min-height: 2.5rem;
+	margin-left: -0.6rem;
+	padding: 0 0.6rem;
+	border: 0;
+	border-radius: 8px;
+	background: none;
+	color: var(--cite);
+	font-size: 0.9375rem;
+	font-weight: 500;
+	transition: background-color 0.2s;
+}
+
+.copy-link:hover {
+	background: var(--cite-soft);
+}
+
+.cite {
+	display: inline-block;
+	min-width: 1.45em;
+	margin: 0 0.1em;
+	padding: 0 0.32em;
+	border-radius: 4px;
+	background: var(--cite-soft);
+	color: var(--cite);
+	font: 600 0.72em/1.55 var(--sans);
+	text-align: center;
+	text-decoration: none;
+	vertical-align: 0.3em;
+	transition:
+		background-color 0.15s,
+		color 0.15s;
+}
+
+.cite:hover,
+.cite:focus-visible {
+	background: var(--cite);
+	color: var(--on-cite);
+}
+
+.sources-head {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	margin: 0.4rem 0 1rem;
+}
+
+.provision {
+	margin-bottom: 1rem;
+	padding: 1.5rem 1.75rem 1.1rem;
+	transition:
+		border-color 0.25s,
+		box-shadow 0.25s;
+}
+
+.provision.lit {
+	border-color: var(--marker-edge);
+	box-shadow: var(--shadow-lift);
+}
+
+.provision-head {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	gap: 0.9rem;
+	align-items: start;
+	margin-bottom: 1.1rem;
+}
+
+/* Matches the [n] chip in the answer, so the eye can pair them. */
+.provision-n {
+	display: grid;
+	place-items: center;
+	width: 1.9rem;
+	height: 1.9rem;
+	margin-top: 0.1rem;
+	border-radius: 7px;
+	background: var(--cite-soft);
+	color: var(--cite);
+	font: 600 0.875rem/1 var(--sans);
+	transition:
+		background-color 0.25s,
+		color 0.25s;
+}
+
+.provision.lit .provision-n {
+	background: var(--cite);
+	color: var(--on-cite);
+}
+
+.provision h3 {
+	margin: 0;
+	font: 600 1.25rem/1.3 var(--serif);
+}
+
+/* The one bold move: the cited § gets swiped with a highlighter. */
+.section {
+	padding: 0 0.15em;
+	background: linear-gradient(var(--marker), var(--marker)) no-repeat 0 85% / 0% 55%;
+	transition: background-size 0.35s ease-out;
+}
+
+.provision.lit .section {
+	background-size: 100% 55%;
+}
+
+.provision .law {
+	margin: 0.2rem 0 0;
+	color: var(--muted);
+	font-size: 0.9375rem;
+}
+
+.statute {
+	position: relative;
+	max-height: 26rem;
+	overflow: hidden;
+	font: 0.98rem/1.7 var(--serif);
+}
+
+.statute.open {
+	max-height: none;
+}
+
+.statute:not(.open)::after {
+	content: '';
+	position: absolute;
+	inset: auto 0 0;
+	height: 5rem;
+	background: linear-gradient(transparent, var(--sheet));
+}
+
+/* Odsek numbers hang in the margin, as in the printed Zbierka. */
+.statute p {
+	max-width: 68ch;
+	margin: 0 0 0.65em;
+	padding-left: 2.1em;
+	text-indent: -2.1em;
+}
+
+.odsek {
+	display: inline-block;
+	min-width: 2.1em;
+	text-indent: 0;
+	color: var(--muted);
+	font-variant-numeric: tabular-nums;
+}
+
+.provision-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.25rem 1rem;
+	margin-top: 0.85rem;
+	padding-top: 0.6rem;
+	border-top: 1px solid var(--rule);
+	font-size: 0.9375rem;
+}
+
+.more,
+.provision-actions a {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+	min-height: 2.5rem;
+}
+
+.more {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--cite);
+	font-weight: 500;
+}
+
+.more .icon {
+	transition: rotate 0.2s var(--ease);
+}
+
+.more[aria-expanded='true'] .icon {
+	rotate: 180deg;
+}
+
+.provision-actions a {
+	margin-left: auto;
+	text-decoration: none;
+}
+
+.provision-actions a:hover {
+	text-decoration: underline;
+}
+
+/* Notices: loading, not covered, errors */
+
+.notice {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	gap: 0.25rem 1rem;
+	max-width: 40rem;
+	margin: 0;
+	padding: 1.4rem 1.5rem;
+	font: 1.125rem/1.55 var(--serif);
+}
+
+.notice > .icon {
+	width: 1.4rem;
+	height: 1.4rem;
+	margin-top: 0.15rem;
+	color: var(--cite);
+}
+
+.notice.error {
+	border-color: color-mix(in srgb, var(--error) 45%, var(--rule));
+	background: color-mix(in srgb, var(--error) 6%, var(--sheet));
+	color: var(--error);
+}
+
+.notice.error > .icon {
+	color: var(--error);
+}
+
+.notice small {
+	display: block;
+	margin-top: 0.35rem;
+	color: var(--muted);
+	font: 0.9375rem/1.5 var(--sans);
+}
+
+.chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem;
+	margin: 0.75rem 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.chips li {
+	padding: 0.2rem 0.7rem;
+	border-radius: 999px;
+	background: var(--sunken);
+	color: var(--ink);
+	font: 500 0.875rem/1.5 var(--sans);
+}
+
+/* Loading: the shape of the answer to come, so nothing jumps when it arrives. */
+.skeleton {
+	display: block;
+	height: 0.85rem;
+	margin: 0 0 0.85rem;
+	border-radius: 4px;
+	background: linear-gradient(
+			90deg,
+			transparent,
+			color-mix(in srgb, var(--sheet) 70%, transparent),
+			transparent
+		)
+		0 0 / 50% 100% no-repeat var(--sunken);
+	animation: shimmer 1.4s ease-in-out infinite;
+}
+
+.skeleton.title {
+	width: 45%;
+	height: 1.2rem;
+	margin-bottom: 1.25rem;
+}
+
+.loading-note {
+	display: flex;
+	align-items: center;
+	gap: 0.6rem;
+	margin: 1.25rem 0 0;
+	color: var(--muted);
+	font-size: 0.9375rem;
+}
+
+.loading-note strong {
+	color: var(--ink);
+	font-weight: 600;
+}
+
+@keyframes shimmer {
+	from {
+		background-position: -100% 0;
+	}
+	to {
+		background-position: 200% 0;
+	}
+}
+
+/* A new result rises in. A language switch keeps the same elements, so it does not replay. */
+@media (prefers-reduced-motion: no-preference) {
+	.rise {
+		animation: rise 0.4s var(--ease) both;
+	}
+}
+
+@keyframes rise {
+	from {
+		opacity: 0;
+		translate: 0 10px;
+	}
+}
+
+/* Footer */
+
+/* Narrower by the side padding, so its top rule lines up with the content above. */
+.colophon {
+	width: calc(100% - 3rem);
+	max-width: 73rem;
+	padding-inline: 0;
+	display: grid;
+	grid-template-columns: minmax(0, 24rem) minmax(0, 1fr);
+	gap: 2rem 3rem;
+	padding-top: 2.5rem;
+	padding-bottom: 3rem;
+	border-top: 1px solid var(--rule);
+	color: var(--muted);
+	font-size: 0.9375rem;
+}
+
+.disclaimer {
+	display: flex;
+	gap: 0.75rem;
+}
+
+.disclaimer .icon {
+	margin-top: 0.2rem;
+}
+
+.disclaimer p {
+	margin: 0;
+}
+
+.laws {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+	gap: 0.75rem 1.5rem;
+	margin: 0.75rem 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.laws a {
+	color: var(--ink);
+	font-weight: 500;
+}
+
+.laws small {
+	display: block;
+	font-size: 0.8125rem;
+}
+
+.project {
+	grid-column: 1 / -1;
+	margin: 0;
+	padding-top: 1.25rem;
+	border-top: 1px solid var(--rule);
+	font-size: 0.875rem;
+}
+
+@media (max-width: 60rem) {
+	.result.has-sources {
+		display: block;
+	}
+
+	.answer {
+		position: static;
+		margin-bottom: 2rem;
+	}
+
+	.features ul {
+		grid-template-columns: 1fr;
+	}
+
+	.colophon {
+		grid-template-columns: 1fr;
+	}
+
+	.ask::before {
+		font-size: 16rem;
+		top: 2rem;
+		right: -1rem;
+	}
+}
+
+@media (max-width: 36rem) {
+	.masthead,
+	main {
+		padding-inline: 1rem;
+	}
+
+	.colophon {
+		width: calc(100% - 2rem);
+	}
+
+	.ask {
+		padding-top: 2.75rem;
+	}
+
+	.ask::before {
+		display: none;
+	}
+
+	.hint {
+		display: none;
+	}
+
+	.answer,
+	.provision {
+		padding-inline: 1.15rem;
+	}
+
+	.provision-actions a {
+		margin-left: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		transition: none !important;
+	}
+
+	.skeleton {
+		animation: none;
+	}
+
+	#ask-button[aria-disabled='true']::after {
+		animation-duration: 2s;
+	}
+}
+
+/* High contrast modes drop backgrounds and shadows, so states need outlines instead. */
+@media (forced-colors: active) {
+	.provision.lit {
+		outline: 2px solid Highlight;
+	}
+
+	.field:focus-within {
+		outline: 2px solid Highlight;
+	}
+}

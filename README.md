@@ -44,7 +44,7 @@ question
 | Storage and search | PostgreSQL 18 with pgvector, Postgres full-text search for the keyword side |
 | Embeddings | `BAAI/bge-m3`, int8 ONNX through fastembed |
 | LLM | Gemini 3.5 Flash-Lite (free tier) through Pydantic AI, structured output |
-| Interfaces | CLI, FastAPI with a web page, MCP tools (FastMCP) |
+| Interfaces | CLI, FastAPI, a SvelteKit web page prerendered to static files, MCP tools (FastMCP) |
 | Observability | OpenTelemetry traces with token counts, to Langfuse or any OTLP backend |
 | Delivery | Docker image built in GitHub Actions and published to GHCR |
 
@@ -97,7 +97,7 @@ uv run --env-file .env paragraf ask "Koľko dní dovolenky mi patrí?"
 uv run --env-file .env uvicorn paragraf.api:app
 ```
 
-The second command serves the web page at `/`, the HTTP API (`/ask`, `/search`, OpenAPI docs at `/docs`) and the MCP tools at `/mcp/`. To give an agent such as Claude the MCP tools over stdio:
+The second command serves the web page at `/` (once built, see [Development](#development)), the HTTP API (`/ask`, `/search`, OpenAPI docs at `/docs`) and the MCP tools at `/mcp/`. To give an agent such as Claude the MCP tools over stdio:
 
 ```bash
 claude mcp add paragraf -- uv run --directory /path/to/paragraf paragraf mcp
@@ -105,7 +105,7 @@ claude mcp add paragraf -- uv run --directory /path/to/paragraf paragraf mcp
 
 ## Development
 
-Requires [uv](https://docs.astral.sh/uv/) and Docker.
+Requires [uv](https://docs.astral.sh/uv/), Docker, and Node 24 with pnpm for the web page.
 
 ```bash
 git clone https://github.com/AkosKappel/Paragraf.git && cd Paragraf
@@ -114,6 +114,16 @@ docker compose up -d
 uv run paragraf ingest
 uv run pytest
 uv run ruff check && uv run ruff format --check
+```
+
+The web page is a SvelteKit app in [frontend/](frontend/), prerendered to static files that the API serves:
+
+```bash
+cd frontend
+pnpm install
+pnpm dev      # http://localhost:5173, passes API calls to uvicorn on port 8000
+pnpm build    # writes the site into src/paragraf/web for the API to serve
+pnpm lint && pnpm check && pnpm test
 ```
 
 `docker compose up -d` starts PostgreSQL 18 with pgvector on `localhost:5438`. `paragraf ingest` downloads the laws and embeds them on the CPU, which takes about 90 minutes for all six. `uv run paragraf eval --label <name> [--answers]` runs the question set.

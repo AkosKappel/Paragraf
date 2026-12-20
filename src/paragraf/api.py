@@ -150,5 +150,7 @@ def ask_question(body: Question) -> AskResponse:
     )
 
 
-# Last, so the API routes above take precedence over files of the same name.
-app.mount("/", StaticFiles(directory=Path(__file__).parent / "web", html=True), name="web")
+# Last, so the API routes above take precedence over files of the same name. `web/` is the
+# SvelteKit build (`pnpm build` in frontend/); without it the API runs and / is a 404.
+web = StaticFiles(directory=Path(__file__).parent / "web", html=True, check_dir=False)
+app.mount("/", web, name="web")

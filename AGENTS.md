@@ -30,6 +30,9 @@ uv only (`uv.lock`). Commands that call an LLM need `--env-file .env` (copy `.en
 | `uv run paragraf mcp` | MCP tools over stdio (the API also serves them at `/mcp/`) |
 | `uv run pytest` | Unit tests (no database, network or model needed) |
 | `uv run ruff check && uv run ruff format --check` | Lint and format check; CI runs the same plus the tests |
+| `pnpm dev` (in `frontend/`) | Web page on port 5173, passing API paths to uvicorn on port 8000 |
+| `pnpm build` (in `frontend/`) | Prerenders the web page into `src/paragraf/web/` (ignored), which the API serves |
+| `pnpm lint && pnpm check && pnpm test` (in `frontend/`) | Prettier and ESLint, svelte-check, Vitest; CI runs them and the build |
 
 ## Layout
 
@@ -49,7 +52,8 @@ uv only (`uv.lock`). Commands that call an LLM need `--env-file .env` (copy `.en
 | `src/paragraf/tracing.py` | OpenTelemetry setup (Langfuse or any OTLP backend), off unless configured |
 | `src/paragraf/api.py` | FastAPI app: API, web page, MCP at `/mcp/` |
 | `src/paragraf/guard.py` | Rate limit and Turnstile for the endpoints that call the LLM |
-| `src/paragraf/web/` | The web page: HTML, CSS, JS, no build step |
+| `frontend/` | The web page: SvelteKit 3, prerendered by the static adapter, pnpm |
+| `src/paragraf/web/` | The built web page (ignored); `pnpm build` writes it, the API serves it |
 | `src/paragraf/mcp_server.py` | MCP tools (FastMCP) |
 | `src/paragraf/cli.py` | `paragraf` command |
 | `evals/` | Questions, dated reports in `results/`, cached model responses in `cache/` |
