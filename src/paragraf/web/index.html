@@ -78,24 +78,29 @@
               aria-describedby="question-error question-hint"
               placeholder="Ako dlho môže trvať skúšobná doba?"
             ></textarea>
-            <button type="submit" id="ask-button">Ask</button>
+            <div class="field-bar">
+              <p id="question-hint" class="hint" data-i18n="hint">
+                Enter asks, Shift+Enter starts a new line.
+              </p>
+              <button type="submit" id="ask-button">
+                <span class="button-label">Ask</span>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              </button>
+            </div>
           </div>
           <p id="question-error" class="field-error" hidden></p>
-          <p id="question-hint" class="hint" data-i18n="hint">
-            Enter asks, Shift+Enter starts a new line.
-          </p>
           <div id="turnstile"></div>
-          <p class="examples">
-            <span data-i18n="examples">Or try:</span>
+          <div class="examples">
+            <span class="examples-lead" data-i18n="examples">Or try:</span>
             <span id="examples">
               <button type="button" class="example">How long can a probation period be?</button>
               <button type="button" class="example" lang="sk">Koľko dní dovolenky mi patrí?</button>
               <button type="button" class="example">Can I return something I bought online?</button>
             </span>
-          </p>
+          </div>
         </form>
         <noscript>
-          <p class="status error">
+          <p class="notice error">
             Paragraf needs JavaScript to ask its API.
             <span lang="sk">Paragraf potrebuje JavaScript.</span>
           </p>
@@ -104,16 +109,57 @@
 
       <section id="result" class="result" hidden></section>
       <p id="announce" class="visually-hidden" role="status"></p>
+
+      <section class="features" aria-labelledby="features-title">
+        <h2 id="features-title" class="visually-hidden" data-i18n="featuresTitle">
+          How Paragraf answers
+        </h2>
+        <ul>
+          <li>
+            <span class="feature-icon" aria-hidden="true">§</span>
+            <h3 data-i18n="citesTitle">Every claim cites its §</h3>
+            <p data-i18n="citesText">
+              Each answer points to the provisions it comes from, shown in full beside it.
+            </p>
+          </li>
+          <li>
+            <span class="feature-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.2-2.5 3.9M12 17.2h.01" /></svg>
+            </span>
+            <h3 data-i18n="refusesTitle">Says when it does not know</h3>
+            <p data-i18n="refusesText">
+              When the six laws do not cover a question, you get a plain "not covered" instead
+              of a guess.
+            </p>
+          </li>
+          <li>
+            <span class="feature-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg>
+            </span>
+            <h3 data-i18n="languagesTitle">Slovak or English</h3>
+            <p data-i18n="languagesText">
+              Ask in either language and the answer follows it. The cited text stays in the
+              official Slovak.
+            </p>
+          </li>
+        </ul>
+      </section>
     </main>
 
     <footer class="colophon">
-      <p data-i18n="disclaimer">
-        Not legal advice. The text comes from
-        <a href="https://www.slov-lex.sk/">Slov-Lex</a>, the official collection of Slovak
-        laws, in the versions listed here. Answers are written by a language model from that
-        text, so check the cited provision before you rely on one.
-      </p>
-      <ul id="laws" class="laws" aria-label="Laws covered" data-i18n-label="laws"></ul>
+      <div class="disclaimer">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 7.8h.01" /></svg>
+        <p data-i18n="disclaimer">
+          Not legal advice. The text comes from
+          <a href="https://www.slov-lex.sk/">Slov-Lex</a>, the official collection of Slovak
+          laws, in the versions listed here. Answers are written by a language model from that
+          text, so check the cited provision before you rely on one.
+        </p>
+      </div>
+      <div class="laws-block">
+        <h2 class="eyebrow" data-i18n="laws">Laws covered</h2>
+        <ul id="laws" class="laws"></ul>
+      </div>
       <p class="project" data-i18n="project">
         <a href="https://github.com/AkosKappel/Paragraf">Source code on GitHub</a> ·
         <a href="docs">API documentation</a>

@@ -12,7 +12,15 @@ The API serves a single page at `/`: ask a question in Slovak or English, read t
 - English or Slovak interface: `?lang=`, then the visitor's earlier choice (local storage), then the browser's languages (Slovak for `sk` and `cs`). The switch in the header changes the text in place, including a shown answer. Statute text, law names and the answer carry their own `lang` (the API returns the answer's language), so screen readers pronounce them right.
 - The address carries the question (`?q=`): a shared link asks it on load, once the bot check (if on) has a token. "Copy a link to this question" puts it on the clipboard.
 
-Design: cool grey paper, ink blue-black, one citation blue and a highlighter yellow, with a dark palette for dark system settings; Literata for answers and statute text, Instrument Sans for the interface, both self-hosted (`web/fonts/`, Latin and Latin Extended subsets as variable woff2). The highlighter is the one bold element; motion is limited to it and a loading bar, and both respect reduced-motion settings. Checked at 1360 px and 390 px wide, light and dark.
+Design: an editorial reference page in a Swiss, minimal style. Cool grey paper with a faint blue wash at the top, ink blue-black, one citation blue and a highlighter yellow, with a dark palette for dark system settings. Literata for answers and statute text, Instrument Sans for the interface, both self-hosted (`web/fonts/`, Latin and Latin Extended subsets as variable woff2), and thin line icons drawn inline as SVG.
+
+- The hero carries a large, faint § as a watermark. The question box is one raised card with the Ask button inside it, which shows a spinner while a question runs. Three cards below state what Paragraf promises.
+- While waiting, a skeleton in the shape of the answer and two provisions holds the layout, so nothing jumps when the answer arrives.
+- The answer is a card with a source count. Each provision is a card whose number badge matches the `[n]` chip in the answer. Odsek numbers hang in the margin, and the highlighter is the one bold element.
+- "Not covered" and errors are notice cards with an icon; "not covered" lists the six laws as chips.
+- A new result rises in briefly. Hover and focus states fade over 0.15 to 0.25 s. All motion stops under reduced-motion settings.
+
+Checked at 1360 px and 390 px wide, light and dark.
 
 ## Accessibility and search
 

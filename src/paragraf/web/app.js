@@ -26,7 +26,8 @@ const STRINGS = {
     loading: "Reading the laws.",
     loadingDetail: "An answer takes 5 to 20 seconds.",
     notFound: "The laws Paragraf knows do not answer this question.",
-    covers: (names) => `It only covers: ${names}.`,
+    covers: "It only covers these laws:",
+    sourceCount: (count) => (count === 1 ? "1 source" : `${count} sources`),
     answer: "Answer",
     sources: (count) => (count === 1 ? "The provision it rests on" : "The provisions it rests on"),
     source: (n) => `Source ${n}`,
@@ -34,7 +35,7 @@ const STRINGS = {
     showLess: "Show less",
     openSlovLex: "Open on Slov-Lex",
     newTab: "(opens in a new tab)",
-    copyLink: "Copy a link to this question",
+    copyLink: "Copy link",
     copied: "Link copied.",
     errors: {
       0: "Paragraf could not be reached. Check your connection and ask again.",
@@ -43,6 +44,15 @@ const STRINGS = {
     serverError: (status) => `The server answered ${status}.`,
     version: (date) => `version of ${date}`,
     laws: "Laws covered",
+    featuresTitle: "How Paragraf answers",
+    citesTitle: "Every claim cites its §",
+    citesText: "Each answer points to the provisions it comes from, shown in full beside it.",
+    refusesTitle: "Says when it does not know",
+    refusesText:
+      'When the six laws do not cover a question, you get a plain "not covered" instead of a guess.',
+    languagesTitle: "Slovak or English",
+    languagesText:
+      "Ask in either language and the answer follows it. The cited text stays in the official Slovak.",
     disclaimer:
       'Not legal advice. The text comes from <a href="https://www.slov-lex.sk/">Slov-Lex</a>, the official collection of Slovak laws, in the versions listed here. Answers are written by a language model from that text, so check the cited provision before you rely on one.',
     project:
@@ -72,7 +82,8 @@ const STRINGS = {
     loading: "Čítam zákony.",
     loadingDetail: "Odpoveď trvá 5 až 20 sekúnd.",
     notFound: "Zákony, ktoré Paragraf pozná, na túto otázku neodpovedajú.",
-    covers: (names) => `Pozná iba tieto: ${names}.`,
+    covers: "Pozná iba tieto zákony:",
+    sourceCount: (count) => `${count} ${count === 1 ? "zdroj" : count < 5 ? "zdroje" : "zdrojov"}`,
     answer: "Odpoveď",
     sources: (count) =>
       count === 1 ? "Ustanovenie, o ktoré sa opiera" : "Ustanovenia, o ktoré sa opiera",
@@ -81,7 +92,7 @@ const STRINGS = {
     showLess: "Zobraziť menej",
     openSlovLex: "Otvoriť na Slov-Lexe",
     newTab: "(otvorí sa na novej karte)",
-    copyLink: "Kopírovať odkaz na túto otázku",
+    copyLink: "Kopírovať odkaz",
     copied: "Odkaz je skopírovaný.",
     // The API's messages are English, so Slovak uses its own per status code.
     errors: {
@@ -94,6 +105,15 @@ const STRINGS = {
     serverError: (status) => `Server odpovedal kódom ${status}.`,
     version: (date) => `znenie k ${date}`,
     laws: "Zákony, ktoré Paragraf pozná",
+    featuresTitle: "Ako Paragraf odpovedá",
+    citesTitle: "Každé tvrdenie cituje paragraf",
+    citesText: "Každá odpoveď odkazuje na ustanovenia, z ktorých vychádza, a tie sú celé zobrazené vedľa nej.",
+    refusesTitle: "Povie, keď nevie",
+    refusesText:
+      "Keď šesť zákonov otázku nepokrýva, Paragraf to jasne povie namiesto hádania.",
+    languagesTitle: "Po slovensky aj po anglicky",
+    languagesText:
+      "Pýtajte sa v ktoromkoľvek z jazykov, odpoveď príde v rovnakom. Citovaný text ostáva v oficiálnej slovenčine.",
     disclaimer:
       'Nejde o právne poradenstvo. Text pochádza zo <a href="https://www.slov-lex.sk/">Slov-Lexu</a>, oficiálnej zbierky slovenských zákonov, v uvedených zneniach. Odpovede píše jazykový model z tohto textu, preto si citované ustanovenie pred použitím overte.',
     project:
@@ -179,11 +199,27 @@ function renderAnswer(text, cited) {
     .join("");
 }
 
+// Line icons, drawn on a 24 px grid with the stroke from CSS.
+const ICONS = {
+  alert: '<path d="M12 3.5 2.5 20h19L12 3.5Z" /><path d="M12 10v4.5M12 17.3h.01" />',
+  chevron: '<path d="m6 9 6 6 6-6" />',
+  external: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />',
+  help: '<circle cx="12" cy="12" r="9" /><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.2-2.5 3.9M12 17.2h.01" />',
+  info: '<circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 7.8h.01" />',
+  link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" />',
+};
+const icon = (name) => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`;
+
 // Statute text arrives as one string; each odsek starts with "(1)", "(2)", ...
 function renderStatute(text) {
   return text
     .split(/\s(?=\(\d+[a-z]?\)\s)/)
-    .map((part) => `<p>${escape(part)}</p>`)
+    .map((part) => {
+      const [, number, rest] = part.match(/^(\(\d+[a-z]?\))\s([\s\S]*)$/) ?? [];
+      return number
+        ? `<p><span class="odsek">${escape(number)}</span>${escape(rest)}</p>`
+        : `<p>${escape(part)}</p>`;
+    })
     .join("");
 }
 
@@ -191,19 +227,43 @@ function renderStatute(text) {
 function renderSource(source) {
   const label = escape(source.label);
   return `
-    <article class="provision" id="source-${source.n}" data-n="${source.n}" aria-labelledby="source-${source.n}-title">
-      <h3 id="source-${source.n}-title" lang="sk"><span class="section">${label}</span> ${escape(source.heading)}</h3>
-      <p class="law" lang="sk">${escape(source.law_name)}, ${escape(source.law)} Z. z.</p>
+    <article class="provision card" id="source-${source.n}" data-n="${source.n}" aria-labelledby="source-${source.n}-title">
+      <header class="provision-head">
+        <span class="provision-n" aria-hidden="true">${source.n}</span>
+        <div>
+          <h3 id="source-${source.n}-title"><span class="visually-hidden">${t().source(source.n)}: </span><span lang="sk"><span class="section">${label}</span> ${escape(source.heading)}</span></h3>
+          <p class="law" lang="sk">${escape(source.law_name)} · ${escape(source.law)} Z. z.</p>
+        </div>
+      </header>
       <div class="statute" id="statute-${source.n}" lang="sk">${renderStatute(source.text)}</div>
       <div class="provision-actions">
-        <button type="button" class="more" aria-expanded="false" aria-controls="statute-${source.n}" data-label="${label}" hidden>${t().showWhole(label)}</button>
-        <a href="${escape(source.url)}" target="_blank" rel="noopener">${t().openSlovLex}<span aria-hidden="true"> ↗</span><span class="visually-hidden"> ${t().newTab}</span></a>
+        <button type="button" class="more" aria-expanded="false" aria-controls="statute-${source.n}" data-label="${label}" hidden><span>${t().showWhole(label)}</span>${icon("chevron")}</button>
+        <a href="${escape(source.url)}" target="_blank" rel="noopener">${t().openSlovLex}${icon("external")}<span class="visually-hidden"> ${t().newTab}</span></a>
       </div>
     </article>`;
 }
 
-function statusHTML(message, detail, kind) {
-  return `<p class="status ${kind}">${escape(message)}${detail ? `<small>${escape(detail)}</small>` : ""}</p>`;
+function noticeHTML(iconName, message, detail = "", kind = "", extra = "") {
+  return `
+    <div class="notice card ${kind}">
+      ${icon(iconName)}
+      <div>${escape(message)}${detail ? `<small>${escape(detail)}</small>` : ""}${extra}</div>
+    </div>`;
+}
+
+function loadingHTML() {
+  const lines = (widths) =>
+    widths.map((w) => `<span class="skeleton" style="width: ${w}%"></span>`).join("");
+  const provision = `<div class="provision card">${lines([40, 25])}<br>${lines([100, 96, 98, 70])}</div>`;
+  return `
+    <div class="answer card" aria-hidden="true">
+      <span class="skeleton title"></span>
+      ${lines([100, 94, 97, 60])}
+    </div>
+    <div>
+      <p class="loading-note"><strong>${t().loading}</strong> ${t().loadingDetail}</p>
+      <div aria-hidden="true">${provision}${provision}</div>
+    </div>`;
 }
 
 function errorMessage({ status, detail }) {
@@ -212,7 +272,7 @@ function errorMessage({ status, detail }) {
 }
 
 // Draws `view` into #result. `fresh` is false when only the language changed: no focus
-// move or announcement then.
+// move, announcement or entrance motion then.
 function render(fresh = true) {
   result.hidden = !view;
   result.className = "result";
@@ -220,21 +280,25 @@ function render(fresh = true) {
   let message = "";
   if (view.kind === "loading") {
     message = t().loading;
-    result.innerHTML = statusHTML(message, t().loadingDetail, "loading");
+    result.className = "result has-sources";
+    result.innerHTML = loadingHTML();
   } else if (view.kind === "error") {
     message = errorMessage(view);
-    result.innerHTML = statusHTML(message, "", "error");
+    result.innerHTML = noticeHTML("alert", message, "", "error");
   } else if (view.kind === "message") {
     message = t()[view.key];
-    result.innerHTML = statusHTML(message, "", "");
+    result.innerHTML = noticeHTML("info", message);
   } else if (!view.data.answer) {
-    const names = laws.map((law) => law.name).join(", ");
     message = t().notFound;
-    result.innerHTML = statusHTML(message, names ? t().covers(names) : "", "");
+    const chips = laws.length
+      ? `<small>${t().covers}</small><ul class="chips" lang="sk">${laws.map((law) => `<li>${escape(law.name)}</li>`).join("")}</ul>`
+      : "";
+    result.innerHTML = noticeHTML("help", message, "", "", chips);
   } else {
     renderAnswerView(view.data);
     if (fresh) result.querySelector(".answer h2").focus({ preventScroll: true });
   }
+  if (fresh && view.kind !== "loading") result.classList.add("enter");
   if (fresh && message) announce(message);
 }
 
@@ -242,15 +306,21 @@ function renderAnswerView(data) {
   const cited = new Set(data.citations.map((c) => c.n));
   const sources = [...data.citations].sort((a, b) => a.n - b.n);
   const answerLang = data.language ? ` lang="${escape(data.language)}"` : "";
+  const copy = navigator.clipboard
+    ? `<div class="card-foot"><button type="button" class="copy-link">${icon("link")}<span>${t().copyLink}</span></button></div>`
+    : "";
   result.className = "result has-sources";
   result.innerHTML = `
-    <section class="answer" aria-labelledby="answer-title">
-      <h2 id="answer-title" tabindex="-1">${t().answer}</h2>
+    <section class="answer card" aria-labelledby="answer-title">
+      <div class="card-head">
+        <h2 id="answer-title" class="eyebrow" tabindex="-1">${t().answer}</h2>
+        <span class="badge">${t().sourceCount(sources.length)}</span>
+      </div>
       <div class="answer-text"${answerLang}>${renderAnswer(data.answer, cited)}</div>
-      ${navigator.clipboard ? `<button type="button" class="copy-link">${t().copyLink}</button>` : ""}
+      ${copy}
     </section>
     <section class="sources" aria-labelledby="sources-title">
-      <h2 id="sources-title">${t().sources(sources.length)}</h2>
+      <div class="sources-head"><h2 id="sources-title" class="eyebrow">${t().sources(sources.length)}</h2></div>
       ${sources.map(renderSource).join("")}
     </section>`;
 
@@ -294,17 +364,18 @@ result.addEventListener("click", async (event) => {
     const statute = document.getElementById(more.getAttribute("aria-controls"));
     const open = statute.classList.toggle("open");
     more.setAttribute("aria-expanded", String(open));
-    more.textContent = open ? t().showLess : t().showWhole(more.dataset.label);
+    more.firstElementChild.textContent = open ? t().showLess : t().showWhole(more.dataset.label);
     if (!open) statute.closest(".provision").scrollIntoView({ block: "nearest" });
     return;
   }
 
-  if (event.target.closest(".copy-link")) {
+  const copy = event.target.closest(".copy-link");
+  if (copy) {
     try {
       await navigator.clipboard.writeText(location.href);
       announce(t().copied);
-      event.target.textContent = t().copied;
-      setTimeout(() => (event.target.textContent = t().copyLink), 2000);
+      copy.lastElementChild.textContent = t().copied;
+      setTimeout(() => (copy.lastElementChild.textContent = t().copyLink), 2000);
     } catch {
       // Clipboard refused (permissions); the address bar still has the link.
     }
@@ -317,7 +388,7 @@ function setBusy(on) {
   for (const control of [button, ...document.querySelectorAll(".example")]) {
     control.setAttribute("aria-disabled", String(on));
   }
-  button.textContent = on ? t().asking : t().ask;
+  button.querySelector(".button-label").textContent = on ? t().asking : t().ask;
   result.setAttribute("aria-busy", String(on));
 }
 
@@ -399,9 +470,9 @@ function renderLaws() {
   document.querySelector("#laws").innerHTML = laws
     .map(
       (law) =>
-        `<li><a href="${escape(law.url)}" lang="sk">${escape(law.name)}</a>, ${t().version(
+        `<li><a href="${escape(law.url)}" lang="sk">${escape(law.name)}</a><small>${escape(law.number)} Z. z., ${t().version(
           date.format(new Date(law.version)),
-        )}</li>`,
+        )}</small></li>`,
     )
     .join("");
 }
