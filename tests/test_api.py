@@ -32,6 +32,7 @@ def test_ask_returns_the_answer_with_numbered_citations(monkeypatch):
     assert response.status_code == 200
     body = response.json()
     assert body["answer"] == "Dva mesiace [2]."
+    assert body["language"] == "sk"
     [citation] = body["citations"]
     assert (citation["n"], citation["label"], citation["law_name"]) == (2, "§ 63", "Zákonník práce")
     assert citation["url"].endswith("/ZZ/2001/311/20261202.html#paragraf-63")
@@ -44,7 +45,7 @@ def test_ask_without_support_returns_no_answer(monkeypatch):
 
     body = client.post("/ask", json={"question": "Koľko stojí diaľničná známka?"}).json()
 
-    assert body == {"answer": None, "citations": []}
+    assert body == {"answer": None, "citations": [], "language": "sk"}
 
 
 def test_model_failure_is_a_503(monkeypatch):
@@ -80,5 +81,6 @@ def test_failed_bot_check_is_a_403(monkeypatch):
 
 def test_page_and_its_data_are_served():
     assert "<h1" in client.get("/").text
+    assert "Disallow: /ask" in client.get("/robots.txt").text
     assert client.get("/config").json() == {"turnstile_site_key": None}
     assert any(law["name"] == "Zákonník práce" for law in client.get("/laws").json())

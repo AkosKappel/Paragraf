@@ -14,7 +14,7 @@ from fastmcp.utilities.lifespan import combine_lifespans
 from pydantic import BaseModel, Field
 from pydantic_ai.exceptions import ModelAPIError
 
-from paragraf import db, guard, retrieval, tracing
+from paragraf import db, guard, language, retrieval, tracing
 from paragraf.embed import embed
 from paragraf.ingest import law_names, load_corpus
 from paragraf.mcp_server import mcp
@@ -66,6 +66,7 @@ class Law(BaseModel):
 class AskResponse(BaseModel):
     answer: str | None = Field(description="None when the sources do not cover the question")
     citations: list[Source]
+    language: str = Field(description="Language of the question and the answer: 'en' or 'sk'")
 
 
 def to_source(n: int, hit: db.Hit) -> Source:
@@ -142,7 +143,11 @@ def ask_question(body: Question) -> AskResponse:
     hits, result = ask(body.question, body.k, NAMES)
     numbers = {id(hit): n for n, hit in enumerate(hits, start=1)}
     citations = [to_source(numbers[id(hit)], hit) for hit in result.citations]
-    return AskResponse(answer=result.text or None, citations=citations)
+    return AskResponse(
+        answer=result.text or None,
+        citations=citations,
+        language=language.detect(body.question),
+    )
 
 
 # Last, so the API routes above take precedence over files of the same name.

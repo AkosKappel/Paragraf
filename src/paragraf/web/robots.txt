@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /ask
+Disallow: /search
+Disallow: /mcp/
+
+Sitemap: https://paragraf.akoskappel.dev/sitemap.xml

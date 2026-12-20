@@ -9,8 +9,17 @@ The API serves a single page at `/`: ask a question in Slovak or English, read t
 - When the laws do not cover a question, the page says so and lists the six laws it knows.
 - Errors say what happened: a busy model, a rate limit, a failed bot check, no connection.
 - The footer says it is not legal advice and lists each law with its pinned version.
+- English or Slovak interface: `?lang=`, then the visitor's earlier choice (local storage), then the browser's languages (Slovak for `sk` and `cs`). The switch in the header changes the text in place, including a shown answer. Statute text, law names and the answer carry their own `lang` (the API returns the answer's language), so screen readers pronounce them right.
+- The address carries the question (`?q=`): a shared link asks it on load, once the bot check (if on) has a token. "Copy a link to this question" puts it on the clipboard.
 
-Design: cool grey paper, ink blue-black, one citation blue and a highlighter yellow; Literata for answers and statute text, Instrument Sans for the interface (both from Google Fonts). The highlighter is the one bold element; motion is limited to it and respects reduced-motion settings. Checked at 1360 px and 390 px wide.
+Design: cool grey paper, ink blue-black, one citation blue and a highlighter yellow, with a dark palette for dark system settings; Literata for answers and statute text, Instrument Sans for the interface, both self-hosted (`web/fonts/`, Latin and Latin Extended subsets as variable woff2). The highlighter is the one bold element; motion is limited to it and a loading bar, and both respect reduced-motion settings. Checked at 1360 px and 390 px wide, light and dark.
+
+## Accessibility and search
+
+- Status messages (loading, not found, errors) are read out through one `role="status"` element; a finished answer moves the focus to its heading instead of reading the whole result.
+- While a question runs, the buttons are `aria-disabled` rather than disabled, so the keyboard focus stays put. A too-short question gets an inline message tied to the field.
+- "Show the whole §" is a toggle with `aria-expanded`. Links to Slov-Lex say they open a new tab. In forced-colors mode the lit provision gets an outline, since backgrounds are dropped there.
+- Search engines get a description, canonical address, Open Graph and Twitter cards (`og.png`, 1200 by 630), JSON-LD for a `WebApplication`, `robots.txt` and `sitemap.xml`. These name `https://paragraf.akoskappel.dev/`; change them together if the address changes. `robots.txt` keeps crawlers (and Google's page renderer) off `/ask`, `/search` and `/mcp/`, so indexing spends no LLM quota.
 
 ## Protecting the free quota
 
@@ -32,5 +41,6 @@ Behind a reverse proxy the client address comes from `X-Forwarded-For`; uvicorn 
 
 - The counts live in memory: they reset on restart and do not add up across several containers. One container is the plan; a shared store is the upgrade.
 - The answer arrives in one piece after 5 to 20 seconds, not streamed.
-- Fonts come from Google Fonts, which sees each visitor's address. Self-hosting the two fonts removes that.
+- The interface is translated in the browser, so search engines index the English text; the Slovak version has no address of its own beyond `?lang=sk`.
+- The API's error messages are English. The Slovak page shows its own message per status code, which drops details such as the minutes until the rate limit resets.
 - The MCP tools at `/mcp/` are not rate-limited: they make no LLM calls.
