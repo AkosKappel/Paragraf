@@ -3,6 +3,7 @@
 name: paragraf
 services:
   db:
+    container_name: paragraf-dev-db
     image: pgvector/pgvector:pg18
     environment:
       POSTGRES_USER: paragraf
