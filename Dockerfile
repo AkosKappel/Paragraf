@@ -23,7 +23,9 @@ COPY --from=frontend /app/backend/src/paragraf/web ./src/paragraf/web
 RUN --mount=type=cache,target=/root/.cache/uv uv sync --locked --no-editable
 
 FROM python:3.14-slim-trixie
-RUN groupadd --system --gid 999 paragraf \
+# The app runs from the copied venv, so pip (which vendors an outdated setuptools) goes.
+RUN python -m pip uninstall --yes --root-user-action=ignore pip \
+    && groupadd --system --gid 999 paragraf \
     && useradd --system --gid 999 --uid 999 --no-create-home paragraf \
     && mkdir /models && chown paragraf:paragraf /models
 WORKDIR /app
