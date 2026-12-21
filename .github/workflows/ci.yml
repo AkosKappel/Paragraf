@@ -17,6 +17,7 @@ concurrency:
 jobs:
   backend:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     defaults:
       run:
         working-directory: backend
@@ -30,6 +31,7 @@ jobs:
 
   frontend:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     defaults:
       run:
         working-directory: frontend
@@ -49,16 +51,43 @@ jobs:
       - run: pnpm test
       - run: pnpm build
 
+  # Builds and scans alongside the tests; only publishing waits for them.
   image:
-    needs: [backend, frontend]
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v4
+      # Build into the local Docker engine first, so the scan sees the exact image.
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          load: true
+          tags: paragraf:scan
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      # Fails on fixable high or critical vulnerabilities; scans never run on the home server.
+      # Pinned to a commit: this action's tags were hijacked in a 2026 supply-chain attack.
+      - uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: paragraf:scan
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: "1"
+
+  # Pull requests only build and scan; main also builds, scans and pushes the image to GHCR.
+  publish:
+    if: github.ref == 'refs/heads/main'
+    needs: [backend, frontend, image]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: read
       packages: write
     steps:
+      - uses: actions/checkout@v7
       - uses: docker/setup-buildx-action@v4
       - uses: docker/login-action@v4
-        if: github.ref == 'refs/heads/main'
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
@@ -70,10 +99,26 @@ jobs:
           tags: |
             type=raw,value=latest,enable={{is_default_branch}}
             type=sha
+      # Scanned again here, so the pushed image is the one that passed: the cache may have been
+      # evicted or the runtime stage rebuilt since the early scan.
       - uses: docker/build-push-action@v7
         with:
-          push: ${{ github.ref == 'refs/heads/main' }}
+          context: .
+          load: true
+          tags: paragraf:scan
+          cache-from: type=gha
+      # Pinned to a commit: this action's tags were hijacked in a 2026 supply-chain attack.
+      - uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: paragraf:scan
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: "1"
+      # Reuses the local builder cache from the build above.
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
-          cache-to: type=gha,mode=max

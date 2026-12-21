@@ -49,7 +49,7 @@ question
 | LLM | Gemini 3.5 Flash-Lite (free tier) through Pydantic AI, structured output |
 | Interfaces | CLI, FastAPI, the web page, MCP tools (FastMCP) |
 | Observability | OpenTelemetry traces with token counts, to Langfuse or any OTLP backend |
-| Delivery | Docker image built in GitHub Actions and published to GHCR |
+| Delivery | Docker image built and scanned (Trivy) in GitHub Actions and published to GHCR |
 
 ## Evaluation
 
