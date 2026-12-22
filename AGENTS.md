@@ -62,6 +62,7 @@ Two projects: `backend/` (Python, uv only, `uv.lock`) and `frontend/` (SvelteKit
 | `backend/db/schema.sql` | Idempotent schema: applied when the dev database is first created; re-apply after a change with `docker compose exec -T db psql -U paragraf < db/schema.sql` (in `backend/`) |
 | `backend/compose.yaml` | The dev database; named `paragraf` so its volume keeps its name |
 | `frontend/` | The web page: SvelteKit 3, prerendered by the static adapter (see `docs/features/web.md`) |
+| `deploy/` | Production Compose files, nginx config and first setup; the live copies are in `~/deploy/paragraf` |
 | `Dockerfile` | One image: a Node stage builds the page, then the API with the page inside; CI publishes it to GHCR from `main` |
 
 ## Rules
