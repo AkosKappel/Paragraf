@@ -104,11 +104,22 @@ def model_down(request: Request, error: AgentRunError) -> JSONResponse:
     )
 
 
-def guarded(request: Request, x_turnstile_token: Annotated[str | None, Header()] = None) -> None:
-    """For endpoints that call the LLM: every call spends free-tier quota."""
+def checked_client(
+    request: Request, x_turnstile_token: Annotated[str | None, Header()] = None
+) -> str:
+    """The client's address, once it passed the bot check."""
     client = request.client.host if request.client else "unknown"
     if not guard.turnstile_passed(x_turnstile_token, client):
         raise HTTPException(403, "The bot check failed. Reload the page and try again.")
+    return client
+
+
+Client = Annotated[str, Depends(checked_client)]
+
+
+def count_question(client: str) -> None:
+    """For endpoints that call the LLM: every call spends free-tier quota. Called in the
+    endpoint, not as a dependency, which would also count requests that fail validation."""
     if reason := guard.limiter.refuse(client):
         raise HTTPException(429, reason)
 
@@ -139,18 +150,21 @@ def laws() -> list[Law]:
     ]
 
 
-@app.get("/search", dependencies=[Depends(guarded)])
+@app.get("/search")
 def search(
+    client: Client,
     q: Annotated[str, Query(min_length=3, max_length=1000)],
     k: Annotated[int, Query(ge=1, le=20)] = TOP_K,
     strategy: retrieval.Strategy = retrieval.DEFAULT,
 ) -> list[Source]:
+    count_question(client)
     hits = retrieve(q, k, strategy, NAMES)
     return [to_source(n, hit) for n, hit in enumerate(hits, start=1)]
 
 
-@app.post("/ask", dependencies=[Depends(guarded)])
-def ask_question(body: Question) -> AskResponse:
+@app.post("/ask")
+def ask_question(client: Client, body: Question) -> AskResponse:
+    count_question(client)
     hits, result = ask(body.question, body.k, NAMES)
     numbers = {id(hit): n for n, hit in enumerate(hits, start=1)}
     citations = [to_source(numbers[id(hit)], hit) for hit in result.citations]

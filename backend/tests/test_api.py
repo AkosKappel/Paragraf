@@ -69,8 +69,10 @@ def test_model_failure_is_reported(monkeypatch, error, status):
     assert "language model" in response.json()["detail"]
 
 
-def test_short_question_is_rejected():
+def test_invalid_questions_are_rejected_and_not_counted():
     assert client.post("/ask", json={"question": "?"}).status_code == 422
+    assert client.get("/search", params={"q": "?"}).status_code == 422
+    assert guard.limiter.today == 0
 
 
 def test_rate_limit_is_a_429(monkeypatch):
