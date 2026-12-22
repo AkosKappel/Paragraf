@@ -1,4 +1,6 @@
+import pytest
 from pydantic import BaseModel
+from pydantic_ai.exceptions import ModelAPIError, ModelTimeoutError
 from pytest import approx
 
 from paragraf import evaluate
@@ -76,6 +78,22 @@ def test_answer_language_counts_answered_questions_only():
     assert answer_metrics(results)["answer language"] == approx(1 / 2)
 
 
+def test_faithfulness_counts_judged_answers_only():
+    results = [
+        Result(question(), 1, answered=True, cited=frozenset({A}), unsupported=()),
+        Result(question(), 1, answered=True, cited=frozenset({A}), unsupported=("wrong period",)),
+        Result(question(), 1, answered=False),
+    ]
+
+    assert answer_metrics(results)["faithfulness"] == approx(1 / 2)
+    assert "faithfulness" not in answer_metrics(results[2:])
+
+    slovak = Result(question(lang="sk"), 1, answered=False)  # a group without judged answers
+    text = report("t", [*results, slovak], "rerank", "m", 8)
+    assert "| faithfulness | 0.50 | n/a | 0.50 | 0.50 |" in text
+    assert "- q: wrong period" in text
+
+
 class Out(BaseModel):
     text: str
 
@@ -84,7 +102,7 @@ def test_cache_keeps_usage_and_reads_old_entries(monkeypatch, tmp_path):
     monkeypatch.setattr(evaluate, "model_name", lambda: "test:model")
     asked = []
 
-    def complete(prompt, output_type, instructions, fallback, busy_waits, on_usage):
+    def complete(prompt, output_type, instructions, fallback, busy_waits, on_usage, name):
         asked.append(prompt)
         on_usage(Usage(100, 7, 1.5))
         return output_type(text="fresh")
@@ -116,3 +134,18 @@ def test_report_shows_llm_calls():
 
     assert "| Ranking | 3 | 2 | 7,000 | 15 | 3.0 | 4.0 |" in text
     assert "have no recorded tokens" in text
+
+
+def test_eval_retries_transient_failures_only(monkeypatch, tmp_path):
+    monkeypatch.setattr(evaluate, "model_name", lambda: "test:model")
+    monkeypatch.setattr(evaluate.time, "sleep", lambda seconds: None)
+    failures = [ModelTimeoutError("m", "slow"), ModelAPIError("m", "bad request")]
+
+    def complete(*args, **kwargs):
+        raise failures.pop(0)
+
+    monkeypatch.setattr(evaluate, "complete", complete)
+
+    with pytest.raises(ModelAPIError, match="bad request"):
+        cached_complete("p", Out, "i", tmp_path)
+    assert failures == []

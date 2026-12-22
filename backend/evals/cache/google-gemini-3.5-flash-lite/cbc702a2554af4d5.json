@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Yes, your employer can agree with you in your employment contract that you will not engage in a gainful activity of a competitive nature after your employment ends for a specified period of up to one year [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 15978,
+    "output_tokens": 65,
+    "seconds": 1.25
+  }
+}

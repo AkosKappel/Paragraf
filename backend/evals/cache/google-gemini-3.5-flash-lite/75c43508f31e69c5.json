@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Áno, po otcovi dedíte vy (ako jeho dieťa) aj mama (ako manželka) v prvej skupine, a to každý z vás rovnakým dielom [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 1896,
+    "output_tokens": 65,
+    "seconds": 0.85
+  }
+}

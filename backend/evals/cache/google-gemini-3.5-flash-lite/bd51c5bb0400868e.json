@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Súhlas autora sochy nepotrebujete, ak ide o dielo trvalo umiestnené na verejnom priestranstve a vyhotovujete a šírite rozmnoženinu (fotografiu na pohľadniciach) prostredníctvom prevodu vlastníckeho práva. Toto sa však nevzťahuje na verejné rozširovanie odplatným prevodom vlastníckeho práva hmotnej trojrozmernej rozmnoženiny diela výtvarného umenia, ktorá nemá formu rytiny alebo reliéfu [5]. Ak teda predávate samotné hmotné trojrozmerné rozmnoženiny (napr. sošky), súhlas autora je potrebný [5]; pri plochých rozmnoženinách, akými sú pohľadnice s fotografiou, ustanovenie § 41 ods. 2 odplatné rozširovanie nezakazuje. Nevzťahuje sa to ani na architektonické diela vyhotovené stavbou [5].",
+    "sources": [
+      5
+    ]
+  },
+  "usage": {
+    "input_tokens": 7346,
+    "output_tokens": 244,
+    "seconds": 6.25
+  }
+}

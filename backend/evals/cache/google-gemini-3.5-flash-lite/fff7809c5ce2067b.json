@@ -1,0 +1,15 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Spôsobilosť fyzickej osoby mať práva a povinnosti vzniká narodením [1, 2]. Túto spôsobilosť má aj počaté dieťa, ak sa narodí živé [1, 2]. V pracovnoprávnych vzťahoch platí táto úprava pre postavenie zamestnávateľa [2].",
+    "sources": [
+      1,
+      2
+    ]
+  },
+  "usage": {
+    "input_tokens": 6222,
+    "output_tokens": 103,
+    "seconds": 2.13
+  }
+}

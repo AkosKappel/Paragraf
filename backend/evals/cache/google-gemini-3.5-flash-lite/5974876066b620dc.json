@@ -1,0 +1,15 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Za prácu v nedeľu patrí zamestnancovi popri dosiahnutej mzde mzdové zvýhodnenie za každú hodinu práce najmenej v sume 100 % minimálnej mzdy v eurách za hodinu [1]. U zamestnávateľa, kde sa vyžaduje pravidelná práca v nedeľu, možno v kolektívnej zmluve alebo pracovnej zmluve dohodnúť nižšiu sumu, najmenej však 90 % minimálnej mzdy [1]. S vedúcim zamestnancom možno dohodnúť mzdu už s prihliadnutím na prípadnú prácu v nedeľu, pričom v takom prípade mzdové zvýhodnenie nepatrí [1]. V období od 1. mája 2018 do 30. apríla 2019 platili prechodné ustanovenia s nižšími minimálnymi sumami mzdového zvýhodnenia (najmenej 50 %, resp. 40 %) [2].",
+    "sources": [
+      1,
+      2
+    ]
+  },
+  "usage": {
+    "input_tokens": 4430,
+    "output_tokens": 272,
+    "seconds": 5.12
+  }
+}

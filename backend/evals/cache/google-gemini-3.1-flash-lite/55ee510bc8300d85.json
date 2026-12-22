@@ -1,0 +1,12 @@
+{
+  "output": {
+    "unsupported": [
+      "\"a to bez predchádzajúceho výslovného súhlasu spotrebiteľa\" - podľa zdroja [1] sa výslovný súhlas spotrebiteľa vzťahuje len na osobnú návštevu v domácnosti alebo na pracovisku, nie na telefonické alebo iné kontaktovanie v čase mimo víkendov a noci. Zákaz kontaktovania počas víkendov a noci je v texte zdroja [1] formulovaný ako absolútny."
+    ]
+  },
+  "usage": {
+    "input_tokens": 726,
+    "output_tokens": 125,
+    "seconds": 1.23
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "A trade licence for a sole trader (physical person) comes into existence on the day of notification, or on a later day specified in the notification as the start date of the trade [1]. However, for physical persons with a residence in a state that is not a member state of the European Union, a contracting party to the Agreement on the European Economic Area, or a member state of the Organisation for Economic Co-operation and Development, and who have not been granted residence in the Slovak Republic, the trade licence arises at the earliest on the day they are granted a residence permit in the Slovak Republic [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 5393,
+    "output_tokens": 146,
+    "seconds": 1.07
+  }
+}

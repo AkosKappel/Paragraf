@@ -1,0 +1,16 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Áno, práčku môžete reklamovať, pretože práva zo zodpovednosti za vady možno uplatniť vytknutím vady najneskôr do uplynutia 24 mesiacov od prevzatia veci [1, 3]. Máte právo zvoliť si odstránenie vady buď výmenou veci, alebo jej opravou, pričom si nemôžete zvoliť spôsob, ktorý nie je možný alebo by predávajúcemu spôsobil neprimerané náklady [1, 2].",
+    "sources": [
+      1,
+      2,
+      3
+    ]
+  },
+  "usage": {
+    "input_tokens": 4685,
+    "output_tokens": 147,
+    "seconds": 7.04
+  }
+}

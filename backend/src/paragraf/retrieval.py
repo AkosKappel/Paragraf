@@ -9,9 +9,12 @@ import psycopg
 
 from paragraf import db
 
-Strategy = Literal["vector", "hybrid", "rerank"]
-STRATEGIES: tuple[Strategy, ...] = ("vector", "hybrid", "rerank")
+Strategy = Literal["vector", "hybrid", "rewrite", "rerank"]
+STRATEGIES: tuple[Strategy, ...] = ("vector", "hybrid", "rewrite", "rerank")
 DEFAULT: Strategy = "rerank"
+# The answering model reads all 20 candidates itself, so ranking them first only costs a
+# call (docs/decisions/0015).
+ANSWER_DEFAULT: Strategy = "rewrite"
 
 # (question, candidates) -> the same candidates, best first
 Reranker = Callable[[str, list[db.Hit]], list[db.Hit]]
@@ -60,13 +63,15 @@ def retrieve(
 ) -> list[db.Hit]:
     if strategy == "vector":
         return db.vector_search(conn, vector, k)
-    if strategy == "rerank":
-        if reranker is None:
-            raise ValueError("the rerank strategy needs a reranker")
+    if strategy in ("rewrite", "rerank"):
         n = max(k, RERANK_CANDIDATES)
         candidates = db.vector_search(conn, vector, n)
         if rewriter is not None and (rewritten := rewriter(question)) is not None:
             candidates = interleave(db.vector_search(conn, rewritten, n), candidates)[:n]
+        if strategy == "rewrite":
+            return candidates[:k]
+        if reranker is None:
+            raise ValueError("the rerank strategy needs a reranker")
         return reranker(question, candidates)[:k]
     return rrf(
         [

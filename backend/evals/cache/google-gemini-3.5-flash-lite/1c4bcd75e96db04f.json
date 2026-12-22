@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "A taxpayer that is a legal entity can deduct a tax loss for a maximum of five immediately consecutive taxable periods, starting from the taxable period immediately following the period in which the tax loss was reported [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 50630,
+    "output_tokens": 64,
+    "seconds": 1.92
+  }
+}

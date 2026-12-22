@@ -1,0 +1,15 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Nie, závet nemusí byť napísaný nutne iba vlastnou rukou [1, 3]. Poručiteľ ho môže napísať vlastnou rukou, zriadiť ho v inej písomnej forme za účasti svedkov, alebo vo forme notárskej zápisnice [1]. Ak poručiteľ závet nenapísal vlastnou rukou, musí ho vlastnou rukou podpísať a pred dvoma súčasne prítomnými svedkami výslovne prejaviť, že listina obsahuje jeho poslednú vôľu [3].",
+    "sources": [
+      1,
+      3
+    ]
+  },
+  "usage": {
+    "input_tokens": 1305,
+    "output_tokens": 151,
+    "seconds": 1.23
+  }
+}

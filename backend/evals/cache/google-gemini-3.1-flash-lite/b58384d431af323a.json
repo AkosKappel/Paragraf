@@ -1,0 +1,12 @@
+{
+  "output": {
+    "unsupported": [
+      "The claim that \"owners must not excessively bother neighbors with things like falling leaves... beyond a measure appropriate to the circumstances\" is not supported by source [1]. Section 127(1) lists several specific annoyances (noise, dust, smoke, etc.) and mentions \"shadowing\" (tienením), but it does not list \"falling leaves\" as one of the prohibited annoyances."
+    ]
+  },
+  "usage": {
+    "input_tokens": 737,
+    "output_tokens": 98,
+    "seconds": 0.98
+  }
+}

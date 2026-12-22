@@ -1,0 +1,13 @@
+{
+  "output": {
+    "unsupported": [
+      "Príjem získaný darovaním nie je predmetom dane [1] - Source [1] explicitly states in § 3 par. 2 letter a) that income obtained by gifting is not subject to tax, BUT it contains an exception: \"okrem darov poskytnutých v súvislosti s výkonom činnosti podľa § 5 alebo § 6 a darov, ktoré boli poskytnuté poskytovateľovi zdravotnej starostlivosti od držiteľa\" (except for gifts provided in connection with the performance of activities under § 5 or § 6 and gifts provided to a healthcare provider from a holder). The answer claims a blanket exemption for all gifts, which is not supported by the cited text.",
+      "Príjem získaný darovaním nie je predmetom dane [8] - Source [8] states in § 12 par. 7 letter b) that income obtained by gifting is not subject to tax, BUT it contains an exception: \"okrem darov, ktoré boli poskytnuté poskytovateľovi zdravotnej starostlivosti od držiteľa\" (except for gifts provided to a healthcare provider from a holder). The answer claims a blanket exemption for all gifts, which is not supported by the cited text."
+    ]
+  },
+  "usage": {
+    "input_tokens": 2664,
+    "output_tokens": 275,
+    "seconds": 1.41
+  }
+}

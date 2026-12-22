@@ -1,0 +1,12 @@
+{
+  "output": {
+    "unsupported": [
+      "The source § 3 (2) (a) mentions \"príjem získaný vydaním, darovaním alebo dedením nehnuteľnosti... alebo hnuteľnej veci\". However, it does not explicitly state that money (cash/financial gift) is considered a \"hnuteľná vec\" (movable asset) for the purposes of this exemption, nor does the text clarify that a gift of money is tax-exempt. The source exempts the \"gift\" of property/assets, but does not explicitly categorize a monetary gift as such an exempt item."
+    ]
+  },
+  "usage": {
+    "input_tokens": 1358,
+    "output_tokens": 138,
+    "seconds": 2.7
+  }
+}

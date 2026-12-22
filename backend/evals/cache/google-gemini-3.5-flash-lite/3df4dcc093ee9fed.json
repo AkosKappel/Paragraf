@@ -1,0 +1,15 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Nie, prenajímateľ vás nemôže len tak prinútiť vysťahovať sa do týždňa. Nájom bytu zaniká písomnou dohodou alebo písomnou výpoveďou, pričom výpovedná lehota je štandardne tri mesiace a začína plynúť prvým dňom mesiaca nasledujúceho po mesiaci, v ktorom bola doručená [1]. Okrem toho platí, že pokiaľ zákon neustanovuje inak, nájomca nie je povinný sa z bytu vysťahovať a byt vypratať, kým preňho nie je zabezpečená zodpovedajúca bytová náhrada [4].",
+    "sources": [
+      1,
+      4
+    ]
+  },
+  "usage": {
+    "input_tokens": 5216,
+    "output_tokens": 189,
+    "seconds": 1.5
+  }
+}

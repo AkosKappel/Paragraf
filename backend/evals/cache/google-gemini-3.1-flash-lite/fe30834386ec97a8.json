@@ -1,0 +1,12 @@
+{
+  "output": {
+    "unsupported": [
+      "Zamestnávateľ nesmie ... s ňou okamžite skončiť pracovný pomer [1, 5] (The sources state that the employer cannot give a *notice of termination* (výpoveď) during the protected period, but the statement implies this restriction applies to *instant termination* (okamžité skončenie) as well, which is partially contradicted by source [5] § 68(3) as it allows termination by notice for some of these groups, and more broadly, the claim conflates \"výpoveď\" with \"okamžité skončenie\".)"
+    ]
+  },
+  "usage": {
+    "input_tokens": 3326,
+    "output_tokens": 143,
+    "seconds": 1.07
+  }
+}

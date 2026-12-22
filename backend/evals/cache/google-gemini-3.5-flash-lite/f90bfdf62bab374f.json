@@ -1,0 +1,15 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Yes, a legal act (contract) made by a non-entrepreneur individual is invalid if someone exploits their financial distress, lack of experience, or other listed factors to obtain a promise or provision of performance that is in gross disproportion to the mutual performance [1]. Additionally, a participant who concluded a contract in distress under noticeably disadvantageous conditions has the right to withdraw from the contract [3].",
+    "sources": [
+      1,
+      3
+    ]
+  },
+  "usage": {
+    "input_tokens": 4702,
+    "output_tokens": 104,
+    "seconds": 5.46
+  }
+}

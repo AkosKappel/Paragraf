@@ -1,0 +1,15 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Oprava bicyklov sa považuje za voľnú živnosť, ak pre ňu nie je ustanovená odborná spôsobilosť [1]. Na prevádzkovanie voľných živností musia byť splnené všeobecné podmienky, pričom sa preukazovanie odbornej ani inej spôsobilosti nevyžaduje [2].",
+    "sources": [
+      1,
+      2
+    ]
+  },
+  "usage": {
+    "input_tokens": 3318,
+    "output_tokens": 104,
+    "seconds": 1.03
+  }
+}

@@ -1,10 +1,10 @@
 # Answers with citations
 
-`uv run --env-file .env paragraf ask "question" [-k 8]` answers from the retrieved provisions and lists each cited provision with a link to its official text.
+`uv run --env-file .env paragraf ask "question" [-k 20]` answers from the retrieved provisions and lists each cited provision with a link to its official text.
 
 ## How it works
 
-1. Retrieve the top `k` provisions ([search](search.md)); by default the LLM reranks the vector top 20 first, so a question costs two LLM calls.
+1. Retrieve the top 20 provisions: the results of the question and of its rewrite into legal terms, interleaved but not reranked ([search](search.md), [0015](../decisions/0015-answer-from-the-top-20-without-reranking.md)). A question costs two LLM calls.
 2. Number them `[1]` to `[k]` in the prompt, each with the law's name and number, the § label, its heading and its text.
 3. A Pydantic AI agent returns a validated `ModelAnswer`: `supported`, `answer` with inline `[n]` markers, and `sources` as numbers ([0005](../decisions/0005-citations-by-source-number.md)).
 4. `resolve` drops source numbers that were not in the prompt. If `supported` is false, the answer is empty, or no valid source is left, the reply is "not found".

@@ -1,0 +1,16 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Yes, income from renting out a flat is generally subject to income tax under Slovak law, as rental income from real estate falls under taxable income from renting (§ 6 ods. 3 in conjunction with § 3 ods. 1 písm. b) of Act No. 595/2003 on Income Tax). The provided sources do not exempt rental income derived from renting a flat from taxation.",
+    "sources": [
+      1,
+      5,
+      18
+    ]
+  },
+  "usage": {
+    "input_tokens": 25162,
+    "output_tokens": 113,
+    "seconds": 1.45
+  }
+}

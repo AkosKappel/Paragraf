@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "When advertising a price reduction, a merchant must state the previous price, which is the lowest price at which they sold or provided the good during the 30 days prior to the price reduction, or since the beginning of the sale/provision if the good was offered for less than 30 days [1]. Alternatively, when reducing prices progressively, the merchant may state the price that served as the previous price before the very first price reduction [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 15173,
+    "output_tokens": 114,
+    "seconds": 5.83
+  }
+}

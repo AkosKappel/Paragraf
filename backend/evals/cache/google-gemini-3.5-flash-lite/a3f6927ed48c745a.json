@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "You must not remove tree branches or roots extending onto your property ungentlely or at an unsuitable time of year [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 6106,
+    "output_tokens": 49,
+    "seconds": 10.58
+  }
+}

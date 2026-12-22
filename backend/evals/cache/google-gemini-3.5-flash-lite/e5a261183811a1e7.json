@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Nie, ak nájdete stratenú vec (napr. peňaženku s peniazmi), ste povinní ju vydať vlastníkovi, prípadne ju odovzdať príslušnému štátnemu orgánu, ak vlastník nie je známy [1]. Ak sa vlastník neprihlási do jedného roka od odovzdania, vec pripadá do vlastníctva štátu [1]. Nálezca má právo na náhradu potrebných výdavkov a nálezné vo výške desať percent ceny nálezu [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 6670,
+    "output_tokens": 150,
+    "seconds": 10.31
+  }
+}

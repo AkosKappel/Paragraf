@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Mzda je splatná pozadu za mesačné obdobie, a to najneskôr do konca nasledujúceho kalendárneho mesiaca, pokiaľ sa v pracovnej zmluve alebo kolektívnej zmluve nedohodlo inak [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 17826,
+    "output_tokens": 85,
+    "seconds": 1.5
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Yes, because a person does not infringe copyright when, without the author's consent, they use a work permanently placed in a public space by making a copy, public transmission, or public distribution through the transfer of ownership rights [1]. However, this does not apply to the public distribution through a for-profit transfer of ownership rights of a physical three-dimensional copy of a work of fine art that does not take the form of an engraving or relief [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 3719,
+    "output_tokens": 117,
+    "seconds": 6.08
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": false,
+    "answer": "Zdroje neobsahujú informáciu o lehote, do ktorej je povinný podnikateľ oznámiť zriadenie novej prevádzkarne. Uvádzajú iba to, že podnikateľ je povinný prevádzkareň označiť najneskôr v deň začatia prevádzkovania živnosti [5].",
+    "sources": [
+      5
+    ]
+  },
+  "usage": {
+    "input_tokens": 17321,
+    "output_tokens": 97,
+    "seconds": 24.39
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "An employer is not allowed to monitor an employee's privacy at the workplace and common areas without serious reasons related to the special nature of the employer's activities and without giving prior notice [9]. If a monitoring mechanism or control mechanism is introduced, the employer must discuss the scope, manner, and duration of the control with employee representatives in advance, and inform the employees about these details [9].",
+    "sources": [
+      9
+    ]
+  },
+  "usage": {
+    "input_tokens": 17939,
+    "output_tokens": 103,
+    "seconds": 1.89
+  }
+}

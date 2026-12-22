@@ -1,0 +1,17 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Na 16-ročné dieťa si môžete uplatniť daňový bonus vo výške 50 eur mesačne, ak dieťa dovŕšilo 15 rokov veku a nedovŕšilo 18 rokov veku (uplatňuje sa poslednýkrát za kalendárny mesiac, v ktorom dieťa dovŕši 18 rokov veku) [2]. Pre obdobie od 1. januára 2023 do 31. decembra 2024 je suma tohto daňového bonusu 50 eur mesačne [4]. V období od 1. júla 2022 do 31. decembra 2022 bola suma daňového bonusu na dieťa, ktoré dovŕšilo 15 rokov veku, 40 eur mesačne [3]. Pre obdobie od 1. júla 2021 do 31. decembra 2021 bola suma 1,7-násobku základnej sumy mesačne (pokiaľ sa na dieťa neposkytovala dotácia na podporu výchovy k stravovacím návykom) [1].",
+    "sources": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "usage": {
+    "input_tokens": 38736,
+    "output_tokens": 291,
+    "seconds": 2.48
+  }
+}

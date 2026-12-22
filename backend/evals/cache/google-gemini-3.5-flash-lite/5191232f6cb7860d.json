@@ -1,0 +1,12 @@
+{
+  "output": {
+    "supported": false,
+    "answer": "[1], [2], [3], [4]",
+    "sources": []
+  },
+  "usage": {
+    "input_tokens": 13678,
+    "output_tokens": 34,
+    "seconds": 10.77
+  }
+}

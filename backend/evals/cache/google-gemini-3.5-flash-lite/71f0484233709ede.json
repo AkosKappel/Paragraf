@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "No, that is not allowed. When announcing a price reduction, the trader must state the prior price [6], which is defined as the lowest price the trader charged for the goods during the 30-day period prior to the price reduction [6]. Therefore, raising the price just before offering a \"50% off\" discount without using the correct lowest prior price violates this requirement.",
+    "sources": [
+      6
+    ]
+  },
+  "usage": {
+    "input_tokens": 15426,
+    "output_tokens": 102,
+    "seconds": 11.37
+  }
+}

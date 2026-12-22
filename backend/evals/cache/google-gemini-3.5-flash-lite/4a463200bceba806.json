@@ -1,0 +1,15 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Daňové priznanie je povinný podať daňovník, ak za zdaňovacie obdobie dosiahol zdaniteľné príjmy presahujúce 50 % sumy podľa § 11 ods. 2 písm. a) zákona o dani z príjmov, alebo ak jeho zdaniteľné príjmy túto sumu nepresiahli, ale vykazuje daňovú stratu. Okrem toho existujú ďalšie špecifické prípady, kedy je podanie daňového priznania povinné, napríklad:\n- Daňovník, ktorý dosiahol zdaniteľné príjmy len zo závislej činnosti presahujúce 50 % uvedenej sumy za podmienok uvedených v § 32 ods. 2 (napr. ak plynú od zamestnávateľa, ktorý nie je platiteľom dane, zo zahraničia, ak z nich nemožno zraziť preddavok, ak nepožiadal o ročné zúčtovanie alebo nepredložil doklady, prípadne je povinný zvýšiť základ dane).\n- Daňovník, ktorému zamestnávateľ vykonal ročné zúčtovanie, ak poberal príjmy zo závislej činnosti od viacerých zamestnávateľov a nepredložil doklady od každého z nich, alebo ak poberal iné druhy zdaniteľných príjmov podľa § 6 až 8 (vrátane príjmov s daňou vyberanou zrážkou, pri ktorých uplatnil postup podľa § 43 ods. 7) či je povinný zvýšiť základ dane.\n- V prípade úmrtia daňovníka je povinný podať daňové priznanie dedič (alebo iná osoba podľa osobitného predpisu).\n- Daňovník, ktorý ruší stálu prevádzkareň za podmienok podľa § 49 ods. 7, alebo pri zmene skutočností ovplyvňujúcich vznik stálej prevádzkarne.\n- Daňovníci pri zániku, premene, cezhraničnej premene alebo pri zmene zdaňovacieho obdobia za podmienok ustanovených zákonom. [1, 3]",
+    "sources": [
+      1,
+      3
+    ]
+  },
+  "usage": {
+    "input_tokens": 43455,
+    "output_tokens": 543,
+    "seconds": 4.89
+  }
+}

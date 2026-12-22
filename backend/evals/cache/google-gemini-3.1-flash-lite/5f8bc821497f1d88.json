@@ -1,0 +1,12 @@
+{
+  "output": {
+    "unsupported": [
+      "The sources [1, 2, 3] do not collectively support the claim that \"a person\" (generally) must meet these conditions; the sources specify that these requirements apply differently depending on whether the entity is a natural person, a legal entity, or a foreign person (e.g., source [1] distinguishes between the requirements for a natural person and the requirements for the statutory body of a legal entity, and source [2] mentions the role of a \"zodpovedný zástupca\" for legal entities)."
+    ]
+  },
+  "usage": {
+    "input_tokens": 1246,
+    "output_tokens": 126,
+    "seconds": 1.1
+  }
+}

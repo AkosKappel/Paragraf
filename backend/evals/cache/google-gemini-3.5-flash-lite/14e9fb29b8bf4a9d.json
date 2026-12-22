@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Príjem z predaja nehnuteľnosti nadobudnutej dedením v priamom rade po rodičoch je oslobodený od dane, ak uplynie aspoň päť rokov odo dňa nadobudnutia tejto nehnuteľnosti preukázateľne do vlastníctva alebo spoluvlastníctva poručiteľa (alebo od jej vyradenia z obchodného majetku, ak bola doň zahrnutá) [1]. Do uplynutia tejto päťročnej lehoty sa pri predaji nehnuteľnosti nadobudnutej dedením v priamom rade započítava aj doba od nadobudnutia poručiteľom [1]. [1] splnenie týchto podmienok však závisí od dodržania lehoty, pričom oslobodenie sa nepoužije na príjmy plynúce podľa zmluvy o budúcom predaji nehnuteľnosti uzavretej do piatich rokov od jej nadobudnutia poručiteľom [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 42983,
+    "output_tokens": 261,
+    "seconds": 2.67
+  }
+}

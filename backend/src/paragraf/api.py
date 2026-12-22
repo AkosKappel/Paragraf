@@ -18,7 +18,7 @@ from paragraf import db, guard, language, retrieval, tracing
 from paragraf.embed import embed
 from paragraf.ingest import law_names, load_corpus
 from paragraf.mcp_server import mcp
-from paragraf.pipeline import TOP_K, ask, retrieve, source_link
+from paragraf.pipeline import ANSWER_K, TOP_K, ask, retrieve, source_link
 from paragraf.slovlex import version_url
 
 NAMES = law_names()
@@ -53,7 +53,7 @@ class Source(BaseModel):
 
 class Question(BaseModel):
     question: str = Field(min_length=3, max_length=1000)
-    k: int = Field(TOP_K, ge=1, le=20, description="Sources given to the model")
+    k: int = Field(ANSWER_K, ge=1, le=20, description="Sources given to the model")
 
 
 class Law(BaseModel):

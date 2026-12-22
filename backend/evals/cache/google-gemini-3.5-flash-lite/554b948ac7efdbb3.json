@@ -1,0 +1,15 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Maloletí majú spôsobilosť len na také právne úkony, ktoré sú svojou povahou primerané rozumovej a vôľovej vyspelosti zodpovedajúcej ich veku [1]. Plnoletosť sa štandardne nadobúda dovŕšením osemnásteho roku veku alebo pred osemnástym rokom len uzavretím manželstva [2].",
+    "sources": [
+      1,
+      2
+    ]
+  },
+  "usage": {
+    "input_tokens": 7877,
+    "output_tokens": 114,
+    "seconds": 12.0
+  }
+}

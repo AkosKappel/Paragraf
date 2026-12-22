@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "A person becomes an adult upon reaching the age of eighteen [1]. Before reaching this age, majority can only be acquired by entering into marriage [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 5976,
+    "output_tokens": 54,
+    "seconds": 11.69
+  }
+}

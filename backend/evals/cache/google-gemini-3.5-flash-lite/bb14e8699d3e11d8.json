@@ -1,0 +1,18 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Zmluvou o pôžičke prenecháva veriteľ dlžníkovi veci určené podľa druhu (najmä peniaze) a dlžník sa zaväzuje vrátiť po uplynutí dohodnutej doby veci rovnakého druhu [1]. Pri peňažnej pôžičke možno dohodnúť úroky [3]. Zmluvou o výpožičke naproti tomu vznikne vypožičiavateľovi právo vec bezplatne užívať dohodnutú dobu [2], pričom požičiavateľ je povinný odovzdať vec v stave spôsobilom na riadne užívanie [7]. Vypožičiavateľ je povinný vec vrátiť, len čo ju nepotrebuje, najneskôr do konca určenej doby zapožičania [5].",
+    "sources": [
+      1,
+      2,
+      3,
+      5,
+      7
+    ]
+  },
+  "usage": {
+    "input_tokens": 1557,
+    "output_tokens": 224,
+    "seconds": 10.89
+  }
+}

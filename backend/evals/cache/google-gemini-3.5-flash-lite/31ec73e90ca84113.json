@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Yes, for work on a holiday (such as Christmas Day), you are entitled to your achieved wage and a wage supplement of at least 100% of your average earnings, unless you agree with your employer on taking compensatory time off [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 12517,
+    "output_tokens": 74,
+    "seconds": 1.18
+  }
+}

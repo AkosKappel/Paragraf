@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Yes, if you are in a probation period, you and your employer can end the employment relationship in writing for any reason or without stating a reason [1]. The written notice of termination should generally be delivered to the other party at least three days before the day the employment is to end [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 3719,
+    "output_tokens": 83,
+    "seconds": 7.44
+  }
+}

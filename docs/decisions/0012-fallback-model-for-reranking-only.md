@@ -30,3 +30,4 @@ The full eval with `gemini-3.1-flash-lite` as the only model ([report](../../bac
 
 - When every model fails, the last model's `ModelAPIError` is raised, so callers handle one error type.
 - An answer fallback can come back once a model passes the refusal eval, ideally from another provider (Groq, OpenRouter) so it also covers a Google outage.
+- **2026-12-22, tested:** Groq's `openai/gpt-oss-120b` on the 14 unanswerable questions, with sources cut to fit its 8,000 tokens a minute. It refused 12. It answered a question about data protection fines from the Consumer Protection Act and one about child allowance with the child tax bonus, so answers still have no fallback.

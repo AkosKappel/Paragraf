@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Yes, supervisory authorities (inspectors) are authorized to perform test purchases of products indirectly or under a concealed identity during the performance of their supervision [3].",
+    "sources": [
+      3
+    ]
+  },
+  "usage": {
+    "input_tokens": 20266,
+    "output_tokens": 54,
+    "seconds": 2.53
+  }
+}

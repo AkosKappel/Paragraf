@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "The income tax return is generally filed within three calendar months after the expiration of the taxable period [1]. However, specific deadlines apply in certain situations, such as:\n- For a taxpayer who dies, the return must be filed within three months after the taxpayer's death [1].\n- When a taxpayer is closing a permanent establishment in the Slovak Republic without other taxable incomes or establishments/branches, the return must be filed no later than three calendar months following the month in which the permanent establishment was cancelled [1].\n- If a taxpayer discovers the creation of a permanent establishment only in the subsequent taxable period, the return for that period must be filed by the end of the third calendar month following the month in which the creation was discovered [1].\n- Taxpayers can also extend the standard deadline by submitting a notice before its expiration: by up to three full calendar months (or up to six full calendar months if the income includes taxable income from sources abroad), except for taxpayers in bankruptcy or liquidation [1]. For taxpayers in bankruptcy or liquidation, the deadline may be extended by up to three calendar months upon request [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 26135,
+    "output_tokens": 251,
+    "seconds": 9.0
+  }
+}

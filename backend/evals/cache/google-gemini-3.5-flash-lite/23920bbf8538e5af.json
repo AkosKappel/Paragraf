@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Yes, a work created by an employee to fulfill duties arising from an employment or similar relationship is treated as an employee work, where the employer exercises the author's property rights in their own name and on their own account, unless agreed otherwise [1]. However, rights to works created by employees of public universities or the Slovak Academy of Sciences while fulfilling work duties belong to the employee unless agreed otherwise [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 8048,
+    "output_tokens": 105,
+    "seconds": 1.74
+  }
+}

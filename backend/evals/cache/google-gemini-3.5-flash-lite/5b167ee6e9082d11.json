@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "V kalendárnom roku vám možno nariadiť prácu nadčas v rozsahu najviac 150 hodín [1]. Celkový rozsah práce nadčas, ktorý môžete v kalendárnom roku vykonať, je najviac 400 hodín [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 4993,
+    "output_tokens": 87,
+    "seconds": 6.17
+  }
+}

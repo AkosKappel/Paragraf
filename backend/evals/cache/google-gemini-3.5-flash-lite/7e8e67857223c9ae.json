@@ -1,0 +1,15 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Certain employee incomes and benefits are tax-free, such as employer-paid training costs, certain meal provisions, non-alcoholic drinks at the workplace, specific social fund benefits, and non-monetary contributions for transportation or accommodation up to statutory limits [1]. \n\nThe remaining taxable income from dependent activity is subject to progressive tax rates for individuals ranging from 19% to 35%, depending on the part of the tax base compared to multiples of the valid subsistence minimum [3]:\n- 19% on the part of the tax base not exceeding 154.8 times the subsistence minimum [3];\n- 25% on the part exceeding 154.8 times up to 212.4 times the subsistence minimum [3];\n- 30% on the part exceeding 212.4 times up to 264 times the subsistence minimum [3];\n- 35% on the part exceeding 264 times the subsistence minimum [3].",
+    "sources": [
+      1,
+      3
+    ]
+  },
+  "usage": {
+    "input_tokens": 20046,
+    "output_tokens": 235,
+    "seconds": 8.09
+  }
+}

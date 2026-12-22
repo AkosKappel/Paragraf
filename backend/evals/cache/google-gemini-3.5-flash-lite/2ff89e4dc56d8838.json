@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "You get at least five weeks of holiday in a calendar year because you will reach at least 33 years of age by the end of the respective calendar year.",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 9012,
+    "output_tokens": 56,
+    "seconds": 2.01
+  }
+}

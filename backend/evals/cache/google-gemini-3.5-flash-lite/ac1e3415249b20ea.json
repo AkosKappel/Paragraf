@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "You must refrain from removing branches of a tree extending onto your property ungentfully or at an inappropriate time of year [1]. Additionally, owners must not excessively bother neighbors with things like falling leaves or shadows beyond a measure appropriate to the circumstances [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 3739,
+    "output_tokens": 74,
+    "seconds": 3.81
+  }
+}

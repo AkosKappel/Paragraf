@@ -28,15 +28,15 @@ ingest (once per corpus change)
   Slov-Lex HTML -> one chunk per § -> bge-m3 embedding (local, CPU) -> PostgreSQL + pgvector
 
 question
-  -> embed -> vector search, top 20
-  -> LLM reranks the 20 -> top 8 numbered as sources
+  -> LLM rewrites it into legal terms
+  -> embed both -> vector search, results interleaved -> top 20 numbered as sources
   -> LLM writes a structured answer: supported?, text with [n] markers, source numbers
   -> code drops numbers that were not in the prompt; nothing left means "not found"
   -> answer + links to the cited §
 ```
 
 - **Citations are checked in code.** The model cites sources by their number in the prompt, never by a § it remembers. A number that was not in the prompt is dropped, and an answer with no valid citation becomes "not found" ([0005](docs/decisions/0005-citations-by-source-number.md)).
-- **Embeddings run locally,** the LLM does not. bge-m3 handles Slovak and English in one vector space and runs as int8 ONNX on the CPU ([0003](docs/decisions/0003-local-bge-m3-no-local-llm.md)). Answers and reranking use free-tier Gemini through Pydantic AI, so any provider can be swapped in with one setting ([0004](docs/decisions/0004-free-tier-llms-through-pydantic-ai.md)).
+- **Embeddings run locally,** the LLM does not. bge-m3 handles Slovak and English in one vector space and runs as int8 ONNX on the CPU ([0003](docs/decisions/0003-local-bge-m3-no-local-llm.md)). Answers, rewriting and reranking use free-tier Gemini through Pydantic AI, so any provider can be swapped in with one setting ([0004](docs/decisions/0004-free-tier-llms-through-pydantic-ai.md)).
 - **The answer language is decided in code.** A small detector tells English from Slovak, and the prompt names the language ([0011](docs/decisions/0011-answer-language-named-in-the-prompt.md)).
 - **Failures degrade, they do not invent.** A busy model is retried; reranking falls back to a second model, then to plain vector order; answering never falls back to a model that has not passed the refusal checks ([0012](docs/decisions/0012-fallback-model-for-reranking-only.md)).
 
@@ -67,15 +67,16 @@ Finding the right provision, on the answerable questions:
 
 Hybrid search (vector and keyword results fused) was measured on the first 57 questions and ranked worse than vector search alone (right § first 0.57 against 0.74).
 
-Answers, with reranking:
+Reranking helps people who read the search results. Answers are as good without it, because the answering model reads all 20 provisions itself, so they skip that call ([0015](docs/decisions/0015-answer-from-the-top-20-without-reranking.md)):
 
 | Metric | Result |
 | --- | --- |
-| Refusal accuracy (answers what it can, declines what it cannot) | 0.99 |
-| Citation precision / recall | 0.84 / 0.97 |
-| Answer in the language of the question | 0.99 |
+| Refusal accuracy (answers what it can, declines what it cannot) | 0.98 |
+| Citation precision / recall | 0.84 / 0.96 |
+| Answer in the language of the question | 0.98 |
+| Every claim backed by the cited provisions, by an LLM judge | 0.91 |
 
-A question costs three model calls, about 22,000 input tokens and 4 seconds at the median: the rewrite is small, reranking reads 20 § (15,000 tokens), answering reads 8 (7,000).
+A question costs two model calls, about 15,000 input tokens and 3 seconds at the median, nearly all of it for the answer.
 
 The full tables, by language and question kind, are in [docs/features/evaluation.md](docs/features/evaluation.md).
 
@@ -86,7 +87,7 @@ Kept because they shaped the design as much as what did work:
 - **Hybrid search made ranking worse.** Keyword search matches nothing on English questions and little on inflected Slovak. BM25, prefix stemming and weighted fusion did not fix it ([0007](docs/decisions/0007-hybrid-search-off-by-default.md)).
 - **A local cross-encoder was too slow.** `bge-reranker-v2-m3` ranked well but took 145 to 200 seconds per question on the CPU. One extra LLM call takes 2 to 5 seconds ([0009](docs/decisions/0009-llm-reranker-by-default.md)).
 - **"Answer in the language of the question" was ignored.** After pages of Slovak sources, the model answered 91 % of English questions in Slovak. Repeating the rule and letting the model name the language first both failed; naming the language from code fixed it ([0011](docs/decisions/0011-answer-language-named-in-the-prompt.md)).
-- **The fallback model invented answers.** It ranked as well as the default, but answered all four questions about laws outside the corpus, so it backs up reranking only ([0012](docs/decisions/0012-fallback-model-for-reranking-only.md)).
+- **The fallback model invented answers.** It ranked as well as the default, but answered all four questions about laws outside the corpus, so it backs up rewriting and reranking only ([0012](docs/decisions/0012-fallback-model-for-reranking-only.md)).
 - **More candidates did not fix everyday wording.** "I lent a friend money five years ago" never reaches limitation periods (premlčanie): the right § is not even in the vector top 50. Rewriting the question into legal terms did, but only mixed with the question's own results; the rewrite alone lost questions that were already worded like the law ([0014](docs/decisions/0014-rewrite-the-question-before-searching.md)).
 
 ## Using it

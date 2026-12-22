@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Nie, z peniazí získaných darovaním nehnuteľnosti, bytu, nebytového priestoru alebo ich častí, hnuteľnej veci, práva alebo inej majetkovej hodnoty nemusíte platiť daň, pretože takýto príjem nie je predmetom dane [5].",
+    "sources": [
+      5
+    ]
+  },
+  "usage": {
+    "input_tokens": 40067,
+    "output_tokens": 94,
+    "seconds": 1.84
+  }
+}

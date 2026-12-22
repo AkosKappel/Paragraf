@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Nie, nemôže to tak byť. Zamestnávateľ je povinný poskytnúť zamestnancovi, ktorého pracovná zmena je dlhšia ako šest hodín, prestávku na odpočinok a jedenie v trvaní 30 minút [1]. Prestávky na odpočinok a jedenie sa neposkytujú na začiatku a konci zmeny [1]. Ak ide o práce, ktoré sa nemôžu prerušiť, musí sa zamestnancovi aj bez prerušenia prevádzky alebo práce zabezpečiť primeraný čas na odpočinok a jedenie [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 11492,
+    "output_tokens": 163,
+    "seconds": 20.98
+  }
+}

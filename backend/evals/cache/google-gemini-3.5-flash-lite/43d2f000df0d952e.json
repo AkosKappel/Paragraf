@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Section 7 of the Copyright Act deals with the combination of works [6].",
+    "sources": [
+      6
+    ]
+  },
+  "usage": {
+    "input_tokens": 7114,
+    "output_tokens": 39,
+    "seconds": 1.76
+  }
+}

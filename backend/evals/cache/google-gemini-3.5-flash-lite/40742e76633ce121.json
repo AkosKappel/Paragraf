@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "A fixed-term employment contract can be extended or renewed at most twice within a two-year period [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 13616,
+    "output_tokens": 46,
+    "seconds": 1.12
+  }
+}

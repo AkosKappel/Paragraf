@@ -29,12 +29,14 @@ class Answer:
     citations: list[Hit]
 
 
+def format_source(n: int, hit: Hit, law_names: dict[str, str]) -> str:
+    c = hit.chunk
+    heading = f" {c.heading}" if c.heading else ""
+    return f"[{n}] {law_names.get(c.law, c.law)} ({c.law}), {c.label}{heading}\n{c.text}"
+
+
 def format_sources(hits: list[Hit], law_names: dict[str, str]) -> str:
-    return "\n\n".join(
-        f"[{n}] {law_names.get(h.chunk.law, h.chunk.law)} ({h.chunk.law}), {h.chunk.label}"
-        f"{' ' + h.chunk.heading if h.chunk.heading else ''}\n{h.chunk.text}"
-        for n, h in enumerate(hits, start=1)
-    )
+    return "\n\n".join(format_source(n, h, law_names) for n, h in enumerate(hits, start=1))
 
 
 def resolve(output: ModelAnswer, hits: list[Hit]) -> Answer:

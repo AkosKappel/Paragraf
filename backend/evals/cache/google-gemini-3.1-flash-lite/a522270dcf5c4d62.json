@@ -1,0 +1,12 @@
+{
+  "output": {
+    "unsupported": [
+      "\"prípadne v období od 1. januára 2023 do 31. decembra 2024 vo výške 140 eur mesačne, ak dieťa nedovŕšilo 18 rokov veku\" - Source [2] includes a crucial exception (\"to neplatí, ak sa na vyživované dieťa poskytuje dotácia na podporu výchovy k stravovacím návykom dieťaťa\"), which the answer omits, making the statement incomplete and potentially misleading regarding the conditions of the 140-euro bonus."
+    ]
+  },
+  "usage": {
+    "input_tokens": 3933,
+    "output_tokens": 142,
+    "seconds": 1.11
+  }
+}

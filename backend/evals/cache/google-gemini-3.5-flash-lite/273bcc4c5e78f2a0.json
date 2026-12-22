@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Mzda je splatná najneskôr do konca nasledujúceho kalendárneho mesiaca, pokiaľ sa v kolektívnej zmluve alebo pracovnej zmluve nedohodlo inak [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 5572,
+    "output_tokens": 75,
+    "seconds": 6.14
+  }
+}

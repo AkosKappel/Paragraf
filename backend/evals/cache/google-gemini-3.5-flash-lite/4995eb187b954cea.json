@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "The seller is liable for any defect that the sold item has at the time of delivery and which manifests itself within two years of delivery [1]. If it is a used item, the parties may agree on a shorter liability period, but not less than one year from delivery [1]. Additionally, after the first removal of a defect by repairing the item, the liability period is extended by 12 months (only once) [1]. For goods with digital elements where digital content or services are provided continuously for an agreed period, the seller is liable for defects occurring during that entire agreed period, but for at least two years from delivery [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 3788,
+    "output_tokens": 153,
+    "seconds": 1.74
+  }
+}

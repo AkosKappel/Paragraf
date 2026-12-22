@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "The employer is required to provide a break for rest and eating lasting 30 minutes to an employee whose work shift is longer than six hours [1]. For a juvenile employee whose work shift is longer than four and a half hours, the employer must provide a 30-minute break [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 15205,
+    "output_tokens": 84,
+    "seconds": 1.14
+  }
+}

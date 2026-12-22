@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Áno, dedičia (zo zákona alebo zo závetu) môžu v živnosti pokračovať až do skončenia konania o prejednaní dedičstva [1]. Po skončení dedičského konania môžu v živnosti pokračovať, ak nadobudli majetkový podiel používaný na prevádzkovanie živnosti [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 5394,
+    "output_tokens": 101,
+    "seconds": 1.34
+  }
+}

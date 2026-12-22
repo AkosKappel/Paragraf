@@ -1,0 +1,15 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Yes, for night work you are entitled to a wage surcharge (mzdové zvýhodnenie) for each hour of night work in addition to your achieved wage [1]. Night work is work performed between 22:00 and 6:00 [2].",
+    "sources": [
+      1,
+      2
+    ]
+  },
+  "usage": {
+    "input_tokens": 4855,
+    "output_tokens": 82,
+    "seconds": 9.42
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "output": {
+    "unsupported": [
+      "The sources do not explicitly state that the 24-month period is the general deadline for all cases, as source [1] mentions \"do uplynutia doby podľa § 619 ods. 1 až 4\", which points to different regulation than the one quoted in [3] (which refers to § 599). While the answer cites both [1] and [3] for the 24-month period, the sources provided do not strictly align in defining the duration and terms in the way implied."
+    ]
+  },
+  "usage": {
+    "input_tokens": 2048,
+    "output_tokens": 127,
+    "seconds": 2.13
+  }
+}

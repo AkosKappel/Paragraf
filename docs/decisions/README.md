@@ -18,5 +18,6 @@ One file per decision that shapes the project, numbered in the order they were m
 | [0012](0012-fallback-model-for-reranking-only.md) | A fallback model for reranking, not for answers | Accepted |
 | [0013](0013-sveltekit-prerendered-web-page.md) | The web page is a prerendered SvelteKit app | Accepted |
 | [0014](0014-rewrite-the-question-before-searching.md) | Rewrite the question into the statutes' words before searching | Accepted |
+| [0015](0015-answer-from-the-top-20-without-reranking.md) | Answer from the top 20 without reranking | Accepted |
 
 New decisions use [_template.md](_template.md).

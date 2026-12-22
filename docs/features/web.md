@@ -50,10 +50,10 @@ Every question spends free-tier LLM requests, so `/ask` and `/search` (the endpo
 | Guard | Default | Setting |
 | --- | --- | --- |
 | Questions per client address per hour | 10 | `PARAGRAF_LIMIT_PER_HOUR` |
-| Questions per day for everyone | 150 | `PARAGRAF_LIMIT_PER_DAY` |
+| Questions per day for everyone | 200 | `PARAGRAF_LIMIT_PER_DAY` |
 | Cloudflare Turnstile | Off | `TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` |
 
-The free tier allows 500 requests per model per day, and each question takes three (rewrite, rerank and answer): 150 questions use 450, which leaves a little room for evals. Rewriting and reranking fall back to a second model with its own quota; answering does not.
+The free tier allows 500 requests per model per day, and each question takes two (rewrite and answer): 200 questions use 400, which leaves some room for evals. Rewriting falls back to a second model with its own quota; answering does not.
 
 A refused request gets 429 (limit) or 403 (bot check) with a message the page shows. With Turnstile on, the page loads the widget, sends its single-use token in the `X-Turnstile-Token` header and resets it after each question.
 

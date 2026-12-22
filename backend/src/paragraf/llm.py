@@ -51,12 +51,13 @@ def complete[T: BaseModel](
     fallback: bool = True,
     busy_waits: tuple[float, ...] = BUSY_WAITS,
     on_usage: Callable[[Usage], None] | None = None,
+    name: str | None = None,
 ) -> T:
     """Asks the model, then each fallback in turn when a call fails with a provider error,
     and tries again after each of `busy_waits` seconds while every model is busy. The eval
     passes fallback=False and no waits: its numbers and cache belong to one model, and it
     has its own, longer retries."""
-    model: Model | str = model_name()
+    model: Model | str = name or model_name()
     if fallback and (fallbacks := fallback_names()):
         model = FallbackModel(model, *fallbacks)
     # The name labels its spans in traces: ModelAnswer, Ranking.

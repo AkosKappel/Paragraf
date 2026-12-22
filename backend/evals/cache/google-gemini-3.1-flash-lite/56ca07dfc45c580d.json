@@ -1,0 +1,13 @@
+{
+  "output": {
+    "unsupported": [
+      "Osoby uvedené v odpovedi (\"dedičia zo zákona, ak niet dedičov zo závetu, alebo dedičia zo závetu\") nepredstavujú úplný zoznam osôb, ktoré môžu podľa zdroja pokračovať v živnosti (zdroj obsahuje aj pozostalého manžela a správcu dedičstva).",
+      "Podmienka získania vlastného živnostenského oprávnenia do šiestich mesiacov sa podľa zdroja vzťahuje na situáciu, kedy osoba nemôže ďalej prevádzkovať živnosť, ak toto oprávnenie nezíska; zdroj však v odseku 6 uvádza výnimku pre pozostalého manžela, ktorý môže pokračovať v živnosti aj po tejto lehote na základe pôvodného oprávnenia."
+    ]
+  },
+  "usage": {
+    "input_tokens": 1059,
+    "output_tokens": 201,
+    "seconds": 1.66
+  }
+}

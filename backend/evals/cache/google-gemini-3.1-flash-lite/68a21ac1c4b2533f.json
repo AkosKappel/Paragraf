@@ -1,0 +1,12 @@
+{
+  "output": {
+    "unsupported": [
+      "V texte odpovede sa uvádza, že pri výpožičke ide o \"vec (jednotlivo určenú)\", avšak zdroj [2] túto charakteristiku neobsahuje."
+    ]
+  },
+  "usage": {
+    "input_tokens": 925,
+    "output_tokens": 60,
+    "seconds": 2.1
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "You are required to report all changes and additions regarding the registered details and documents to the relevant trade licensing office within 15 days from the date these changes occur, unless the law provides otherwise [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 19394,
+    "output_tokens": 64,
+    "seconds": 7.96
+  }
+}

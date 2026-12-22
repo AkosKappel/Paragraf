@@ -1,0 +1,16 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Your employer may terminate your employment during the probation period only in exceptional cases that are unrelated to your pregnancy, motherhood, or care for the newborn child, and they must properly justify it in writing [1]. Your employer is generally prohibited from giving you notice (firing you via a notice period) while you are pregnant, as this falls under the protective period [3]. However, an employer may immediately terminate your employment or give you notice in exceptional situations, such as if you were legally convicted of an intentional criminal offense or seriously violated work discipline, unless you are on maternity leave [2, 3].",
+    "sources": [
+      1,
+      2,
+      3
+    ]
+  },
+  "usage": {
+    "input_tokens": 3605,
+    "output_tokens": 147,
+    "seconds": 8.87
+  }
+}

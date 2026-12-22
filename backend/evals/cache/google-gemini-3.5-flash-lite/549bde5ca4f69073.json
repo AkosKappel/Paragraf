@@ -1,0 +1,18 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Rozdiel medzi pôžičkou a výpožičkou je v nasledovnom:\n- **Zmluvou o pôžičke** veriteľ prenecháva dlžníkovi veci určené podľa druhu (najmä peniaze) a dlžník sa zaväzuje vrátiť po uplynutí dohodnutej doby veci rovnakého druhu [1]. Pri peňažnej pôžičke možno dohodnúť úroky a pri nepeňažnej pôžičke plnenie primeraného väčšieho množstva alebo vecí lepšej akosti [3].\n- **Zmluvou o výpožičke** vzniká vypožičiavateľovi právo vec (jednotlivo určenú) bezplatne užívať po dohodnutú dobu [2], pričom požičiavateľ je povinný ju odovzdať v stave spôsobilom na riadne užívanie [18]. Vypožičiavateľ je povinný vec vrátiť, len čo ju nepotrebuje, najneskôr do konca určenej doby [8].",
+    "sources": [
+      1,
+      2,
+      3,
+      8,
+      18
+    ]
+  },
+  "usage": {
+    "input_tokens": 3753,
+    "output_tokens": 283,
+    "seconds": 12.31
+  }
+}

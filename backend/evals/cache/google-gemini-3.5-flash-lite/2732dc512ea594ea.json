@@ -1,0 +1,12 @@
+{
+  "output": {
+    "supported": false,
+    "answer": "Neuvedené zdroje neodpovedajú na túto otázku.",
+    "sources": []
+  },
+  "usage": {
+    "input_tokens": 8091,
+    "output_tokens": 37,
+    "seconds": 10.8
+  }
+}

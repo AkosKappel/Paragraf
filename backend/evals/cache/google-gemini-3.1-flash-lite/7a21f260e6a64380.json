@@ -1,0 +1,10 @@
+{
+  "output": {
+    "unsupported": []
+  },
+  "usage": {
+    "input_tokens": 7004,
+    "output_tokens": 14,
+    "seconds": 7.05
+  }
+}

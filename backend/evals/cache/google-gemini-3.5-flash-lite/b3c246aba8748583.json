@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "The income tax return is filed within three calendar months after the expiration of the taxable period, unless the law establishes otherwise [1]. For a taxpayer who cancels a permanent establishment located in the territory of the Slovak Republic without other taxable incomes, the deadline is at the latest within three calendar months following the month in which the permanent establishment was cancelled [1]. If a taxpayer dies, the tax return must be filed within three months of the taxpayer's death [1]. Different deadlines may also apply when the tax filing period is extended based on a submitted notification or request (such as for foreign income or bankruptcy/liquidation) [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 15212,
+    "output_tokens": 150,
+    "seconds": 7.72
+  }
+}

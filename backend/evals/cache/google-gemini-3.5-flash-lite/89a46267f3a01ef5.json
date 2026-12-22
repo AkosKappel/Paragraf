@@ -1,0 +1,15 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Nie, z peniazí získaných darovaním nemusíte platiť daň, keďže príjem získaný darovaním nie je predmetom dane [1], [8].",
+    "sources": [
+      1,
+      8
+    ]
+  },
+  "usage": {
+    "input_tokens": 21800,
+    "output_tokens": 65,
+    "seconds": 6.97
+  }
+}

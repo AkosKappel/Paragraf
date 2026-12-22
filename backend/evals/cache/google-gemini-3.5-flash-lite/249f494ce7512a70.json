@@ -1,0 +1,17 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "E-shop (obchodník) vám musí vrátiť všetky prijaté platby do 14 dní od oznámenia odstúpenia od zmluvy (resp. od doručenia oznámenia o odstúpení) [1, 2]. Pri odstúpení od kúpnej zmluvy týkajúcej sa tovaru však obchodník vráti kúpnu cenu najneskôr do 14 dní odo dňa vrátenia tovaru späť alebo po preukázaní, že ste tovar zaslali, podľa toho, čo nastane skôr (ibaže navrhne, že tovar vyzdvihne osobne) [2, 14]. V prípade uplatnenia práva na zľavu z ceny (napr. pri digitálnom plnení) obchodník vyplatí zľavu do 14 dní od uplatnenia tohto práva [8].",
+    "sources": [
+      1,
+      2,
+      8,
+      14
+    ]
+  },
+  "usage": {
+    "input_tokens": 14095,
+    "output_tokens": 241,
+    "seconds": 4.57
+  }
+}

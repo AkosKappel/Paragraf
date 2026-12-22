@@ -23,7 +23,7 @@ services:
       DATABASE_URL: postgresql://paragraf:${DB_PASSWORD:?set DB_PASSWORD in .env}@db:5432/paragraf
       GOOGLE_API_KEY: ${GOOGLE_API_KEY:?set GOOGLE_API_KEY in .env}
       PARAGRAF_LIMIT_PER_HOUR: ${PARAGRAF_LIMIT_PER_HOUR:-10}
-      PARAGRAF_LIMIT_PER_DAY: ${PARAGRAF_LIMIT_PER_DAY:-150}
+      PARAGRAF_LIMIT_PER_DAY: ${PARAGRAF_LIMIT_PER_DAY:-200}
       # Turnstile stays off while these are empty.
       TURNSTILE_SITE_KEY: ${TURNSTILE_SITE_KEY:-}
       TURNSTILE_SECRET_KEY: ${TURNSTILE_SECRET_KEY:-}

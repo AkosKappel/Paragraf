@@ -1,5 +1,6 @@
 from datetime import date
 
+import pytest
 from opentelemetry.sdk.trace import TracerProvider
 from opentelemetry.sdk.trace.export import SimpleSpanProcessor
 from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
@@ -36,7 +37,9 @@ def fake_complete(prompt, output_type, instructions, fallback=True):
     return ModelAnswer(supported=True, answer="Dva mesiace [1].", sources=[1])
 
 
-def test_ask_traces_each_step(monkeypatch):
+@pytest.fixture
+def exporter(monkeypatch):
+    fallbacks.clear()
     exporter = InMemorySpanExporter()
     provider = TracerProvider()
     provider.add_span_processor(SimpleSpanProcessor(exporter))
@@ -45,8 +48,20 @@ def test_ask_traces_each_step(monkeypatch):
     monkeypatch.setattr(pipeline.db, "connect", FakeConnection)
     monkeypatch.setattr(pipeline.retrieval.db, "vector_search", lambda conn, v, k: HITS)
     monkeypatch.setattr(pipeline, "complete", fake_complete)
+    return exporter
 
+
+def test_ask_answers_without_reranking(exporter):
     pipeline.ask("Aká je výpovedná doba?", 2, {"311/2001": "Zákonník práce"})
+
+    names = {span.name for span in exporter.get_finished_spans()}
+    assert names == {"ask", "retrieve", "embed", "rewrite", "answer"}
+    # Rewriting may fall back to another model; answering may not (decision 0012).
+    assert fallbacks == {Query: True, ModelAnswer: False}
+
+
+def test_ask_traces_each_step(exporter):
+    pipeline.ask("Aká je výpovedná doba?", 2, {"311/2001": "Zákonník práce"}, "rerank")
 
     spans = {span.name: span for span in exporter.get_finished_spans()}
     assert set(spans) == {"ask", "retrieve", "embed", "rewrite", "rerank", "answer"}

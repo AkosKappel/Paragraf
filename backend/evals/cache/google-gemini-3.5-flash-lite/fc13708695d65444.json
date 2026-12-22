@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "You must possess land in good faith continuously for ten years to become its owner through adverse possession (vydržanie).",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 6059,
+    "output_tokens": 47,
+    "seconds": 14.7
+  }
+}

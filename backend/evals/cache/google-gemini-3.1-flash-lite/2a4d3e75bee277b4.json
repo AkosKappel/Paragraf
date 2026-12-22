@@ -1,0 +1,12 @@
+{
+  "output": {
+    "unsupported": [
+      "\"pri predaji nehnuteľnosti nadobudnutej dedením v priamom rade započítava aj doba od nadobudnutia poručiteľom\" - While § 9 ods. 1 písm. b) mentions the period for the decedent (poručiteľ), it is § 9 ods. 1 písm. o) that explicitly establishes the rule about the time calculation (započítanie doby) including the decedent's ownership period, which the answer omits citing."
+    ]
+  },
+  "usage": {
+    "input_tokens": 6683,
+    "output_tokens": 125,
+    "seconds": 2.88
+  }
+}

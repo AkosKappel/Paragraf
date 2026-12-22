@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "A sales practice is considered aggressive if, taking into account all its features and circumstances, it significantly impairs or is likely to significantly impair the average consumer's freedom of choice or behavior regarding a product through harassment, coercion (including the use of physical force), or undue influence, thereby causing or being likely to cause the consumer to make a transactional decision that they would not have made otherwise [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 8331,
+    "output_tokens": 102,
+    "seconds": 6.18
+  }
+}

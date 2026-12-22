@@ -10,9 +10,15 @@ from pathlib import Path
 from statistics import mean, median
 
 from pydantic import BaseModel
-from pydantic_ai.exceptions import ModelRateLimitError, ModelUnavailableError
+from pydantic_ai.exceptions import (
+    ModelConnectionError,
+    ModelRateLimitError,
+    ModelServerError,
+    ModelTimeoutError,
+    ModelUnavailableError,
+)
 
-from paragraf import answer, db, language, rerank, retrieval, rewrite
+from paragraf import answer, db, judge, language, rerank, retrieval, rewrite
 from paragraf.embed import embed
 from paragraf.llm import Usage, complete, model_name
 
@@ -20,6 +26,15 @@ QUESTIONS = Path("evals/questions.jsonl")
 RESULTS = Path("evals/results")
 CACHE = Path("evals/cache")
 K = 10  # retrieval depth for MRR; the answer step gets the top `answer_k` of these
+
+# Worth another try: the provider was busy, slow or unreachable, not the request wrong.
+TRANSIENT = (
+    ModelConnectionError,
+    ModelRateLimitError,
+    ModelServerError,
+    ModelTimeoutError,
+    ModelUnavailableError,
+)
 
 Key = tuple[str, str]  # (law, anchor)
 
@@ -42,6 +57,7 @@ class Result:
     answered: bool | None = None  # None when answers were not evaluated
     cited: frozenset[Key] = frozenset()
     answer_lang: str | None = None  # detected language of the answer, None if refused
+    unsupported: tuple[str, ...] | None = None  # claims the judge rejected, None if not judged
 
 
 def load_questions(path: Path = QUESTIONS) -> list[Question]:
@@ -98,21 +114,29 @@ def answer_metrics(results: list[Result]) -> dict[str, float]:
         "answer language": mean(r.answer_lang == r.question.lang for r in replied)
         if (replied := [r for r in results if r.answered])
         else 0.0,
-    }
+    } | (
+        {"faithfulness": mean(not r.unsupported for r in judged)}
+        if (judged := [r for r in results if r.unsupported is not None])
+        else {}
+    )
 
 
 Call = tuple[str, Usage | None]  # output type name, usage if it was recorded
 
 
 def cached_complete[T: BaseModel](
-    prompt: str, output_type: type[T], instructions: str, cache: Path = CACHE
+    prompt: str,
+    output_type: type[T],
+    instructions: str,
+    cache: Path = CACHE,
+    name: str | None = None,
 ) -> tuple[T, Usage | None]:
     """Model responses are cached by model and prompt, so reruns cost no quota. Each task's
     prompt is distinct (answer and rerank prompts start differently), so the key needs no
     task name, and the cache of earlier runs stays valid. A cached response keeps the tokens
     and time of the call that made it; responses cached before 2026-12-16 have none. An empty
     `cache` folder measures the current setup with fresh calls, and resumes after a failure."""
-    model = model_name()
+    model = name or model_name()
     digest = hashlib.sha256(f"{model}\n{prompt}".encode()).hexdigest()[:16]
     path = cache / model.replace(":", "-").replace("/", "-") / f"{digest}.json"
     if path.exists():
@@ -121,7 +145,7 @@ def cached_complete[T: BaseModel](
             return output_type.model_validate(data), None
         return output_type.model_validate(data["output"]), Usage(**data["usage"])
     usages: list[Usage] = []
-    output = _complete_with_retries(prompt, output_type, instructions, usages.append)
+    output = _complete_with_retries(prompt, output_type, instructions, usages.append, model)
     usage = usages[0] if usages else None
     record = {"output": output.model_dump(), "usage": usage and vars(usage)}
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -134,16 +158,23 @@ def _complete_with_retries[T: BaseModel](
     output_type: type[T],
     instructions: str,
     on_usage: Callable[[Usage], None],
+    name: str,
     attempts: int = 5,
 ) -> T:
-    """Free tiers answer 503 or 429 in bursts. Waits 15, 30, 60 and 120 s between tries;
+    """Free tiers answer 503, 504 or 429 in bursts. Waits 15, 30, 60 and 120 s between tries;
     the last failure propagates, and cached answers make the next run resume."""
     for attempt in range(attempts):
         try:
             return complete(
-                prompt, output_type, instructions, False, busy_waits=(), on_usage=on_usage
+                prompt,
+                output_type,
+                instructions,
+                False,
+                busy_waits=(),
+                on_usage=on_usage,
+                name=name,
             )
-        except ModelUnavailableError, ModelRateLimitError:
+        except TRANSIENT:
             if attempt == attempts - 1:
                 raise
             time.sleep(15 * 2**attempt)
@@ -156,14 +187,21 @@ def run(
     strategy: retrieval.Strategy,
     answer_k: int | None = None,
     cache: Path = CACHE,
+    judged: bool = False,
 ) -> Path:
-    """Evaluate retrieval, and answers too when `answer_k` is given; return the report path."""
+    """Evaluate retrieval, and answers too when `answer_k` is given, checked by the judge
+    when `judged`; return the report path."""
     questions = load_questions()
     vectors = embed(q.question for q in questions)
     calls: list[Call] = []
 
     def recorded[T: BaseModel](prompt: str, output_type: type[T], instructions: str) -> T:
         output, usage = cached_complete(prompt, output_type, instructions, cache)
+        calls.append((output_type.__name__, usage))
+        return output
+
+    def judging[T: BaseModel](prompt: str, output_type: type[T], instructions: str) -> T:
+        output, usage = cached_complete(prompt, output_type, instructions, cache, judge.MODEL)
         calls.append((output_type.__name__, usage))
         return output
 
@@ -176,19 +214,24 @@ def run(
 
     with db.connect() as conn:
         all_hits = [
-            retrieval.retrieve(conn, q.question, v, K, strategy, reranker, rewriter)
+            retrieval.retrieve(
+                conn, q.question, v, max(K, answer_k or 0), strategy, reranker, rewriter
+            )
             for q, v in zip(questions, vectors, strict=True)
         ]
 
     results = []
     for q, hits in zip(questions, all_hits, strict=True):
-        result = Result(q, rank(q.expected, [key(h) for h in hits]))
+        result = Result(q, rank(q.expected, [key(h) for h in hits[:K]]))
         if answer_k:
             top = hits[:answer_k]
             reply = answer.answer(q.question, top, law_names, recorded)
             cited = frozenset(key(h) for h in reply.citations)
             lang = language.detect(reply.text) if reply.text else None
-            result = Result(q, result.rank, bool(reply.text), cited, lang)
+            unsupported = None
+            if judged and reply.text:
+                unsupported = tuple(judge.judge(q.question, reply, top, law_names, judging))
+            result = Result(q, result.rank, bool(reply.text), cited, lang, unsupported)
         results.append(result)
 
     model = model_name() if answer_k else None
@@ -244,6 +287,9 @@ def report(
         cited = ", ".join(f"{law} {anchor}" for law, anchor in sorted(r.cited))
         expected = "n/a" if not q.answerable else (r.rank or f">{K}")
         lines.append(f"| {q.id} | {q.lang} | {q.kind} | {expected} | {answered} | {cited} |")
+    if rejected := [r for r in results if r.unsupported]:
+        lines += ["", f"## Claims rejected by the judge (`{judge.MODEL}`)", ""]
+        lines += [f"- {r.question.id}: {claim}" for r in rejected for claim in r.unsupported]
     return "\n".join(lines) + "\n"
 
 
@@ -278,5 +324,7 @@ def _table(groups: dict[str, list[Result]], metrics: Callable) -> list[str]:
         "| | " + " | ".join(groups) + " |",
         "| --- |" + " --- |" * len(groups),
     ]
-    rows += [f"| {m} | " + " | ".join(f"{values[g][m]:.2f}" for g in groups) + " |" for m in names]
+    for m in names:
+        cells = [f"{values[g][m]:.2f}" if m in values[g] else "n/a" for g in groups]
+        rows.append(f"| {m} | " + " | ".join(cells) + " |")
     return rows

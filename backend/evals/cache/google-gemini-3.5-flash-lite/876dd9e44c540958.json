@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "V kalendárnom roku možno zamestnancovi nariadiť prácu nadčas v rozsahu najviac 150 hodín [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 12550,
+    "output_tokens": 58,
+    "seconds": 1.01
+  }
+}

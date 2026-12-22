@@ -1,0 +1,16 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Áno, peniaze je možné vymáhať, ale ak dlžník namietne premlčanie, súd vám premlčané právo neprizná [7]. Všeobecná premlčacia doba je trojročná a plynie odo dňa, keď sa právo mohlo vykonať po prvý raz [5]. Ak uplynulo už päť rokov, právo sa pravdepodobne premlčalo, pokiaľ nebola premlčacia doba prerušená, uznaná dlhom alebo nejde o právo priznané rozhodnutím súdu [1, 7].",
+    "sources": [
+      1,
+      5,
+      7
+    ]
+  },
+  "usage": {
+    "input_tokens": 4233,
+    "output_tokens": 165,
+    "seconds": 1.16
+  }
+}

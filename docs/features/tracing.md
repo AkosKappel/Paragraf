@@ -7,10 +7,9 @@ ask                                  question, answered, cited §
 ├── retrieve                         strategy, k, retrieved §
 │   ├── embed
 │   ├── rewrite                      the rewritten query
-│   │   └── invoke_agent Query
-│   └── rerank
-│       └── invoke_agent Ranking     input and output tokens
-│           └── chat gemini-3.5-flash-lite
+│   │   └── invoke_agent Query       input and output tokens
+│   │       └── chat gemini-3.5-flash-lite
+│   └── rerank                       only with the rerank strategy
 └── answer
     └── invoke_agent ModelAnswer     input and output tokens
         └── chat gemini-3.5-flash-lite

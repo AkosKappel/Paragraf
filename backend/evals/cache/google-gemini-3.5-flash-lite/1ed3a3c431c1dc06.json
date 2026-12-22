@@ -1,0 +1,15 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Yes, you can use a published work or its part in the form of a citation without the author's consent especially for the purpose of a review or criticism, provided that the use is in accordance with customs, its extent does not exceed what is justified by the purpose of the citation, and the author's name (or pseudonym), the title of the work, and the source are stated.",
+    "sources": [
+      1,
+      2
+    ]
+  },
+  "usage": {
+    "input_tokens": 2196,
+    "output_tokens": 105,
+    "seconds": 7.28
+  }
+}

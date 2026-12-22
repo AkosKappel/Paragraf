@@ -9,7 +9,7 @@ from pydantic_ai.exceptions import ModelAPIError, UserError
 
 from paragraf import evaluate, retrieval, tracing
 from paragraf.ingest import ingest, law_names, load_corpus
-from paragraf.pipeline import TOP_K, ask, retrieve, source_link
+from paragraf.pipeline import ANSWER_K, TOP_K, ask, retrieve, source_link
 
 
 def main() -> None:
@@ -37,21 +37,31 @@ def run() -> None:
     search.add_argument("-k", type=int, default=TOP_K)
     ask_cmd = commands.add_parser("ask", help="answer a question with citations")
     ask_cmd.add_argument("question")
-    ask_cmd.add_argument("-k", type=int, default=TOP_K)
+    ask_cmd.add_argument("-k", type=int, default=ANSWER_K)
     run_eval = commands.add_parser("eval", help="run evals/questions.jsonl and write a report")
     run_eval.add_argument("--label", default="run", help="report name, e.g. baseline")
     run_eval.add_argument("--answers", action="store_true", help="also evaluate answers (LLM)")
     run_eval.add_argument(
         "--cache", type=Path, default=evaluate.CACHE, help="response cache (default: %(default)s)"
     )
+    run_eval.add_argument("--judge", action="store_true", help="check answers for unbacked claims")
+    run_eval.add_argument("-k", type=int, default=ANSWER_K, help="sources per answer")
     commands.add_parser("mcp", help="serve the MCP tools over stdio")
-    for command in (search, ask_cmd, run_eval):
-        command.add_argument("--retrieval", choices=retrieval.STRATEGIES, default=retrieval.DEFAULT)
+    for command, default in (
+        (search, retrieval.DEFAULT),
+        (ask_cmd, retrieval.ANSWER_DEFAULT),
+        (run_eval, retrieval.ANSWER_DEFAULT),
+    ):
+        command.add_argument("--retrieval", choices=retrieval.STRATEGIES, default=default)
     args = parser.parse_args()
+    if args.command == "eval" and args.judge and not args.answers:
+        parser.error("--judge needs --answers")
 
     if args.command == "eval":
-        answer_k = TOP_K if args.answers else None
-        path = evaluate.run(args.label, law_names(), args.retrieval, answer_k, args.cache)
+        answer_k = args.k if args.answers else None
+        path = evaluate.run(
+            args.label, law_names(), args.retrieval, answer_k, args.cache, args.judge
+        )
         print(path.read_text(encoding="utf-8").split("## Per question")[0].strip())
         print(f"\nReport: {path}")
         return

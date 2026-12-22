@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "No, you are not allowed to keep it. If you find a lost item, you are required to return it to the owner, or if the owner is unknown, to hand it over to the relevant state authority [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 4236,
+    "output_tokens": 69,
+    "seconds": 1.37
+  }
+}

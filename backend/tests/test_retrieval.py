@@ -1,7 +1,8 @@
 from datetime import date
 
+from paragraf import db
 from paragraf.db import Chunk, Hit
-from paragraf.retrieval import RRF_K, interleave, rrf
+from paragraf.retrieval import RRF_K, interleave, retrieve, rrf
 
 
 def hits(*anchors: str) -> list[Hit]:
@@ -26,3 +27,12 @@ def test_interleave_alternates_and_drops_repeats():
     merged = interleave(hits("a", "b", "c"), hits("b", "d"))
 
     assert [h.chunk.anchor for h in merged] == ["a", "b", "d", "c"]
+
+
+def test_rewrite_strategy_interleaves_without_reranking(monkeypatch):
+    results = {"question": hits("a", "b"), "rewritten": hits("c", "a")}
+    monkeypatch.setattr(db, "vector_search", lambda conn, vector, k: results[vector])
+
+    found = retrieve(None, "?", "question", 2, "rewrite", rewriter=lambda q: "rewritten")
+
+    assert [h.chunk.anchor for h in found] == ["c", "a"]

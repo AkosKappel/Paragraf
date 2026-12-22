@@ -1,0 +1,15 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Yes, a school is entitled to use a thesis created by its student for the purposes of its promotion, the promotion of the work, or the promotion of its author [1]. Additionally, a school may use a school work without the author's consent for the free fulfillment of tasks belonging to its subject of activity [2].",
+    "sources": [
+      1,
+      2
+    ]
+  },
+  "usage": {
+    "input_tokens": 9346,
+    "output_tokens": 91,
+    "seconds": 1.22
+  }
+}

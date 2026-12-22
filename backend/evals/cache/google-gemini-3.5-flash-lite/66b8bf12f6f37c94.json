@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Yes, for each hour of night work, an employee is entitled to a wage supplement in addition to their achieved wage, which is at least 40% of the hourly minimum wage (or at least 50% if performing risky work) [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 13087,
+    "output_tokens": 76,
+    "seconds": 1.22
+  }
+}

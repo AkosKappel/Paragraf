@@ -32,10 +32,11 @@ The last four kinds were added on 2026-12-11, when the reranker brought the firs
 | Citation precision | Answerable questions that got an answer | Share of cited provisions that are expected |
 | Citation recall | Answerable questions | Share of expected provisions that are cited; a refusal counts as 0 |
 | Answer language | Questions that got an answer | The answer is in the question's language, by `language.detect` |
+| Faithfulness (`--judge`) | Questions that got an answer | Share of answers in which the judge finds no claim that the cited provisions do not back |
 
 Each metric is reported for all questions and for Slovak and English separately. The per-question table gives the rank, whether it answered and what it cited, so failures can be read directly.
 
-The answer step gets the same top 8 as `paragraf ask`. Model responses are cached in `backend/evals/cache/<model>/` by a hash of the model and the prompt, and committed, so a rerun with unchanged retrieval and prompt costs no quota and gives the same numbers.
+The answer step gets the same top 20 as `paragraf ask` (`-k` changes it). Model responses are cached in `backend/evals/cache/<model>/` by a hash of the model and the prompt, and committed, so a rerun with unchanged retrieval and prompt costs no quota and gives the same numbers.
 
 Each response cached since 2026-12-16 keeps the input and output tokens and the seconds of the call that made it, and the report's "LLM calls" table gives them per call type (`Ranking`, `ModelAnswer`): mean tokens, median and slowest time. Older cached responses count as calls without measurements. To measure the current setup, run against an empty cache folder, for example `--cache /tmp/measure`: every call is fresh, the committed cache stays as it is, and a run that fails part way resumes. A full run with answers takes 164 calls, a third of the free tier's 500 requests per model per day.
 
@@ -128,10 +129,24 @@ All 164 calls made fresh, into an empty cache folder ([report](../../backend/eva
 - **The free tier was the bottleneck, not the pipeline.** The run took about an hour, because Flash-Lite answered 503 "high demand" for long stretches. The measured seconds cover successful calls only, not those waits.
 - **The quality numbers repeat.** Retrieval matched the cached run exactly, and refusal accuracy, citation recall and answer language matched overall; citation precision moved from 0.86 to 0.87. On single kinds, answers moved by up to 0.11 (multi-provision precision 0.89 to 0.78): differences that small between two runs are noise.
 
+### Without reranking, and faithfulness (2026-12-22)
+
+`--judge` adds a second model (`gemini-3.1-flash-lite`, `judge.py`) that lists every claim of an answer its cited provisions do not back. To test the judge, one number was changed in 20 answers it had accepted: it rejected all 20.
+
+| Run | Answers from | Refusal accuracy | Citation precision / recall | Faithfulness | Calls per question |
+| --- | --- | --- | --- | --- | --- |
+| [judge-rerank](../../backend/evals/results/2026-12-22-judge-rerank.md) | Reranked top 8 | 1.00 | 0.81 / 0.96 | 0.90 | 3 |
+| [judge-no-rerank](../../backend/evals/results/2026-12-22-judge-no-rerank.md) | Top 20, not reranked | 0.98 | 0.84 / 0.96 | 0.91 | 2 |
+
+- **Answers are as good without the rerank call,** so `ask` dropped it ([0015](../decisions/0015-answer-from-the-top-20-without-reranking.md)).
+- **A real mistake the other metrics miss:** in the run without reranking, `it-03` gives 50 euros as the child tax bonus for a 16-year-old in 2023 and 2024, where § 52zzp says 140. It cites the right §.
+- **Both runs leave out exceptions** (gifts, inherited trades), which the judge rejects.
+- Some candidate lists came back in a slightly different order than on 2026-12-20 with the same corpus, so part of the rankings and answers are fresh calls. That is why the reranked numbers differ a little from `rewrite-after`.
+
 ## Limits
 
 - Runs locally only: retrieval needs the ingested database, which takes about 90 minutes to build ([0006](../decisions/0006-evals-run-locally.md)). CI checks only that the question set is well formed.
 - Expected provisions are whole §. A question answered by one odsek still counts the whole § as the hit.
 - One expected provision per question in most cases. Where a second § also answers a question (for example the 14-day withdrawal period in both § 19 and § 20 of the Consumer Protection Act), both are listed, but others may still be missing, which lowers precision unfairly.
-- Faithfulness (an LLM judge) is not measured yet.
+- The faithfulness judge is a small model. It catches wrong numbers, but it is strict about left-out exceptions and sometimes about wording, so read the rejected claims in the report, not only the score.
 - Latency is measured per call in the eval, not per request in production; tracing covers production.

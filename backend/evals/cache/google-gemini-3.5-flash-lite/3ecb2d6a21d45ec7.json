@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "No, income from the sale of a movable item (such as a car) is exempt from tax after five years from the date it was removed from business assets [1]. Since you have been driving it for eight years (assuming it was not included in business assets within the last five years), the income is exempt [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 40718,
+    "output_tokens": 89,
+    "seconds": 1.67
+  }
+}

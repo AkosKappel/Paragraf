@@ -1,0 +1,15 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Yes, a legal transaction (contract) made by a non-entrepreneur natural person is void if someone exploits their financial distress (or other specified vulnerabilities) to promise or provide performance that is in a gross disproportion regarding the mutual performance [1]. Additionally, a participant who concluded a contract in distress under noticeably disadvantageous conditions has the right to withdraw from the contract [5].",
+    "sources": [
+      1,
+      5
+    ]
+  },
+  "usage": {
+    "input_tokens": 7587,
+    "output_tokens": 100,
+    "seconds": 1.32
+  }
+}

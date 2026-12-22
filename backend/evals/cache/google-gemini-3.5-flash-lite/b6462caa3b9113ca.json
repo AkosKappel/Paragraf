@@ -1,0 +1,16 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Výpoveď musí byť písomná a doručená, inak je neplatná [3]. Okamžité skončenie pracovného pomeru musí zamestnávateľ urobiť písomne a v ustanovenej lehote doručiť druhému účastníkovi, inak je neplatné [7]. Písomnosti zamestnávateľa týkajúce sa skončenia pracovného pomeru musia byť doručené zamestnancovi do vlastných rúk na pracovisku, v jeho byte, kdekoľvek bude zastihnutý, alebo poštovým podnikom ako doporučená zásielka [17].",
+    "sources": [
+      3,
+      7,
+      17
+    ]
+  },
+  "usage": {
+    "input_tokens": 10030,
+    "output_tokens": 171,
+    "seconds": 1.46
+  }
+}

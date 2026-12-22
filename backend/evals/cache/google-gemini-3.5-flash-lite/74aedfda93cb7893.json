@@ -1,0 +1,16 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "The personal income tax rates for individuals are:\n- 19 % from the part of the tax base that does not exceed 154.8 times the amount of the valid subsistence minimum [3];\n- 25 % from the part of the tax base exceeding 154.8 times and not exceeding 212.4 times the valid subsistence minimum [3];\n- 30 % from the part of the tax base exceeding 212.4 times and not exceeding 264 times the valid subsistence minimum [3];\n- 35 % from the part of the tax base exceeding 264 times the valid subsistence minimum [3];\n- 15 % from the tax base determined under § 4 ods. 1 písm. b) reduced by the tax loss for a taxpayer who achieved taxable income (revenues) under § 6 ods. 1 and 2 not exceeding 100,000 euros [3];\n- 19 % from the special tax base determined under § 7 [3];\n- 7 % from the special tax base determined under § 51e ods. 3 písm. a) [3];\n- 35 % from the special tax base determined under § 51e ods. 3 písm. b) [3];\n- 13 % from the special tax base determined under § 51ea ods. 2 (with a rate of 16 % applying from January 1, 2025, to December 31, 2025, to revenues from state bonds, treasury bills, and equivalent bonds issued by another EU or EEA member state) [3, 16];\n- Additionally, a 10 % special tax rate applies to taxable income from dependent activities of selected constitutional officials under specific conditions [2].",
+    "sources": [
+      2,
+      3,
+      16
+    ]
+  },
+  "usage": {
+    "input_tokens": 52424,
+    "output_tokens": 426,
+    "seconds": 16.76
+  }
+}

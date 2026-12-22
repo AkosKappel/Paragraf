@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Áno, fyzická osoba môže bez súhlasu autora použiť dielo vyhotovením rozmnoženiny pre svoju súkromnú potrebu, ak tento účel nie je priamo ani nepriamo obchodný [1]. Do autorského práva tým nezasahuje [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 1951,
+    "output_tokens": 84,
+    "seconds": 0.97
+  }
+}

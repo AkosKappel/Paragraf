@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Yes, you can use a quotation from a published work without the author's consent primarily for the purpose of a review or criticism, provided that the use is in accordance with custom and its extent does not exceed what is justified by the purpose of the citation [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 5767,
+    "output_tokens": 77,
+    "seconds": 6.3
+  }
+}

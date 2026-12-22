@@ -1,0 +1,12 @@
+{
+  "output": {
+    "unsupported": [
+      "Oprava bicyklov sa považuje za voľnú živnosť, ak pre ňu nie je ustanovená odborná spôsobilosť [1]. (Sources [1] and [2] define what a \"free trade\" (voľná živnosť) is, but they do not mention or classify \"bicycle repair\".)"
+    ]
+  },
+  "usage": {
+    "input_tokens": 765,
+    "output_tokens": 87,
+    "seconds": 2.47
+  }
+}

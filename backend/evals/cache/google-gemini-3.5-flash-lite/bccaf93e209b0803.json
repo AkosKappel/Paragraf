@@ -1,0 +1,16 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "To operate a trade, a physical person must meet the general conditions of reaching the age of 18, legal capacity, and integrity, unless the law provides otherwise [2]. Additionally, special conditions such as professional or other qualification must be met if required by law or special regulations [1], and the person must not be affected by any obstacles to running a trade [11].",
+    "sources": [
+      1,
+      2,
+      11
+    ]
+  },
+  "usage": {
+    "input_tokens": 9110,
+    "output_tokens": 105,
+    "seconds": 1.19
+  }
+}

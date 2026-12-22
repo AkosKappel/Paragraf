@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Copyright (property rights) lasts for 70 years after the author's death [1]. For a work of joint authorship, it lasts for 70 years after the death of the last surviving co-author [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 6561,
+    "output_tokens": 70,
+    "seconds": 20.64
+  }
+}

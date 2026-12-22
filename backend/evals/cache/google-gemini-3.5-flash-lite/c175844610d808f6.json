@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "You have 14 days to withdraw from a distance contract (such as an online purchase) starting from the day the goods are taken over, the contract for the provision of services is concluded, or under other specified conditions [1]. This period can be extended to 30 days if the contract was concluded during or in connection with an uninvited visit or a sales event [1]. If the merchant provided certain additional information subsequently within 12 months, the 14-day or 30-day period begins on the day the merchant additionally fulfilled this information obligation [1]. If the merchant failed to provide that information altogether, you can withdraw from the contract within 12 months from the expiration of the initial period [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 17462,
+    "output_tokens": 173,
+    "seconds": 11.17
+  }
+}

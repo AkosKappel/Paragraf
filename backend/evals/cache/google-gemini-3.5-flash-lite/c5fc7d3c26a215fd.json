@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "A probation period can last a maximum of three months, or up to six months for a managing employee in direct control of a statutory body (or member of a statutory body) and a managing employee under their direct control [1]. For an employee with a fixed-term employment contract, the probation period cannot be longer than half of the agreed duration of the employment contract [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 4207,
+    "output_tokens": 99,
+    "seconds": 3.26
+  }
+}

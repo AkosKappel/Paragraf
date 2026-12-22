@@ -1,0 +1,16 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "To operate a trade, a person must meet general conditions (reaching 18 years of age, legal capacity, and integrity) as well as special conditions such as professional or other competence if required by law or special regulations [1, 2, 3].",
+    "sources": [
+      1,
+      2,
+      3
+    ]
+  },
+  "usage": {
+    "input_tokens": 2946,
+    "output_tokens": 80,
+    "seconds": 5.9
+  }
+}

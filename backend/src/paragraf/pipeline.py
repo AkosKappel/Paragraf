@@ -9,7 +9,8 @@ from paragraf.llm import complete
 from paragraf.slovlex import version_url
 from paragraf.tracing import tracer
 
-TOP_K = 8
+TOP_K = 8  # provisions a search shows
+ANSWER_K = 20  # provisions the answer is written from
 
 
 def retrieve(
@@ -42,7 +43,7 @@ def ask(
     question: str,
     k: int,
     names: dict[str, str],
-    strategy: retrieval.Strategy = retrieval.DEFAULT,
+    strategy: retrieval.Strategy = retrieval.ANSWER_DEFAULT,
 ) -> tuple[list[db.Hit], Answer]:
     """Retrieve the top k and answer from them."""
     with tracer.start_as_current_span("ask") as span:

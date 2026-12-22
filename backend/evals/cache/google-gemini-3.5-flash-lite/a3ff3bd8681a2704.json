@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Ustanovenie § 52 Zákonníka práce upravuje domácku prácu a teleprácu [2].",
+    "sources": [
+      2
+    ]
+  },
+  "usage": {
+    "input_tokens": 21488,
+    "output_tokens": 52,
+    "seconds": 1.28
+  }
+}

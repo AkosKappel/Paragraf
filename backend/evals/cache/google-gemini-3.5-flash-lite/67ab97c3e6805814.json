@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Osoba vymáhajúca pohľadávku zo zmluvy vás nesmie osobne navštevovať v domácnosti ani na pracovisku bez vášho predchádzajúceho výslovného súhlasu [1]. Taktiež vás nesmie kontaktovať ani obťažovať počas sobôt, dní pracovného pokoja a ostatných dní v čase medzi 18:00 a 08:00 nasledujúceho dňa [1]. Tieto obmedzenia sa však nevzťahujú na činnosť súdneho exekútora, advokáta alebo notára [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 5630,
+    "output_tokens": 160,
+    "seconds": 7.28
+  }
+}

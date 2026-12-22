@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Yes, you may use a work permanently placed on a public square by making a copy (such as a photo), broadcasting it, or publicly distributing it by transferring ownership, without the author's consent, as this does not infringe copyright [1]. However, this exception does not apply to the public distribution of paid-for transfers of ownership of material three-dimensional copies of works of fine art that are not in the form of an engraving or relief [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 7742,
+    "output_tokens": 116,
+    "seconds": 27.69
+  }
+}

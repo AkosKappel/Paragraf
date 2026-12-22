@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Section 420 of the Civil Code states that:\n1. Everyone is liable for damage caused by a breach of a legal obligation [1].\n2. Damage is caused by a legal entity or an individual when it is caused during their activity by those whom they used for this activity; these persons themselves are not liable under this law for damage caused in this manner, though their liability under labor law regulations remains unaffected [1].\n3. A person is relieved of liability if they prove that they did not cause the damage through their fault [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 3780,
+    "output_tokens": 136,
+    "seconds": 9.44
+  }
+}

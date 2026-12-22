@@ -1,0 +1,12 @@
+{
+  "output": {
+    "unsupported": [
+      "Ak uplynulo už päť rokov, právo sa pravdepodobne premlčalo, pokiaľ nebola premlčacia doba prerušená, uznaná dlhom alebo nejde o právo priznané rozhodnutím súdu - Zdroje neobsahujú informácie o \"prerušení\" premlčacej doby."
+    ]
+  },
+  "usage": {
+    "input_tokens": 1034,
+    "output_tokens": 93,
+    "seconds": 0.89
+  }
+}

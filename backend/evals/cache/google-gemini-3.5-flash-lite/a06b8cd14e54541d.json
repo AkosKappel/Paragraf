@@ -1,0 +1,15 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Áno, môžete okamžite skončiť pracovný pomer, ak vám zamestnávateľ nevyplatil mzdu alebo jej časť do 15 dní po uplynutí jej splatnosti [5]. Okamžité skončenie pracovného pomeru musíte urobiť písomne, skutkovo vymedziť jeho dôvod a doručiť ho zamestnávateľovi v lehote jedného mesiaca odo dňa, keď ste sa o tomto dôvode dozvedeli [5, 13].",
+    "sources": [
+      5,
+      13
+    ]
+  },
+  "usage": {
+    "input_tokens": 10803,
+    "output_tokens": 139,
+    "seconds": 6.5
+  }
+}

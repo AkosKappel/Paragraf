@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "You generally have 14 days to withdraw from a distance contract (such as an online purchase), starting from the day the goods are received, the contract for the provision of services is concluded, or the contract for the supply of digital content not on a tangible medium is concluded [1]. This period can be extended to 30 days if the contract was concluded during or in connection with an unsolicited visit or a sales event [1]. Furthermore, if the trader fails to provide certain required information additionally within 12 months, you may withdraw within 12 months from the expiration of the initial period [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 9062,
+    "output_tokens": 147,
+    "seconds": 1.83
+  }
+}

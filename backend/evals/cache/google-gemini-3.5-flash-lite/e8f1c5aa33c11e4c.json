@@ -1,0 +1,16 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Based on the provided sources, certain income received by an employee is tax-free up to specific statutory limits, such as non-monetary income for transport up to 60 euros per month [8], housing up to 100 or 350 euros per month depending on the duration of the employment [8], and other non-monetary benefits up to a total of 500 euros per taxable period [8]. Additionally, employees can reduce their tax base using non-taxable parts of the tax base, such as the non-taxable part per taxpayer [3]. \n\nThe tax rate for the remaining taxable income of a physical person (employee) is progressive based on the tax base:\n- 19% on the part of the tax base that does not exceed 154.8 times the valid subsistence minimum;\n- 25% on the part exceeding 154.8 times up to 212.4 times the valid subsistence minimum;\n- 30% on the part exceeding 212.4 times up to 264 times the valid subsistence minimum;\n- 35% on the part exceeding 264 times the valid subsistence minimum [5].",
+    "sources": [
+      3,
+      5,
+      8
+    ]
+  },
+  "usage": {
+    "input_tokens": 42565,
+    "output_tokens": 285,
+    "seconds": 2.92
+  }
+}

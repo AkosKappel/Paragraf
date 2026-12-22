@@ -1,0 +1,13 @@
+{
+  "output": {
+    "unsupported": [
+      "The source [1] § 9 par. 1 c) states that income from the sale of a movable thing is exempt except if it was included in business assets and it is sold within five years from its removal from business assets; it does not state that such income is *always* exempt after five years from removal from business assets, nor does it provide a general exemption for movable property (like a car) if it was *not* business property.",
+      "The source [1] does not contain a general rule that selling a personal car is exempt from tax after five years; it only addresses the taxation/exemption of movable items in the context of business assets."
+    ]
+  },
+  "usage": {
+    "input_tokens": 6509,
+    "output_tokens": 154,
+    "seconds": 1.93
+  }
+}

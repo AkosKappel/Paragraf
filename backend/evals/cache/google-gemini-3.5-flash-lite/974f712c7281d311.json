@@ -1,0 +1,15 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Na 16-ročné dieťa si môžete uplatniť daňový bonus vo výške 50 eur mesačne (ak ide o všeobecné ustanovenie) [1], prípadne v období od 1. januára 2023 do 31. decembra 2024 vo výške 140 eur mesačne, ak dieťa nedovŕšilo 18 rokov veku [2].",
+    "sources": [
+      1,
+      2
+    ]
+  },
+  "usage": {
+    "input_tokens": 11625,
+    "output_tokens": 123,
+    "seconds": 13.13
+  }
+}

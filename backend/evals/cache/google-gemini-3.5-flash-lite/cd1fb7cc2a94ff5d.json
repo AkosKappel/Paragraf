@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Yes, contracts for the transfer of real estate (such as a house) must be in writing [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 3446,
+    "output_tokens": 45,
+    "seconds": 11.36
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Yes, the shop still has to deal with it, because the seller is responsible for any defect that appears within two years from the delivery of the goods. [1] However, you must have notified (or must notify) the seller of the defect within two months of discovering it, and at the latest before the two-year period expires. [2]",
+    "sources": [
+      1,
+      2
+    ]
+  },
+  "usage": {
+    "input_tokens": 4204,
+    "output_tokens": 97,
+    "seconds": 1.4
+  }
+}

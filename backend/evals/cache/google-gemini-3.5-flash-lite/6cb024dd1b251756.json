@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Yes, the employer is required to issue a written work reference (pracovný posudok) to the employee within 15 days of their request, although the employer is not obligated to issue it earlier than two months before the end of the employment relationship [1]. Upon termination of the employment relationship, the employer is also required to issue a confirmation of employment [1]. If the employee disagrees with the content and the employer fails to adjust or supplement it upon request, the employee may petition a court within three months of learning about its content to have the employer appropriately modify it [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 9702,
+    "output_tokens": 142,
+    "seconds": 3.51
+  }
+}

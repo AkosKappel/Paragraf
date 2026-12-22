@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Yes, the shop still has to deal with it, because the seller is responsible for any defect that appears within two years from the delivery of the item. [4]",
+    "sources": [
+      4
+    ]
+  },
+  "usage": {
+    "input_tokens": 12038,
+    "output_tokens": 57,
+    "seconds": 1.37
+  }
+}

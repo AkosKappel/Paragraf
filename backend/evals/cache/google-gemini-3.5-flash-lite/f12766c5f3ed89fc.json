@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "A taxpayer that is a legal entity or an individual with income under § 6 ods. 1 and 2 can deduct a tax loss for a maximum of five immediately consecutive tax periods [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 19767,
+    "output_tokens": 63,
+    "seconds": 5.45
+  }
+}

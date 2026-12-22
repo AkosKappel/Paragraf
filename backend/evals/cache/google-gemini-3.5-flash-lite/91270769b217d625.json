@@ -1,0 +1,15 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "If you are made redundant after four years of employment, your notice period is at least two months [1]. You are also entitled to severance pay of at least your average monthly earnings if your employment is terminated by notice, or at least twice your average monthly earnings if terminated by agreement [2].",
+    "sources": [
+      1,
+      2
+    ]
+  },
+  "usage": {
+    "input_tokens": 11461,
+    "output_tokens": 84,
+    "seconds": 5.98
+  }
+}
