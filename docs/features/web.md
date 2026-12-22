@@ -59,6 +59,10 @@ A refused request gets 429 (limit) or 403 (bot check) with a message the page sh
 
 Behind a reverse proxy the client address comes from `X-Forwarded-For`; uvicorn trusts it only from the addresses in `FORWARDED_ALLOW_IPS`, which the deploy sets to the proxy's.
 
+## Security headers
+
+The build writes a Content-Security-Policy into each page (`csp` in `frontend/vite.config.ts`): scripts only from the page itself, by hash when inline, and from Turnstile. The deploy's nginx adds what a page cannot say about itself: no framing, `nosniff`, HSTS and a referrer policy.
+
 ## Limits
 
 - The counts live in memory: they reset on restart and do not add up across several containers. One container is the plan; a shared store is the upgrade.

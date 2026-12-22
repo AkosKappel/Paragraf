@@ -12,7 +12,17 @@ export default defineConfig({
 			compilerOptions: { runes: true },
 			// Every page is prerendered into the Python package, which FastAPI serves as static
 			// files: no Node server in production.
-			adapter: adapter({ pages: '../backend/src/paragraf/web' })
+			adapter: adapter({ pages: '../backend/src/paragraf/web' }),
+			// Written into each page as a <meta> tag with the hashes of its inline scripts. The
+			// rules a <meta> tag cannot carry (framing) are headers in deploy/nginx.
+			csp: {
+				mode: 'hash',
+				directives: {
+					'script-src': ['self', 'https://challenges.cloudflare.com'],
+					'object-src': ['none'],
+					'base-uri': ['self']
+				}
+			}
 		})
 	],
 	server: {
