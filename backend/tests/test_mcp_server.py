@@ -73,3 +73,10 @@ def test_search_previews_long_provisions(monkeypatch):
 
     assert result["truncated"]
     assert len(result["text"]) < len(LONG.text)
+
+
+def test_search_refuses_long_queries(monkeypatch):
+    monkeypatch.setattr(mcp_server, "embed", lambda texts: pytest.fail("embedded anyway"))
+
+    with pytest.raises(ToolError, match="1000 characters"):
+        call("search_law", query="x" * 1001)

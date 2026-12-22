@@ -30,4 +30,4 @@ Over HTTP, the API serves the same tools at `/mcp/` (streamable HTTP, stateless)
 
 - Vector order only: on the eval set the right § is first 66 % of the time and in the top 5 88 % (rerank: 94 % and 97 %). An agent should search with `k` of 8 or more.
 - No `follow_reference` tool, which the spec planned: references to other laws are footnotes the parser drops, and a reference inside the same law is a `get_provision` call.
-- No authentication or rate limit on `/mcp/`: the tools make no LLM calls, so they spend no quota. Each search still embeds the query on the CPU, so a busy public deploy may want a limit here too.
+- No authentication on `/mcp/`: the tools make no LLM calls, so they spend no quota. Each search embeds the query on the CPU, so queries are at most 1,000 characters, and the deploy's nginx allows 30 requests a minute per address (burst 20) and its Compose file caps the app at 4 CPUs.

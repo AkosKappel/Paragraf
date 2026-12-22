@@ -4,6 +4,7 @@ The calling agent is itself a language model, so `search_law` returns the vector
 without the LLM reranker: no API key, no quota, and the agent judges relevance itself."""
 
 import re
+from typing import Annotated
 
 from fastmcp import FastMCP
 from fastmcp.exceptions import ToolError
@@ -17,6 +18,8 @@ from paragraf.slovlex import version_url
 
 # Long § run to pages; search results carry a preview and get_provision the full text.
 PREVIEW_CHARS = 1500
+# As for questions to the API: embedding time grows with the length.
+MAX_QUERY_CHARS = 1000
 NAMES = law_names()
 
 mcp = FastMCP(
@@ -73,7 +76,9 @@ def list_laws() -> list[Law]:
 
 
 @mcp.tool
-def search_law(query: str, k: int = 8) -> list[Provision]:
+def search_law(
+    query: Annotated[str, Field(max_length=MAX_QUERY_CHARS)], k: int = 8
+) -> list[Provision]:
     """Provisions closest in meaning to the query, best first. Long ones are cut to a
     preview: read them in full with get_provision."""
     if not 1 <= k <= 20:

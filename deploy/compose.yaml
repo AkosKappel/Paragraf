@@ -19,6 +19,8 @@ services:
         limits:
           # The int8 bge-m3 model takes most of it: 1.2 GB of anonymous memory after a question.
           memory: 2G
+          # Half the server: one embedding uses 4 threads, and several at once would take the rest.
+          cpus: "4"
     environment:
       DATABASE_URL: postgresql://paragraf:${DB_PASSWORD:?set DB_PASSWORD in .env}@db:5432/paragraf
       GOOGLE_API_KEY: ${GOOGLE_API_KEY:?set GOOGLE_API_KEY in .env}

@@ -64,4 +64,4 @@ Behind a reverse proxy the client address comes from `X-Forwarded-For`; uvicorn 
 - The counts live in memory: they reset on restart and do not add up across several containers. One container is the plan; a shared store is the upgrade.
 - The answer arrives in one piece after 5 to 20 seconds, not streamed.
 - The API's error messages are English. The Slovak page shows its own message per status code, which drops details such as the minutes until the rate limit resets.
-- The MCP tools at `/mcp/` are not rate-limited: they make no LLM calls.
+- The MCP tools at `/mcp/` do not count against these limits: they make no LLM calls. nginx limits them instead ([MCP](mcp.md#limits)).
