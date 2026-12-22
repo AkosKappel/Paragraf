@@ -1,4 +1,5 @@
-from pydantic_ai.exceptions import ModelAPIError
+import pytest
+from pydantic_ai.exceptions import ContentFilterError, ModelAPIError
 
 from paragraf.rewrite import Query, rewrite_or_none
 
@@ -11,8 +12,11 @@ def test_rewrite_returns_the_query_text():
     assert rewrite_or_none("I found a wallet.", model) == "nález veci"
 
 
-def test_failed_rewrite_searches_with_the_question_only():
+@pytest.mark.parametrize(
+    "error", [ModelAPIError("test-model", "503 busy"), ContentFilterError("blocked")]
+)
+def test_failed_rewrite_searches_with_the_question_only(error):
     def failing(prompt, output_type, instructions):
-        raise ModelAPIError("test-model", "503 busy")
+        raise error
 
     assert rewrite_or_none("I found a wallet.", failing) is None

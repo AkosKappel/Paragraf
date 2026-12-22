@@ -1,6 +1,7 @@
 from datetime import date
 
-from pydantic_ai.exceptions import ModelAPIError
+import pytest
+from pydantic_ai.exceptions import ContentFilterError, ModelAPIError
 
 from paragraf.db import Chunk, Hit
 from paragraf.rerank import reorder, rerank_or_keep
@@ -21,8 +22,11 @@ def test_unknown_and_repeated_numbers_are_ignored():
     assert anchors(reorder([], HITS)) == ["a", "b", "c", "d"]
 
 
-def test_failed_rerank_keeps_the_vector_order():
+@pytest.mark.parametrize(
+    "error", [ModelAPIError("test-model", "503 busy"), ContentFilterError("blocked")]
+)
+def test_failed_rerank_keeps_the_vector_order(error):
     def failing(prompt, output_type, instructions):
-        raise ModelAPIError("test-model", "503 busy")
+        raise error
 
     assert rerank_or_keep("?", HITS, {"40/1964": "Občiansky zákonník"}, failing) == HITS

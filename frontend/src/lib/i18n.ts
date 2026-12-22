@@ -108,6 +108,7 @@ const sk: Strings = {
 	// The API's messages are English, so Slovak has its own per status code.
 	errors: {
 		0: 'Paragraf je nedostupný. Skontrolujte pripojenie a opýtajte sa znova.',
+		400: 'Jazykový model na túto otázku odmietol odpovedať. Skúste ju položiť inak.',
 		403: 'Overenie, že nie ste robot, zlyhalo. Obnovte stránku a skúste to znova.',
 		422: 'Napíšte otázku s dĺžkou 3 až 1 000 znakov.',
 		429: 'Príliš veľa otázok. Skúste to znova neskôr.',

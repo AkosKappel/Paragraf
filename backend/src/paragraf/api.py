@@ -12,7 +12,7 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from fastmcp.utilities.lifespan import combine_lifespans
 from pydantic import BaseModel, Field
-from pydantic_ai.exceptions import ModelAPIError
+from pydantic_ai.exceptions import AgentRunError, ContentFilterError
 
 from paragraf import db, guard, language, retrieval, tracing
 from paragraf.embed import embed
@@ -87,8 +87,17 @@ def database_down(request: Request, error: psycopg.OperationalError) -> JSONResp
     return JSONResponse({"detail": "The database is unavailable."}, status_code=503)
 
 
-@app.exception_handler(ModelAPIError)
-def model_down(request: Request, error: ModelAPIError) -> JSONResponse:
+@app.exception_handler(ContentFilterError)
+def question_blocked(request: Request, error: ContentFilterError) -> JSONResponse:
+    return JSONResponse(
+        {"detail": "The language model declined this question. Try wording it differently."},
+        status_code=400,
+    )
+
+
+# Every other failed run: the provider's errors, and output that never matched the schema.
+@app.exception_handler(AgentRunError)
+def model_down(request: Request, error: AgentRunError) -> JSONResponse:
     return JSONResponse(
         {"detail": "The language model is busy or out of quota. Try again later."},
         status_code=503,

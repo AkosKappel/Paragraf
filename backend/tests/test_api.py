@@ -2,7 +2,7 @@ from datetime import date
 
 import pytest
 from fastapi.testclient import TestClient
-from pydantic_ai.exceptions import ModelAPIError
+from pydantic_ai.exceptions import ContentFilterError, ModelAPIError, UnexpectedModelBehavior
 
 from paragraf import api, guard, pipeline
 from paragraf.answer import ModelAnswer
@@ -48,14 +48,25 @@ def test_ask_without_support_returns_no_answer(monkeypatch):
     assert body == {"answer": None, "citations": [], "language": "sk"}
 
 
-def test_model_failure_is_a_503(monkeypatch):
+@pytest.mark.parametrize(
+    ("error", "status"),
+    [
+        (ModelAPIError("test-model", "429 quota"), 503),
+        (UnexpectedModelBehavior("output never matched the schema"), 503),
+        (ContentFilterError("blocked"), 400),
+    ],
+)
+def test_model_failure_is_reported(monkeypatch, error, status):
     def failing(*args, **kwargs):
-        raise ModelAPIError("test-model", "429 quota")
+        raise error
 
     monkeypatch.setattr(pipeline, "retrieve", lambda *args: HITS)
     monkeypatch.setattr(pipeline, "complete", failing)
 
-    assert client.post("/ask", json={"question": "Aká je výpovedná doba?"}).status_code == 503
+    response = client.post("/ask", json={"question": "Aká je výpovedná doba?"})
+
+    assert response.status_code == status
+    assert "language model" in response.json()["detail"]
 
 
 def test_short_question_is_rejected():

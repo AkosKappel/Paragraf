@@ -3,7 +3,7 @@
 import logging
 
 from pydantic import BaseModel, Field
-from pydantic_ai.exceptions import ModelAPIError
+from pydantic_ai.exceptions import AgentRunError
 
 from paragraf.llm import Complete
 
@@ -36,6 +36,6 @@ def rewrite_or_none(question: str, complete: Complete) -> str | None:
     """For live requests: without the rewrite, the question's own search still runs."""
     try:
         return rewrite(question, complete)
-    except ModelAPIError as error:
+    except AgentRunError as error:
         log.warning("Rewriting failed, searching with the question only: %s", error)
         return None

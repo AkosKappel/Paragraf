@@ -3,7 +3,7 @@
 import logging
 
 from pydantic import BaseModel, Field
-from pydantic_ai.exceptions import ModelAPIError
+from pydantic_ai.exceptions import AgentRunError
 
 from paragraf.answer import format_sources
 from paragraf.db import Hit
@@ -51,6 +51,6 @@ def rerank_or_keep(
     Evals call `rerank` instead, so a failure there stays visible."""
     try:
         return rerank(question, hits, law_names, complete)
-    except ModelAPIError as error:
+    except AgentRunError as error:
         log.warning("Reranking failed, keeping the vector order: %s", error)
         return hits

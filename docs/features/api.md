@@ -16,8 +16,8 @@
 - `pipeline.py` holds the query path shared by the CLI and the API: embed, retrieve, link to Slov-Lex.
 - Endpoints are sync functions, so FastAPI runs each in a worker thread while the embedding, the database and the LLM block.
 - The embedding model loads at startup. The first start of a container downloads it into `PARAGRAF_MODEL_DIR` ([0010](../decisions/0010-model-downloaded-into-a-volume.md)).
-- If the reranker's LLM call fails, the request keeps the vector order instead of failing ([search](search.md#rerank-default)).
-- If the answer's LLM call fails, or the database is down, the API returns 503 with a short message.
+- If the rewrite or the reranker's LLM call fails or is blocked, the request goes on without it: the reranker keeps the vector order instead of failing ([search](search.md#rerank-default)).
+- If the answer's LLM call fails, or the database is down, the API returns 503 with a short message. A question the model's safety filter blocks is a 400 that suggests other words.
 - Questions must be 3 to 1,000 characters; anything else is a 422.
 - `/ask` and `/search` call the LLM, so they are rate-limited and can require Turnstile ([web page](web.md#protecting-the-free-quota)).
 - A model that answers 503 "high demand" is retried after 2 and 5 seconds before the request fails.
