@@ -18,7 +18,8 @@
 		| { kind: 'loading' }
 		| { kind: 'answer'; data: AskResponse }
 		| { kind: 'error'; status: number; detail?: string }
-		| { kind: 'wait-for-check' };
+		| { kind: 'wait-for-check' }
+		| { kind: 'check-blocked' };
 
 	let { data } = $props();
 	const lang = $derived(data.lang);
@@ -40,6 +41,8 @@
 	let resultSection: HTMLElement;
 	let turnstileBox: HTMLDivElement;
 	let turnstileWidget: string | null = null;
+	/** Whether questions need the bot check's token; unknown until the settings are here. */
+	let check: 'unknown' | 'off' | 'on' | 'blocked' = 'unknown';
 	let flashTimer: ReturnType<typeof setTimeout> | undefined;
 
 	const sideBySide = $derived(
@@ -57,6 +60,7 @@
 		if (next.kind === 'loading') announce(s.loading);
 		else if (next.kind === 'error') announce(errorMessage(s, lang, next.status, next.detail));
 		else if (next.kind === 'wait-for-check') announce(s.waitForCheck);
+		else if (next.kind === 'check-blocked') announce(s.checkBlocked);
 		else if (next.data.answer === null) announce(s.notFound);
 	}
 
@@ -72,17 +76,17 @@
 		event.preventDefault();
 		if (busy) return;
 		const text = question.trim();
-		invalid = text.length < 3;
+		invalid = text.length < 3 || text.length > 1000;
 		if (invalid) {
 			textarea.focus();
 			return;
 		}
 
 		let token: string | undefined;
-		if (turnstileWidget !== null) {
-			token = window.turnstile?.getResponse(turnstileWidget);
+		if (check !== 'off') {
+			token = turnstileWidget ? window.turnstile?.getResponse(turnstileWidget) : undefined;
 			if (!token) {
-				show({ kind: 'wait-for-check' });
+				show({ kind: check === 'blocked' ? 'check-blocked' : 'wait-for-check' });
 				return;
 			}
 		}
@@ -132,6 +136,10 @@
 					}
 				}) ?? null;
 		};
+		script.onerror = () => {
+			check = 'blocked';
+			if (askWhenReady) show({ kind: 'check-blocked' });
+		};
 		document.head.append(script);
 	}
 
@@ -168,6 +176,7 @@
 			getJSON<Law[]>('/laws', [])
 		]).then(([config, lawList]) => {
 			laws = lawList;
+			check = config.turnstile_site_key ? 'on' : 'off';
 			if (config.turnstile_site_key) loadTurnstile(config.turnstile_site_key, Boolean(shared));
 			else if (shared) form.requestSubmit();
 		});
@@ -223,7 +232,9 @@
 					</button>
 				</div>
 			</div>
-			<p id="question-error" class="field-error" hidden={!invalid}>{invalid ? s.tooShort : ''}</p>
+			<p id="question-error" class="field-error" hidden={!invalid}>
+				{invalid ? s.errors[422] : ''}
+			</p>
 			<div bind:this={turnstileBox} id="turnstile"></div>
 			<div class="examples">
 				<span>{s.examples}</span>
@@ -257,6 +268,8 @@
 			<Notice icon="alert" error message={errorMessage(s, lang, view.status, view.detail)} />
 		{:else if view?.kind === 'wait-for-check'}
 			<Notice icon="info" message={s.waitForCheck} />
+		{:else if view?.kind === 'check-blocked'}
+			<Notice icon="alert" error message={s.checkBlocked} />
 		{:else if view?.kind === 'answer' && view.data.answer === null}
 			<Notice icon="help" message={s.notFound}>
 				{#if laws.length}

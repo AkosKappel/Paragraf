@@ -23,8 +23,9 @@ const en = {
 		['sk', 'Koľko dní dovolenky mi patrí?'],
 		['en', 'Can I return something I bought online?']
 	] as [Lang, string][],
-	tooShort: 'Write a question of at least 3 characters.',
 	waitForCheck: 'Wait for the check below the question to finish, then ask again.',
+	checkBlocked:
+		'The bot check could not load. Allow challenges.cloudflare.com in your ad or script blocker, then reload the page.',
 	loading: 'Reading the laws.',
 	loadingDetail: 'An answer takes 5 to 20 seconds.',
 	notFound: 'The laws Paragraf knows do not answer this question.',
@@ -42,7 +43,11 @@ const en = {
 	copied: 'Link copied.',
 	errors: {
 		0: 'Paragraf could not be reached. Check your connection and ask again.',
-		422: 'Write a question of 3 to 1,000 characters.'
+		// For answers without a message of their own, such as nginx's.
+		403: 'The bot check failed. Reload the page and try again.',
+		422: 'Write a question of 3 to 1,000 characters.',
+		429: 'Too many questions. Try again in a few minutes.',
+		503: 'Paragraf is busy or being updated. Try again later.'
 	} as Record<number, string>,
 	serverError: (status: number) => `The server answered ${status}.`,
 	version: (date: string) => `version of ${date}`,
@@ -88,8 +93,9 @@ const sk: Strings = {
 		['sk', 'Koľko dní dovolenky mi patrí?'],
 		['sk', 'Môžem vrátiť tovar kúpený cez internet?']
 	],
-	tooShort: 'Napíšte otázku s aspoň 3 znakmi.',
 	waitForCheck: 'Počkajte, kým sa dokončí overenie pod otázkou, a opýtajte sa znova.',
+	checkBlocked:
+		'Overenie, že nie ste robot, sa nenačítalo. Povoľte challenges.cloudflare.com v blokovaní reklám alebo skriptov a obnovte stránku.',
 	loading: 'Čítam zákony.',
 	loadingDetail: 'Odpoveď trvá 5 až 20 sekúnd.',
 	notFound: 'Zákony, ktoré Paragraf pozná, na túto otázku neodpovedajú.',
@@ -148,5 +154,6 @@ export function preferredLanguage(saved: string | null, browser: readonly string
 /** An error to show: the API's own message in English, a fixed one per status otherwise. */
 export function errorMessage(s: Strings, lang: Lang, status: number, detail?: string): string {
 	if (lang === 'en' && detail) return detail;
-	return s.errors[status] ?? s.serverError(status);
+	// 502 and 504 come from the proxy: the app is down or took too long.
+	return s.errors[status === 502 || status === 504 ? 503 : status] ?? s.serverError(status);
 }

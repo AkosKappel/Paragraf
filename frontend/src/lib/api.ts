@@ -47,9 +47,14 @@ export async function ask(question: string, turnstileToken?: string): Promise<As
 			body: JSON.stringify({ question })
 		});
 		const body = await response.json().catch(() => ({}));
+		// FastAPI describes refused input as a list, which is not for people.
 		return response.ok
 			? { ok: true, data: body as AskResponse }
-			: { ok: false, status: response.status, detail: body.detail };
+			: {
+					ok: false,
+					status: response.status,
+					detail: typeof body.detail === 'string' ? body.detail : undefined
+				};
 	} catch {
 		return { ok: false, status: 0 };
 	}

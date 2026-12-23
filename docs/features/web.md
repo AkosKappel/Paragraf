@@ -7,7 +7,7 @@ The API serves the web page: ask a question in Slovak or English, read the answe
 - The answer's `[n]` markers become links. Pointing at one, or focusing it with the keyboard, swipes a highlighter over the cited §; clicking scrolls to it.
 - Each cited provision shows its full text, split into odseky, with a link to the official version on Slov-Lex. A long § is cut to a preview with a "Show the whole §" button.
 - When the laws do not cover a question, the page says so and lists the six laws it knows.
-- Errors say what happened: a busy model, a rate limit, a failed bot check, no connection.
+- Errors say what happened: a busy model, a rate limit, a failed bot check, a bot check that a blocker kept from loading, no connection. An unknown address gets a short page in both languages (`frontend/static/404.html`).
 - The footer says it is not legal advice and lists each law with its pinned version.
 - English at `/`, Slovak at `/sk/`, each prerendered with its own `<html lang>`, title and description. A visitor to `/` who chose Slovak before (local storage), or whose browser prefers Slovak or Czech, goes to `/sk/`; an explicit `/sk/` address is never redirected. The switch in the header changes the language without losing a shown answer. Statute text, law names and the answer carry their own `lang` (the API returns the answer's language), so screen readers pronounce them right.
 - The address carries the question (`?q=`): a shared link asks it on load, once the bot check (if on) has a token. "Copy link" puts it on the clipboard.
@@ -39,7 +39,7 @@ Checked at 1360 px and 390 px wide, light and dark.
 ## Accessibility and search
 
 - Status messages (loading, not found, errors) are read out through one `role="status"` element; a finished answer moves the focus to its heading instead of reading the whole result.
-- While a question runs, the buttons are `aria-disabled` rather than disabled, so the keyboard focus stays put. A too-short question gets an inline message tied to the field.
+- While a question runs, the buttons are `aria-disabled` rather than disabled, so the keyboard focus stays put. A too-short or too-long question gets an inline message tied to the field.
 - "Show the whole §" is a toggle with `aria-expanded`. Links to Slov-Lex say they open a new tab. In forced-colors mode the lit provision gets an outline, since backgrounds are dropped there.
 - Search engines get a description, canonical address, `hreflang` alternates for both languages, Open Graph and Twitter cards (`og.png`, 1200 by 630), JSON-LD for a `WebApplication`, `robots.txt` and `sitemap.xml`. These name `https://paragraf.akoskappel.dev/`; change them together if the address changes. `robots.txt` keeps crawlers (and Google's page renderer) off `/ask`, `/search` and `/mcp/`, so indexing spends no LLM quota.
 
@@ -55,17 +55,17 @@ Every question spends free-tier LLM requests, so `/ask` and `/search` (the endpo
 
 The free tier allows 500 requests per model per day, and each question takes two (rewrite and answer): 200 questions use 400, which leaves some room for evals. Rewriting falls back to a second model with its own quota; answering does not.
 
-A refused request gets 429 (limit) or 403 (bot check) with a message the page shows. With Turnstile on, the page loads the widget, sends its single-use token in the `X-Turnstile-Token` header and resets it after each question.
+A refused request gets 429 (limit) or 403 (bot check) with a message the page shows. With Turnstile on, the page loads the widget, sends its single-use token in the `X-Turnstile-Token` header and resets it after each question. Until the token is there, asking shows a notice instead of sending a request that would be refused.
 
 Behind a reverse proxy the client address comes from `X-Forwarded-For`; uvicorn trusts it only from the addresses in `FORWARDED_ALLOW_IPS`, which the deploy sets to the proxy's.
 
 ## Security headers
 
-The build writes a Content-Security-Policy into each page (`csp` in `frontend/vite.config.ts`): scripts only from the page itself, by hash when inline, and from Turnstile. The deploy's nginx adds what a page cannot say about itself: no framing, `nosniff`, HSTS and a referrer policy.
+The build writes a Content-Security-Policy into each page (`csp` in `frontend/vite.config.ts`): scripts only from the page itself, by hash when inline, and from Turnstile. The deploy's nginx adds what a page cannot say about itself: no framing, `nosniff`, HSTS and a referrer policy. It also lets browsers keep the hashed files under `/_app/immutable/` for a year.
 
 ## Limits
 
 - The counts live in memory: they reset on restart and do not add up across several containers. One container is the plan; a shared store is the upgrade.
 - The answer arrives in one piece after 5 to 20 seconds, not streamed.
-- The API's error messages are English. The Slovak page shows its own message per status code, which drops details such as the minutes until the rate limit resets.
+- The API's error messages are English. The Slovak page shows its own message per status code (as the English one does for an answer without a message, such as nginx's), which drops details such as the minutes until the rate limit resets.
 - The MCP tools at `/mcp/` do not count against these limits: they make no LLM calls. nginx limits them instead ([MCP](mcp.md#limits)).

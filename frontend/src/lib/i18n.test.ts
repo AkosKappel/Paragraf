@@ -19,6 +19,14 @@ describe('errorMessage', () => {
 		expect(errorMessage(strings.sk, 'sk', 429, 'Try again in 5 min.')).toBe(strings.sk.errors[429]);
 		expect(errorMessage(strings.sk, 'sk', 500)).toBe('Server odpovedal kódom 500.');
 	});
+
+	it('explains answers that carry no message, in both languages', () => {
+		for (const [lang, s] of Object.entries(strings)) {
+			for (const status of [403, 422, 429, 502, 503, 504]) {
+				expect(errorMessage(s, lang as 'en' | 'sk', status)).not.toBe(s.serverError(status));
+			}
+		}
+	});
 });
 
 describe('Slovak source count', () => {
