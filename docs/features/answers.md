@@ -14,7 +14,7 @@ The model is `google:gemini-3.5-flash-lite` by default ([0008](../decisions/0008
 
 ## Answer language
 
-The answer comes in the language of the question. `language.detect` tells English from Slovak by counting short function words (`the`, `is`, `how` against `je`, `sa`, `koľko`), with Slovak letters deciding a tie, and the prompt ends with `Write the answer in English.` or `... in Slovak.` ([0011](../decisions/0011-answer-language-named-in-the-prompt.md)). It detects all 82 eval questions correctly. Any other language is treated as one of the two.
+The answer comes in the language of the question. `language.detect` tells English from Slovak by counting short function words (`the`, `is`, `how` against `je`, `sa`, `koľko`), with Slovak letters deciding a tie. Common Slovak words also count without their accents. The prompt then ends with `Write the answer in English.` or `... in Slovak.` ([0011](../decisions/0011-answer-language-named-in-the-prompt.md)). It detects all 82 eval questions correctly. Any other language is treated as one of the two.
 
 ## Limits
 

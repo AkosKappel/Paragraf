@@ -9,6 +9,9 @@ def test_detect():
     # Short questions with no function words fall back to Slovak letters.
     assert detect("Výpovedná doba?") == "sk"
     assert detect("Notice period?") == "en"
+    # Slovak is often typed without its accents.
+    assert detect("Mozem vratit tovar kupeny cez internet?") == "sk"
+    assert detect("Kolko dni dovolenky mam?") == "sk"
 
 
 def test_eval_questions_are_detected():

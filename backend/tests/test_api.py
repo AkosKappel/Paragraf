@@ -1,5 +1,6 @@
 from datetime import date
 
+import psycopg
 import pytest
 from fastapi.testclient import TestClient
 from pydantic_ai.exceptions import ContentFilterError, ModelAPIError, UnexpectedModelBehavior
@@ -73,6 +74,18 @@ def test_invalid_questions_are_rejected_and_not_counted():
     assert client.post("/ask", json={"question": "?"}).status_code == 422
     assert client.get("/search", params={"q": "?"}).status_code == 422
     assert guard.limiter.today == 0
+
+
+def test_text_the_database_refuses_is_a_422(monkeypatch):
+    def refused(*args):
+        raise psycopg.DataError("PostgreSQL text fields cannot contain NUL (0x00) bytes")
+
+    monkeypatch.setattr(api, "retrieve", refused)
+
+    response = client.get("/search", params={"q": "a\0bc", "strategy": "hybrid"})
+
+    assert response.status_code == 422
+    assert "characters" in response.json()["detail"]
 
 
 def test_rate_limit_is_a_429(monkeypatch):

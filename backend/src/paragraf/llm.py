@@ -19,6 +19,8 @@ DEFAULT_MODEL = "google:gemini-3.5-flash-lite"
 DEFAULT_FALLBACK = "google:gemini-3.1-flash-lite"
 # Free tiers answer 503 "high demand" in short spikes; a person waits a few seconds more.
 BUSY_WAITS = (2, 5)
+# Answers take 5 to 20 seconds. The library would wait 10 minutes, long after nginx gave up (120 s).
+TIMEOUT = 30
 
 
 @dataclass(frozen=True)
@@ -75,7 +77,7 @@ def complete[T: BaseModel](
 def _run[T](agent: Agent[None, T], prompt: str, on_usage: Callable[[Usage], None] | None) -> T:
     start = time.perf_counter()
     try:
-        result = agent.run_sync(prompt)
+        result = agent.run_sync(prompt, model_settings={"timeout": TIMEOUT})
     except FallbackExceptionGroup as group:
         # Callers handle one ModelAPIError; the last model's error says why nothing answered.
         raise group.exceptions[-1] from group

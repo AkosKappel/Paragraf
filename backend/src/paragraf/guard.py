@@ -7,7 +7,7 @@ import threading
 import time
 import urllib.parse
 import urllib.request
-from collections import defaultdict, deque
+from collections import deque
 
 TURNSTILE_VERIFY = "https://challenges.cloudflare.com/turnstile/v0/siteverify"
 
@@ -18,7 +18,7 @@ class RateLimiter:
 
     def __init__(self, per_client: int, window: float, per_day: int, clock=time.time):
         self.per_client, self.window, self.per_day, self.clock = per_client, window, per_day, clock
-        self.calls: dict[str, deque[float]] = defaultdict(deque)
+        self.calls: dict[str, deque[float]] = {}
         self.day, self.today = -1, 0
         self.lock = threading.Lock()  # sync endpoints run in worker threads
 
@@ -28,15 +28,19 @@ class RateLimiter:
         with self.lock:
             if (day := int(now // 86400)) != self.day:
                 self.day, self.today = day, 0
+                # Clients with nothing left in their window, so the map does not grow for ever.
+                for idle in [c for c, t in self.calls.items() if t[-1] <= now - self.window]:
+                    del self.calls[idle]
             if self.today >= self.per_day:
                 return "The demo has used up today's questions. Try again tomorrow."
-            calls = self.calls[client]
+            calls = self.calls.get(client, deque())
             while calls and calls[0] <= now - self.window:
                 calls.popleft()
             if len(calls) >= self.per_client:
                 minutes = max(1, round((calls[0] + self.window - now) / 60))
                 return f"Too many questions from your address. Try again in {minutes} min."
             calls.append(now)
+            self.calls[client] = calls
             self.today += 1
             return None
 
@@ -63,5 +67,5 @@ def turnstile_passed(token: str | None, client: str) -> bool:
     try:
         with urllib.request.urlopen(TURNSTILE_VERIFY, data.encode(), timeout=10) as response:
             return bool(json.load(response).get("success"))
-    except OSError:
+    except OSError, ValueError:  # unreachable, or an answer that is not JSON
         return False

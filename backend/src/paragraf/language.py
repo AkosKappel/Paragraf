@@ -13,6 +13,9 @@ ENGLISH = frozenset(
 SLOVAK = frozenset(
     {"je", "sú", "sa", "na", "do", "alebo", "pre", "môže", "musí", "nie", "ako", "zo", "za"}
     | {"ak", "od", "pri", "podľa", "aj", "ktorý", "čo", "kedy", "koľko", "mám", "som", "mi"}
+    # Typed without accents, as many do on a phone.
+    | {"su", "moze", "mozem", "musi", "podla", "ktory", "co", "kolko", "mam", "ked", "aka", "aky"}
+    | {"ake", "kde", "kto", "ma", "mna", "byt", "bez", "pocas", "dostat", "dlho", "keď", "môžem"}
 )
 SLOVAK_LETTERS = re.compile(r"[áäčďéíľĺňóôŕšťúýž]")
 

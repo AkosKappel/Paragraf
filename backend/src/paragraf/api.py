@@ -87,6 +87,14 @@ def database_down(request: Request, error: psycopg.OperationalError) -> JSONResp
     return JSONResponse({"detail": "The database is unavailable."}, status_code=503)
 
 
+# Text Postgres cannot take, such as a NUL character in a hybrid search.
+@app.exception_handler(psycopg.DataError)
+def unsearchable(request: Request, error: psycopg.DataError) -> JSONResponse:
+    return JSONResponse(
+        {"detail": "The question has characters that cannot be searched."}, status_code=422
+    )
+
+
 @app.exception_handler(ContentFilterError)
 def question_blocked(request: Request, error: ContentFilterError) -> JSONResponse:
     return JSONResponse(
