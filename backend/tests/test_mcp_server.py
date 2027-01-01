@@ -80,3 +80,12 @@ def test_search_refuses_long_queries(monkeypatch):
 
     with pytest.raises(ToolError, match="1000 characters"):
         call("search_law", query="x" * 1001)
+
+
+@pytest.mark.parametrize("argument", ["law", "section"])
+def test_get_provision_refuses_long_references(monkeypatch, argument):
+    monkeypatch.setattr(mcp_server.db, "connect", lambda: pytest.fail("looked it up anyway"))
+
+    arguments = {"law": "311/2001", "section": "52"} | {argument: " " * 21 + "x"}
+    with pytest.raises(ToolError, match="20 characters"):
+        call("get_provision", **arguments)

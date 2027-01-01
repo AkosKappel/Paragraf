@@ -20,6 +20,9 @@ from paragraf.slovlex import version_url
 PREVIEW_CHARS = 1500
 # As for questions to the API: embedding time grows with the length.
 MAX_QUERY_CHARS = 1000
+# "311/2001" and "§ 52a" are far shorter. Unbounded, a long run of spaces keeps the § pattern
+# below busy for seconds, and the whole server with it.
+MAX_REFERENCE_CHARS = 20
 NAMES = law_names()
 
 mcp = FastMCP(
@@ -90,7 +93,10 @@ def search_law(
 
 
 @mcp.tool
-def get_provision(law: str, section: str) -> Provision:
+def get_provision(
+    law: Annotated[str, Field(max_length=MAX_REFERENCE_CHARS)],
+    section: Annotated[str, Field(max_length=MAX_REFERENCE_CHARS)],
+) -> Provision:
     """The full text of one §. `law` is a number from list_laws, e.g. 311/2001; `section`
     is the § number, e.g. "52", "52a" or "§ 52"."""
     match = re.fullmatch(r"\s*§?\s*(\d+[a-z]*)\s*", section)

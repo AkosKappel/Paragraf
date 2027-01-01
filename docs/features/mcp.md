@@ -6,7 +6,7 @@ Paragraf serves its corpus as [Model Context Protocol](https://modelcontextproto
 | --- | --- |
 | `list_laws` | The laws in the corpus: number, name, pinned version and link |
 | `search_law(query, k=8)` | The `k` provisions (1 to 20) closest in meaning to the query. Text over 1,500 characters is cut, with `truncated: true` |
-| `get_provision(law, section)` | The full text of one §. `section` takes `52`, `52a` or `§ 52` |
+| `get_provision(law, section)` | The full text of one §. `section` takes `52`, `52a` or `§ 52`; both are at most 20 characters |
 
 Every provision carries the law, its name, the § label, the heading and a link to the official text. A wrong § or law comes back as a tool error that says what to use instead.
 
