@@ -217,7 +217,7 @@
 					maxlength="1000"
 					required
 					aria-invalid={invalid}
-					aria-describedby="question-error question-hint"
+					aria-describedby="question-error question-hint question-privacy"
 					placeholder={s.placeholder}
 					onkeydown={onKeydown}
 					oninput={() => {
@@ -235,6 +235,7 @@
 			<p id="question-error" class="field-error" hidden={!invalid}>
 				{invalid ? s.errors[422] : ''}
 			</p>
+			<p id="question-privacy" class="privacy">{s.privacy}</p>
 			<div bind:this={turnstileBox} id="turnstile"></div>
 			<div class="examples">
 				<span>{s.examples}</span>

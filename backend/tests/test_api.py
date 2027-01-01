@@ -1,3 +1,4 @@
+import logging
 from datetime import date
 
 import psycopg
@@ -86,6 +87,15 @@ def test_text_the_database_refuses_is_a_422(monkeypatch):
 
     assert response.status_code == 422
     assert "characters" in response.json()["detail"]
+
+
+def test_questions_stay_out_of_the_access_log(caplog):
+    log = logging.getLogger("uvicorn.access")
+    with caplog.at_level(logging.INFO, logger="uvicorn.access"):
+        # As uvicorn logs a request.
+        arguments = ("192.0.2.1:5", "GET", "/search?q=rozvod&k=8", "1.1", 200)
+        log.info('%s - "%s %s HTTP/%s" %d', *arguments)
+    assert caplog.messages == ['192.0.2.1:5 - "GET /search HTTP/1.1" 200']
 
 
 def test_rate_limit_is_a_429(monkeypatch):

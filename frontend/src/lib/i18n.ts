@@ -15,6 +15,8 @@ const en = {
 	label: 'Your question, in Slovak or English',
 	placeholder: 'Ako dlho môže trvať skúšobná doba?',
 	hint: 'Enter asks, Shift+Enter starts a new line.',
+	privacy:
+		'Your question is sent to Google Gemini, which writes the answer. Leave out personal details.',
 	ask: 'Ask',
 	asking: 'Asking',
 	examples: 'Or try:',
@@ -85,6 +87,8 @@ const sk: Strings = {
 	label: 'Vaša otázka, po slovensky alebo po anglicky',
 	placeholder: 'Aká je výpovedná doba, keď dám výpoveď?',
 	hint: 'Enter otázku odošle, Shift+Enter začne nový riadok.',
+	privacy:
+		'Vaša otázka sa odosiela službe Google Gemini, ktorá napíše odpoveď. Neuvádzajte v nej osobné údaje.',
 	ask: 'Opýtať sa',
 	asking: 'Pýtam sa',
 	examples: 'Alebo skúste:',

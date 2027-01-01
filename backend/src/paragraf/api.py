@@ -1,6 +1,7 @@
 """HTTP API and web page: `uvicorn paragraf.api:app`. Endpoints are sync, so FastAPI runs
 each in a worker thread while the embedding, the database and the LLM block."""
 
+import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -23,6 +24,17 @@ from paragraf.slovlex import version_url
 
 NAMES = law_names()
 tracing.setup()
+
+
+def without_query(record: logging.LogRecord) -> bool:
+    """Keeps questions (/search?q=...) out of uvicorn's access log, which prints the address."""
+    match record.args:
+        case (client, method, str(path), *rest):
+            record.args = (client, method, path.partition("?")[0], *rest)
+    return True
+
+
+logging.getLogger("uvicorn.access").addFilter(without_query)
 
 
 @asynccontextmanager

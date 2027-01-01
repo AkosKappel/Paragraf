@@ -346,6 +346,12 @@ textarea::placeholder {
 	font-size: 0.8125rem;
 }
 
+.privacy {
+	margin: 0.6rem 0 0;
+	color: var(--muted);
+	font-size: 0.8125rem;
+}
+
 @media (pointer: coarse) {
 	.hint {
 		visibility: hidden;

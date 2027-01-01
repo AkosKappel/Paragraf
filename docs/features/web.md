@@ -10,7 +10,8 @@ The API serves the web page: ask a question in Slovak or English, read the answe
 - Errors say what happened: a busy model, a rate limit, a failed bot check, a bot check that a blocker kept from loading, no connection. An unknown address gets a short page in both languages (`frontend/static/404.html`).
 - The footer says it is not legal advice and lists each law with its pinned version.
 - English at `/`, Slovak at `/sk/`, each prerendered with its own `<html lang>`, title and description. A visitor to `/` who chose Slovak before (local storage), or whose browser prefers Slovak or Czech, goes to `/sk/`; an explicit `/sk/` address is never redirected. The switch in the header changes the language without losing a shown answer. Statute text, law names and the answer carry their own `lang` (the API returns the answer's language), so screen readers pronounce them right.
-- The address carries the question (`?q=`): a shared link asks it on load, once the bot check (if on) has a token. "Copy link" puts it on the clipboard.
+- The address carries the question (`?q=`): a shared link asks it on load, once the bot check (if on) has a token. "Copy link" puts it on the clipboard. The server logs leave the question out: nginx logs `?q=-` and the app no query string at all, and the referrer policy keeps the address out of the page's own requests.
+- A note under the question box says that questions go to Google Gemini and asks to leave out personal details.
 
 Design: an editorial reference page in a Swiss, minimal style. Cool grey paper with a faint blue wash at the top, ink blue-black, one citation blue and a highlighter yellow, with a dark palette for dark system settings. Literata for answers and statute text, Instrument Sans for the interface, both self-hosted (`frontend/static/fonts/`, Latin and Latin Extended subsets as variable woff2), and thin line icons drawn inline as SVG.
 
@@ -65,6 +66,7 @@ The build writes a Content-Security-Policy into each page (`csp` in `frontend/vi
 
 ## Limits
 
+- nginx's error log prints the full address of a request that fails at the proxy (the app is down, for example), a shared question included; nginx cannot change that format.
 - The counts live in memory: they reset on restart and do not add up across several containers. One container is the plan; a shared store is the upgrade.
 - The answer arrives in one piece after 5 to 20 seconds, not streamed.
 - The API's error messages are English. The Slovak page shows its own message per status code (as the English one does for an answer without a message, such as nginx's), which drops details such as the minutes until the rate limit resets.
