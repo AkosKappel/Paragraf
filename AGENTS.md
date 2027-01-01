@@ -22,7 +22,8 @@ Two projects: `backend/` (Python, uv only, `uv.lock`) and `frontend/` (SvelteKit
 | Command | What it does |
 | --- | --- |
 | `docker compose up -d` (in `backend/`) | PostgreSQL 18 with pgvector on `127.0.0.1:5438` |
-| `uv run paragraf ingest [108/2024 ...]` | Downloads the laws in `corpus.toml` (cached in `data/`), embeds them and replaces their rows. All laws take about 90 minutes; name only the ones that changed |
+| `uv run paragraf ingest [108/2024 ...]` | Downloads the laws in `corpus.toml` (cached in `data/`), embeds the provisions whose text changed and replaces the rows. An empty database takes about 90 minutes. `--fresh` embeds everything again, needed after changing the embedding model or its settings |
+| `uv run paragraf outdated` | Lists laws with a newer version in force than the pinned one; exits 1 if there are any. Runs weekly in `.github/workflows/laws.yml` |
 | `uv run --env-file .env paragraf search "..." [--retrieval vector\|rewrite\|hybrid]` | Prints the top provisions. The default `rerank` calls the LLM; `--retrieval vector` needs no key |
 | `uv run --env-file .env paragraf ask "..."` | Answer with citations |
 | `uv run paragraf eval --label <name> [--answers [--judge]] [--cache DIR]` | Runs `evals/questions.jsonl`, writes `evals/results/<date>-<name>.md` with tokens and seconds per LLM call. `--answers` calls the LLM (needs `--env-file .env`); an empty `--cache` folder measures with fresh calls |

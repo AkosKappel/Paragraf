@@ -1,0 +1,23 @@
+name: Laws
+
+# Fails when a law has a newer version in force than corpus.toml pins, so GitHub sends an
+# e-mail. Updating stays manual: it needs an ingest and an eval run (docs/features/ingest.md).
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  outdated:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: uv run --locked paragraf outdated

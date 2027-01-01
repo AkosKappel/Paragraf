@@ -2,13 +2,14 @@
 
 import argparse
 import sys
+from datetime import date
 from pathlib import Path
 
 import psycopg
 from pydantic_ai.exceptions import ModelAPIError, UserError
 
 from paragraf import evaluate, retrieval, tracing
-from paragraf.ingest import ingest, law_names, load_corpus
+from paragraf.ingest import ingest, law_names, load_corpus, outdated
 from paragraf.pipeline import ANSWER_K, TOP_K, ask, retrieve, source_link
 
 
@@ -32,6 +33,12 @@ def run() -> None:
     commands = parser.add_subparsers(dest="command", required=True)
     ingest_cmd = commands.add_parser("ingest", help="download, embed and store the corpus")
     ingest_cmd.add_argument("laws", nargs="*", help="law numbers such as 108/2024 (default: all)")
+    ingest_cmd.add_argument(
+        "--fresh",
+        action="store_true",
+        help="embed every provision again, needed after changing the embedding model",
+    )
+    commands.add_parser("outdated", help="list laws with a newer version in force, exit 1 if any")
     search = commands.add_parser("search", help="show the provisions closest to a question")
     search.add_argument("question")
     search.add_argument("-k", type=int, default=TOP_K)
@@ -77,8 +84,14 @@ def run() -> None:
         unknown = set(args.laws) - {law.number for law in corpus}
         if unknown:
             parser.error(f"not in corpus.toml: {', '.join(sorted(unknown))}")
-        ingest([law for law in corpus if not args.laws or law.number in args.laws])
+        ingest([law for law in corpus if not args.laws or law.number in args.laws], args.fresh)
         return
+
+    if args.command == "outdated":
+        newer = outdated(load_corpus(), date.today())
+        for law, version in newer:
+            print(f"{law.number} {law.name}: pinned {law.version}, in force {version}")
+        sys.exit(1 if newer else 0)
 
     names = law_names()
     if args.command == "search":

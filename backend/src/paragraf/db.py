@@ -49,6 +49,15 @@ def replace_law(
         )
 
 
+def stored_embeddings(conn: psycopg.Connection, law: str) -> list[tuple[Chunk, np.ndarray]]:
+    rows = conn.execute(
+        "SELECT law, version, anchor, label, heading, text, embedding FROM chunks"
+        " WHERE law = %s AND embedding IS NOT NULL",
+        (law,),
+    ).fetchall()
+    return [(Chunk(*row[:6]), row[6]) for row in rows]
+
+
 def vector_search(conn: psycopg.Connection, embedding: np.ndarray, k: int) -> list[Hit]:
     """Nearest chunks by cosine similarity."""
     rows = conn.execute(

@@ -121,7 +121,7 @@ uv run pytest
 uv run ruff check && uv run ruff format --check
 ```
 
-`docker compose up -d` starts PostgreSQL 18 with pgvector on `localhost:5438`. `paragraf ingest` downloads the laws and embeds them on the CPU, which takes about 90 minutes for all six. `uv run paragraf eval --label <name> [--answers]` runs the question set.
+`docker compose up -d` starts PostgreSQL 18 with pgvector on `localhost:5438`. `paragraf ingest` downloads the laws and embeds them on the CPU, which takes about 90 minutes the first time; later runs embed only what changed. `uv run paragraf eval --label <name> [--answers]` runs the question set.
 
 The web page is a SvelteKit app, prerendered to static files that the API serves. From `frontend/`:
 

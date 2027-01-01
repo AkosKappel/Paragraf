@@ -2,12 +2,14 @@
 
 import re
 from dataclasses import dataclass
+from datetime import date
 
 from bs4 import BeautifulSoup, Tag
 
 BASE_URL = "https://static.slov-lex.sk/static/SK/ZZ"
 
 _PARAGRAF_ID = re.compile(r"paragraf-\d+[a-z]*")
+_VERSION_FILE = re.compile(r"\b(\d{8})\.html")
 _SPACE_BEFORE_PUNCT = re.compile(r"\s+([,.;:)])")
 
 
@@ -23,6 +25,18 @@ def version_url(law: str, version: str) -> str:
     """URL of one version of a law, e.g. ("185/2015", "2026-09-01")."""
     number, year = law.split("/")
     return f"{BASE_URL}/{year}/{number}/{version.replace('-', '')}.html"
+
+
+def index_url(law: str) -> str:
+    """URL of the page that lists every version of a law."""
+    number, year = law.split("/")
+    return f"{BASE_URL}/{year}/{number}/"
+
+
+def version_in_force(index_html: str, today: date) -> date:
+    """The newest version that has taken effect; the index also lists future ones."""
+    versions = {date.fromisoformat(v) for v in _VERSION_FILE.findall(index_html)}
+    return max(v for v in versions if v <= today)
 
 
 def parse_provisions(html: str) -> list[Provision]:
