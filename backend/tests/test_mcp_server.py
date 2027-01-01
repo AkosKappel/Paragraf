@@ -1,6 +1,7 @@
 import asyncio
 from datetime import date
 
+import psycopg
 import pytest
 from fastmcp import Client
 from fastmcp.exceptions import ToolError
@@ -60,6 +61,17 @@ def test_get_provision_rejects_bad_sections(monkeypatch):
         call("get_provision", law="311/2001", section="ods. 1")
     with pytest.raises(ToolError, match="No § 999"):
         call("get_provision", law="311/2001", section="999")
+
+
+def test_internal_errors_are_masked(monkeypatch):
+    def down():
+        raise psycopg.OperationalError('connection to "db" failed for user "paragraf"')
+
+    monkeypatch.setattr(mcp_server.db, "connect", down)
+
+    with pytest.raises(ToolError) as error:
+        call("get_provision", law="311/2001", section="52")
+    assert str(error.value) == "Error calling tool 'get_provision'"
 
 
 def test_search_previews_long_provisions(monkeypatch):

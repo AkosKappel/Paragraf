@@ -31,6 +31,9 @@ mcp = FastMCP(
         "Search and read Slovak laws (official text from Slov-Lex). Search in Slovak or English,"
         " read the full provisions you rely on, and cite them by law and § with their URL."
     ),
+    # A database error names the host and the user. ToolError and refused arguments still come
+    # through, since they tell the caller what to change.
+    mask_error_details=True,
 )
 
 
