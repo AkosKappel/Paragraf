@@ -176,4 +176,5 @@ The attempt: add the rewritten question to the answer prompt ("In legal terms: .
 - Expected provisions are whole §. A question answered by one odsek still counts the whole § as the hit.
 - One expected provision per question in most cases. Where a second § also answers a question (for example the 14-day withdrawal period in both § 19 and § 20 of the Consumer Protection Act), both are listed, but others may still be missing, which lowers precision unfairly.
 - The faithfulness judge is a small model. It catches wrong numbers, but it is strict about left-out exceptions and sometimes about wording, so read the rejected claims in the report, not only the score.
+- Since code adds a marker to answers without one (2027-01-01, [answers](answers.md)), the judge's prompt for those few answers changed: the next `--judge` run makes fresh calls for them.
 - Latency is measured per call in the eval, not per request in production; tracing covers production.

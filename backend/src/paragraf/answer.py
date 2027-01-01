@@ -1,5 +1,6 @@
 """Answer a question from retrieved provisions, citing them by number (docs/decisions/0005)."""
 
+import re
 from dataclasses import dataclass
 
 from pydantic import BaseModel, Field
@@ -15,6 +16,9 @@ You answer questions about Slovak law using only the numbered sources given with
 - If the sources do not answer the question, set supported to false and leave answer empty.
   Do not use knowledge from outside the sources.
 - Be brief: a few sentences, no legal advice beyond what the sources say."""
+
+
+MARKER = re.compile(r"\[(\d+(?:\s*,\s*\d+)*)\]")  # [2] or [2, 5]
 
 
 class ModelAnswer(BaseModel):
@@ -40,11 +44,17 @@ def format_sources(hits: list[Hit], law_names: dict[str, str]) -> str:
 
 
 def resolve(output: ModelAnswer, hits: list[Hit]) -> Answer:
-    """Keep only citations of sources the model was given; none left means not found."""
+    """Keep only citations of sources the model was given; none left means not found. The model
+    sometimes lists its sources but leaves the [n] markers out of the text. The answer then ends
+    with one marker for all of them, so that it always links to what it rests on."""
     cited = sorted({n for n in output.sources if 1 <= n <= len(hits)})
     if not output.supported or not output.answer.strip() or not cited:
         return Answer("", [])
-    return Answer(output.answer.strip(), [hits[n - 1] for n in cited])
+    text = output.answer.strip()
+    marked = {int(n) for marker in MARKER.findall(text) for n in marker.split(",")}
+    if marked.isdisjoint(cited):
+        text += f" [{', '.join(map(str, cited))}]"
+    return Answer(text, [hits[n - 1] for n in cited])
 
 
 def build_prompt(question: str, hits: list[Hit], law_names: dict[str, str]) -> str:

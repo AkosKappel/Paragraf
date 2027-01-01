@@ -1,5 +1,7 @@
 from datetime import date
 
+import pytest
+
 from paragraf.answer import ModelAnswer, resolve
 from paragraf.db import Chunk, Hit
 
@@ -18,6 +20,20 @@ def test_keeps_only_citations_of_given_sources():
 
     assert result.text == "Dva mesiace [2]."
     assert result.citations == [HITS[1]]
+
+
+@pytest.mark.parametrize(
+    ("answer", "sources", "text"),
+    [
+        ("Dva mesiace.", [2], "Dva mesiace. [2]"),
+        ("Dva mesiace.\n", [3, 1, 3], "Dva mesiace. [1, 3]"),
+        ("Dva mesiace [9].", [2], "Dva mesiace [9]. [2]"),  # 9 was not among the sources
+        ("Dva [1, 2] alebo tri.", [2, 3], "Dva [1, 2] alebo tri."),
+    ],
+)
+def test_an_answer_without_a_valid_marker_gets_one(answer, sources, text):
+    output = ModelAnswer(supported=True, answer=answer, sources=sources)
+    assert resolve(output, HITS).text == text
 
 
 def test_not_found_when_unsupported_or_nothing_valid_cited():

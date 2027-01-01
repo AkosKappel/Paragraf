@@ -16,6 +16,8 @@ Every claim must cite a provision that was actually retrieved. Models invent pla
 
 Sources in the prompt are numbered `[1]` to `[k]`. The structured output has `supported`, `answer` with inline `[n]` markers, and `sources` as a list of numbers. Code drops numbers outside 1 to k. If nothing is left, or `supported` is false, the reply is "not found".
 
+*2027-01-01:* the model sometimes fills `sources` but writes no marker (24 of 500 cached answers). Code then appends one marker with all of them, for example `[1, 5]`. A prompt change was not tried: the instructions already ask for a marker behind every claim, and a check in code always holds.
+
 ## Consequences
 
 - An answer can never cite a provision that was not retrieved, so faithfulness can be checked against exactly what the model saw.
