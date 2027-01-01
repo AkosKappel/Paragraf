@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Yes, you can use a published work or part of it in the form of a quotation without the author's consent especially for the purpose of a review or critique, provided that such use is in accordance with customs and its scope does not exceed what is justified by the purpose of the quotation [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 5789,
+    "output_tokens": 84,
+    "seconds": 1.97
+  }
+}

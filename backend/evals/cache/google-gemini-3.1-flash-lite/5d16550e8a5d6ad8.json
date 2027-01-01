@@ -1,0 +1,12 @@
+{
+  "output": {
+    "unsupported": [
+      "Zdroj [1] v ustanovení § 621 ods. 3 explicitne neuvádza lehotu 24 mesiacov, ale odkazuje na § 619 ods. 1 až 4. Zdroj [11] síce uvádza 24-mesačnú lehotu, ale v kontexte celkovej odpovede je tvrdenie, že práva možno uplatniť \"najneskôr do uplynutia 24 mesiacov od prevzatia veci\" podložené oboma zdrojmi ([1] a [11]), pričom zdroj [1] túto konkrétnu lehotu priamo neobsahuje."
+    ]
+  },
+  "usage": {
+    "input_tokens": 2049,
+    "output_tokens": 168,
+    "seconds": 1.42
+  }
+}

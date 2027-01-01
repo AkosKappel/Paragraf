@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Section 7 of the Copyright Act deals with the combination of works (§ 7 Spojenie diel) [6].",
+    "sources": [
+      6
+    ]
+  },
+  "usage": {
+    "input_tokens": 7134,
+    "output_tokens": 47,
+    "seconds": 1.72
+  }
+}

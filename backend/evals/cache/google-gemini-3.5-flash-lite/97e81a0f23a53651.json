@@ -1,0 +1,15 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Za prácu vo sviatok (ako je Veľkonočný pondelok) vám patrí dosiahnutá mzda a mzdové zvýhodnenie najmenej 100 % vášho priemerného zárobku, prípadne sa môžete so zamestnávateľom dohodnúť na čerpaní náhradného voľna, pričom v tomto prípade vám mzdové zvýhodnenie nepatrí [2]. Za prácu v nedeľu vám popri dosiahnutej mzde patrí mzdové zvýhodnenie za každú hodinu práce najmenej v sume 100 % minimálnej mzdy v eurách za hodinu (alebo najmenej 90 %, ak sú splnené zákonné podmienky pre pravidelnú nedeľnú prácu a je to tak dohodnuté) [1]. S vedúcim zamestnancom však možno v pracovnej zmluve dohodnúť mzdu už s prihliadnutím na prípadnú prácu v nedeľu [1] alebo vo sviatok [2], pričom v takom prípade mzdové zvýhodnenie nepatrí [1, 2].",
+    "sources": [
+      1,
+      2
+    ]
+  },
+  "usage": {
+    "input_tokens": 10766,
+    "output_tokens": 294,
+    "seconds": 2.45
+  }
+}

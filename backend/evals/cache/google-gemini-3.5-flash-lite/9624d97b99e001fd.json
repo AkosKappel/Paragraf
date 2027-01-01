@@ -1,0 +1,16 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Your employer may end your employment during the probation period, but if you are pregnant, the employer can do so only in writing, in exceptional cases unrelated to your pregnancy, and must provide a proper written justification; otherwise, the termination is invalid [1]. \n\nRegarding immediate termination, the employer cannot immediately terminate your employment if you are pregnant [3]. \n\nRegarding dismissal (notice/výpoveď), an employer is generally prohibited from giving you a notice while you are pregnant (during the protective period) [4]. However, this prohibition does not apply if there are grounds for immediate termination of the employment relationship (unless you are on maternity leave) or if you have lost the prerequisites for performing your agreed work through your own fault [4].",
+    "sources": [
+      1,
+      3,
+      4
+    ]
+  },
+  "usage": {
+    "input_tokens": 11210,
+    "output_tokens": 178,
+    "seconds": 2.28
+  }
+}

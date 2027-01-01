@@ -1,0 +1,15 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Nie, takáto výpoveď nie je platná. Výpoveď musí byť písomná a doručená, inak je neplatná [3]. [17]",
+    "sources": [
+      3,
+      17
+    ]
+  },
+  "usage": {
+    "input_tokens": 10059,
+    "output_tokens": 68,
+    "seconds": 2.2
+  }
+}

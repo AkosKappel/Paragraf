@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "O hospodárení so spoločnou vecou rozhodujú spoluvlastníci väčšinou počítanou podľa veľkosti podielov [1]. Keďže vlastníte rovnaké podiely (každý polovicu) a pri rovnosti hlasov sa väčšina alebo dohoda nedosiahne, rozhodne na návrh ktoréhokoľvek spoluvlastníka súd [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 3597,
+    "output_tokens": 112,
+    "seconds": 1.49
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "output": {
+    "unsupported": [
+      "U zamestnávateľa, kde sa práca pravidelne vyžaduje v nedeľu, možno v kolektívnej zmluve alebo pracovnej zmluve dohodnúť nižšiu sumu, najmenej však 90 % minimálnej mzdy za hodinu [1]. - The source states that for the employment contract, this is only possible if the employer has no trade union organization and employed fewer than 20 employees as of Dec 31 of the previous year. The answer omits these restrictive conditions."
+    ]
+  },
+  "usage": {
+    "input_tokens": 856,
+    "output_tokens": 131,
+    "seconds": 1.04
+  }
+}

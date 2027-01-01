@@ -1,0 +1,16 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Na 16-ročné dieťa si môžete uplatniť daňový bonus, pričom výška sumy daňového bonusu, o ktorú sa znižuje daň, závisí od obdobia uplatnenia:\n- V období od 1. júla 2021 do 31. decembra 2021 je suma daňového bonusu 50 eur mesačne, ak dieťa dovŕšilo 15 rokov veku a nedovŕšilo 18 rokov veku (táto suma platí pri splnení podmienok podľa § 33 ods. 1) [2]. V období od 1. júla 2021 do 31. decembra 2021 to bolo podľa prechodných ustanovení inak (§ 52zzj), avšak pre deti vo veku 15 až 18 rokov platí štandardná úprava § 33 ods. 1 písm. a) vo výške 50 eur mesačne [2].\n- V období od 1. júla 2022 do 31. decembra 2022 je suma daňového bonusu 40 eur mesačne, ak vyživované dieťa dovŕšilo 15 rokov veku [3].\n- V období od 1. januára 2023 do 31. decembra 2024 je suma daňového bonusu 50 eur mesačne, ak vyživované dieťa dovŕšilo 18 rokov veku [4].\n\nPodmienkou na uplatnenie daňového bonusu je, že dažovník v zdaňovacom období dosiahol zdaniteľné príjmy podľa § 5 alebo § 6 ods. 1 a 2, a dieťa žije s daňovníkom v domácnosti (pričom prechodný pobyt dieťaťa mimo domácnosti nemá vplyv na uplatnenie tohto bonusu) [2]. Za vyživované dieťa sa považuje nezaopatrené dieťa alebo plnoleté nezaopatrené dieťa [2].",
+    "sources": [
+      2,
+      3,
+      4
+    ]
+  },
+  "usage": {
+    "input_tokens": 45398,
+    "output_tokens": 516,
+    "seconds": 3.36
+  }
+}

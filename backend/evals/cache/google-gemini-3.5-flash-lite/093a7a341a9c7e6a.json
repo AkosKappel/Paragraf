@@ -1,0 +1,15 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Áno, dedíte po ňom vy (ako dieťa) aj mama (ako manželka) [1]. Podľa zákona patríte obaja do prvej dedičskej skupiny a dedíte poručiteľove deti a manžel rovnakým dielom [1]. Keďže otec nenechal závet, dedí sa zo zákona [1, 2].",
+    "sources": [
+      1,
+      2
+    ]
+  },
+  "usage": {
+    "input_tokens": 3434,
+    "output_tokens": 108,
+    "seconds": 1.31
+  }
+}

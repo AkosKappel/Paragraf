@@ -1,0 +1,13 @@
+{
+  "output": {
+    "unsupported": [
+      "The answer claims that the law includes \"removing tree branches extending onto their property in an inconsiderate manner or at an inappropriate time of year\" as an example of something a neighbor must refrain from, but the cited source [1] specifies that the owner must refrain from removing branches in an inconsiderate or inappropriate way, it does not explicitly list the mere presence of hanging branches or leaves as prohibited activities or as a basis for the restriction mentioned.",
+      "The term \"popchok\" is not found in the source; the source uses the term \"popolčekom\" (ash/fly ash)."
+    ]
+  },
+  "usage": {
+    "input_tokens": 912,
+    "output_tokens": 138,
+    "seconds": 0.75
+  }
+}

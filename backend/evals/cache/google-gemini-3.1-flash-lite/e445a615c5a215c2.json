@@ -1,0 +1,12 @@
+{
+  "output": {
+    "unsupported": [
+      "Zmluva uzavretá maloletým, ktorá nezodpovedá týmto kritériám, nemusí byť platná. - Zdroj [1] definuje rozsah spôsobilosti maloletých, ale explicitne nerieši následky (platnosť/neplatnosť) právnych úkonov, ktoré tento rozsah prekračujú."
+    ]
+  },
+  "usage": {
+    "input_tokens": 589,
+    "output_tokens": 92,
+    "seconds": 0.64
+  }
+}

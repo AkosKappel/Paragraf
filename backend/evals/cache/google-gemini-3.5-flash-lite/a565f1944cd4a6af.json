@@ -1,0 +1,15 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Po odstúpení od zmluvy uzavretej na diaľku je obchodník povinný vrátiť spotrebiteľovi všetky platby do 14 dní odo dňa doručenia oznámenia o odstúpení od zmluvy [2]. Pri zmluvách o dodaní digitálneho plnenia obchodník vráti platby taktiež do 14 dní od oznámenia odstúpenia od zmluvy [1]. Pri tovare dodávanom na základe zmluvy uzavretej na diaľku však obchodník nemusí vrátiť platby pred tým, ako mu je tovar doručený alebo kým spotrebiteľ nepreukáže zaslanie tovaru späť, ibaže navrhne, že tovar vyzdvihne osobne [2].",
+    "sources": [
+      1,
+      2
+    ]
+  },
+  "usage": {
+    "input_tokens": 14131,
+    "output_tokens": 209,
+    "seconds": 3.42
+  }
+}

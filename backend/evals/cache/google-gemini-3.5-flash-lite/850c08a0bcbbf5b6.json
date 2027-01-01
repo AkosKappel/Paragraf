@@ -1,0 +1,15 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "No, that is not allowed. According to the Consumer Protection Act, a trader must state the previous price in any announcement of a price reduction, which is defined as the lowest price at which the trader sold or provided the product during the 30-day period prior to the price reduction [6]. Raising the price shortly before to inflate a discount would violate the requirements for announcing price reductions and can constitute misleading commercial practices [1, 6].",
+    "sources": [
+      1,
+      6
+    ]
+  },
+  "usage": {
+    "input_tokens": 16416,
+    "output_tokens": 115,
+    "seconds": 1.24
+  }
+}

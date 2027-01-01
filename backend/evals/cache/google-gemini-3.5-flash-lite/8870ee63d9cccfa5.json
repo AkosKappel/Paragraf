@@ -1,0 +1,15 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Maloletí majú spôsobilosť len na také právne úkony, ktoré sú svojou povahou primerané rozumovej a vôľovej vyspelosti zodpovedajúcej ich veku [1]. Zmluva uzavretá maloletým, ktorá nezodpovedá týmto kritériám, nemusí byť platná. Spôsobilosť na právne úkony v plnom rozsahu vzniká plnoletosťou, teda dovŕšením osemnásteho roku veku (alebo predčasne uzavretím manželstva) [3].",
+    "sources": [
+      1,
+      3
+    ]
+  },
+  "usage": {
+    "input_tokens": 15220,
+    "output_tokens": 150,
+    "seconds": 1.65
+  }
+}

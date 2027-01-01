@@ -1,0 +1,16 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "The sources do not provide a general, universal percentage or amount of income that is tax-free for an employee, but they specify various tax-free income items (such as certain employment benefits under § 5 ods. 7) and independent deductions like the non-taxable part of the tax base (§ 11). The tax rate for the part of the tax base of a physical person not exceeding 154,8-multiple of the subsistence minimum is 19%, for the portion exceeding this and up to 212,4-multiple it is 25%, for the portion exceeding 212,4-multiple up to 264-multiple it is 30%, and for the portion exceeding 264-multiple of the subsistence minimum it is 35% [6]. For taxable income from dependent activities of certain constitutional officials, a special tax rate of 10% also applies [12].",
+    "sources": [
+      6,
+      7,
+      12
+    ]
+  },
+  "usage": {
+    "input_tokens": 52572,
+    "output_tokens": 225,
+    "seconds": 2.41
+  }
+}

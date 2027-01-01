@@ -1,0 +1,16 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Podľa právnych predpisov je podnikateľ povinný oznámiť zmeny a doplnky týkajúce sa údajov a dokladov ustanovených na ohlásenie živnosti (čo zahŕňa aj adresy prevádzkarní) príslušnému živnostenskému úradu do 15 dní od vzniku týchto zmien, ak zákon neustanovuje inak [2, 6]. Okrem toho je podnikateľ povinný prevádzkareň označiť najneskôr v deň začatia prevádzkovania živnosti [5].",
+    "sources": [
+      2,
+      5,
+      6
+    ]
+  },
+  "usage": {
+    "input_tokens": 17375,
+    "output_tokens": 153,
+    "seconds": 1.25
+  }
+}

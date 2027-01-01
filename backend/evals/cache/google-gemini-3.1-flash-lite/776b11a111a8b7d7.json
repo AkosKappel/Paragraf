@@ -1,0 +1,12 @@
+{
+  "output": {
+    "unsupported": [
+      "The source does not state that the restriction on contacting/harassing the consumer during weekends and nights can be waived by the consumer's prior express consent. According to § 13 (1) of the source, the requirement for prior express consent only applies to \"personal visits\" to the consumer's home or workplace, whereas the restriction on contacting/harassing during weekends/nights is stated as an absolute rule without a mentioned exception for consent."
+    ]
+  },
+  "usage": {
+    "input_tokens": 762,
+    "output_tokens": 107,
+    "seconds": 1.1
+  }
+}

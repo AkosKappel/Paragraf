@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Yes, for work on a holiday (such as Christmas Day), an employee is entitled to their achieved wage and a wage bonus of at least 100% of their average earnings [1]. Alternatively, if the employer and employee agree on taking compensatory leave for work on a holiday, the employee receives one hour of compensatory leave for each hour worked, without the wage bonus [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 12538,
+    "output_tokens": 101,
+    "seconds": 1.09
+  }
+}

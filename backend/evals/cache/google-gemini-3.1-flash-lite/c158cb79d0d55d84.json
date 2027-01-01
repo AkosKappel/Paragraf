@@ -1,0 +1,12 @@
+{
+  "output": {
+    "unsupported": [
+      "Zdroj [4] výslovne nespomína \"peňažný dar\" ani \"peniaze\" ako predmet, ktorý nie je predmetom dane. Uvádza: \"príjem získaný vydaním, darovaním alebo dedením nehnuteľnosti, bytu, nebytového priestoru alebo ich častí... alebo hnuteľnej veci, práva alebo inej majetkovej hodnoty\". Hoci je peniaz hnuteľná vec, zdroj priamo neuvádza výslovné oslobodenie \"peňažného daru\" ako takého, len všeobecne \"hnuteľnej veci\"."
+    ]
+  },
+  "usage": {
+    "input_tokens": 1328,
+    "output_tokens": 161,
+    "seconds": 0.94
+  }
+}

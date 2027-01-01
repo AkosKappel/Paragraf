@@ -1,0 +1,15 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "To run a trade, physical persons must meet the general conditions of reaching 18 years of age, legal capacity, and integrity [2]. Additionally, the law requires meeting professional or other competence (special conditions) when specified [1]. For legal entities, these special conditions must be met by their responsible representative [1], while general conditions regarding the statutory body and the legal entity itself must also be fulfilled [2].",
+    "sources": [
+      1,
+      2
+    ]
+  },
+  "usage": {
+    "input_tokens": 9141,
+    "output_tokens": 109,
+    "seconds": 1.23
+  }
+}

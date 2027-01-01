@@ -1,0 +1,15 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Yes, rental income from renting out a flat is generally subject to income tax as income from renting under Section 6 of the Income Tax Act [5, 18], as the sources do not exempt rental income of individuals from tax in this case. The subject of tax includes income from the rent of real estate [5, 18].",
+    "sources": [
+      5,
+      18
+    ]
+  },
+  "usage": {
+    "input_tokens": 26439,
+    "output_tokens": 96,
+    "seconds": 1.91
+  }
+}

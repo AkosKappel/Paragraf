@@ -1,0 +1,15 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "A fixed-term employment contract can be extended or renewed repeatedly within a two-year period at most twice [1]. During a state of emergency, extraordinary situation, or exceptional situation declared in connection with COVID-19 (or up to two months after their revocation), where conditions under § 48 ods. 2 are not met, it may be extended or renewed once for a maximum of one year [2].",
+    "sources": [
+      1,
+      2
+    ]
+  },
+  "usage": {
+    "input_tokens": 13635,
+    "output_tokens": 110,
+    "seconds": 1.25
+  }
+}

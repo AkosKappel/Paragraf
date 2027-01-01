@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "A taxpayer may deduct a tax loss during a maximum of five immediately following tax periods, starting from the tax period immediately following the tax period for which the tax loss was reported [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 35328,
+    "output_tokens": 60,
+    "seconds": 1.65
+  }
+}

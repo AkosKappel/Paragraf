@@ -1,0 +1,15 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Do autorského práva nezasahuje osoba, ktorá bez súhlasu autora použije vyhotovením rozmnoženiny, verejným prenosom alebo verejným rozširovaním prevodom vlastníckeho práva dielo trvalo umiestnené na verejnom priestranstve [5]. Toto ustanovenie sa však nevzťahuje na verejné rozširovanie odplatným prevodom vlastníckeho práva hmotnej trojrozmernej rozmnoženiny diela výtvarného umenia, ktorá nemá formu rytiny alebo reliéfu [5]. Ak ide o takúto trojrozmernú rozmnoženinu (napr. pohľadnice s fotografiou sochy), na jej odplatné rozširovanie (predaj) sa výnimka nevzťahuje a súhlas autora je potrebný [5, 7].",
+    "sources": [
+      5,
+      7
+    ]
+  },
+  "usage": {
+    "input_tokens": 7388,
+    "output_tokens": 217,
+    "seconds": 2.97
+  }
+}

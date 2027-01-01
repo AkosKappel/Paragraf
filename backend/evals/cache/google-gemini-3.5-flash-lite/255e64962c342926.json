@@ -1,0 +1,15 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "According to the law, the owner of a thing must refrain from activities that excessively bother others or seriously threaten the performance of their rights, which includes removing tree branches extending onto their property in an inconsiderate manner or at an inappropriate time of year [1]. Additionally, owners must not excessively bother neighbors beyond what is reasonable given local conditions with things like popchok (ash) or other items [1]. If there is an obvious interference with the peaceful state, you can also seek protection at the municipality, which can provisionally prohibit the interference or order the restoration of the previous state, without affecting your right to seek protection in court [9].",
+    "sources": [
+      1,
+      9
+    ]
+  },
+  "usage": {
+    "input_tokens": 6146,
+    "output_tokens": 154,
+    "seconds": 2.38
+  }
+}

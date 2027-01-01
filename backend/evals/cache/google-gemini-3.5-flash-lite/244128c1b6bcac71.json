@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "A probation period can be agreed upon for a maximum of three months [1]. For a managing employee in direct managerial subordination to the statutory body or a member of the statutory body, and for a managing employee in direct managerial subordination to this managing employee, the maximum duration is six months [1]. For an employee with a fixed-term employment contract, the probation period cannot be longer than half of the agreed duration of the employment contract [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 9624,
+    "output_tokens": 112,
+    "seconds": 3.05
+  }
+}

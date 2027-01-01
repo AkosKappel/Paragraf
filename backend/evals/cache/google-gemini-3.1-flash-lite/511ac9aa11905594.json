@@ -1,0 +1,12 @@
+{
+  "output": {
+    "unsupported": [
+      "The sources do not provide a general, universal percentage or amount of income that is tax-free for an employee, but they specify various tax-free income items (such as certain employment benefits under § 5 ods. 7) and independent deductions like the non-taxable part of the tax base (§ 11)."
+    ]
+  },
+  "usage": {
+    "input_tokens": 7706,
+    "output_tokens": 82,
+    "seconds": 0.79
+  }
+}

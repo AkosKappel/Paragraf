@@ -1,0 +1,12 @@
+{
+  "output": {
+    "unsupported": [
+      "Veta \"Ak ide o takúto trojrozmernú rozmnoženinu (napr. pohľadnice s fotografiou sochy), na jej odplatné rozširovanie (predaj) sa výnimka nevzťahuje a súhlas autora je potrebný\" nie je podporená zdrojmi, pretože zdroj [5] ods. 2 sa vzťahuje na \"hmotnú trojrozmernú rozmnoženinu diela\", pričom pohľadnica s fotografiou (dvojrozmerná) do tejto kategórie podľa znenia zákona nespadá."
+    ]
+  },
+  "usage": {
+    "input_tokens": 918,
+    "output_tokens": 146,
+    "seconds": 0.99
+  }
+}

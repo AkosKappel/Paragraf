@@ -1,0 +1,17 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Daňové priznanie k dani z príjmov za zdaňovacie obdobie je povinný podať daňovník, ak:\n- dosiahol zdaniteľné príjmy presahujúce 50 % sumy podľa § 11 ods. 2 písm. a) zákona o dani z príjmov, s výnimkou prípadov, kedy má len príjmy zo závislej činnosti bez povinnosti podania podľa § 32 ods. 2, len príjmy zdanené zrážkovou daňou (bez uplatnenia postupu podľa § 43 ods. 7), príjmy od zahraničného zastupiteľského úradu (pri požívaní výsad a imunit), príjmy zamestnancov EÚ zdanené v prospech rozpočtu EÚ, alebo príjmy oslobodené od dane [1].\n- jeho zdaniteľné príjmy za zdaňovacie obdobie nepresiahli 50 % sumy podľa § 11 ods. 2 písm. a), ale vykazuje daňovú stratu [1].\n- dosiahol zdaniteľné príjmy len zo závislej činnosti (podľa § 5) presahujúce 50 % sumy podľa § 11 ods. 2 písm. a), ak plynú od zamestnávateľa, ktorý nie je platiteľom/zahraničným platiteľom dane, plynú zo zahraničia, nemožno z nich zraziť preddavok, ak nepožiadal o ročné zúčtovanie (alebo nepredložil doklady) či je povinný zvýšiť základ dane, prípadne ak ide o príslušníka SIS, profesionálneho vojaka alebo zamestnanca Ministerstva obrany SR, ktorý nepožiadal o ročné zúčtovanie [1].\n- mu zamestnávateľ vykonal ročné zúčtovanie, ale v zdaňovacom období poberal príjmy zo závislej činnosti od viacerých zamestnávateľov a nepredložil požadované doklady od každého z nich, alebo poberal iné druhy zdaniteľných príjmov (podľa § 6 až 8 vrátane príjmov z daňovej zrážky pri uplatnení postupu podľa § 43 ods. 7), alebo je povinný zvýšiť základ dane [1].\n- ide o daňovníka, ktorý nemôže požiadať o ročné zúčtovanie z dôvodu zániku zamestnávateľa bez právneho nástupcu [19].\n- mu bol spätne priznaný dôchodok k začiatku bezprostredne predchádzajúceho zdaňovacieho obdobia (alebo starších období) a za tieto obdobia si uplatňoval nezdaniteľnú časť základu dane na daňovníka (podáva sa dodatočné daňové priznanie) [1].\n- dedič za zomretého daňovníka (za príslušnú časť roka alebo za predchádzajúce obdobie, ak nebola daň vyrubená) [3].\n- daňovník zaniká v dôsledku premeny, cezhraničnej premeny alebo zrušenia (prípadne jeho právny nástupca) [3, 5].\n- zrušuje stálu prevádzkareň na území SR a má aj iné zdaniteľné príjmy (okrem zrážkovej dane) alebo iné stále prevádzkarne/organizačnú zložku [3].\n- zistí vznik stálej prevádzkarne až v nasledujúcom zdaňovacom období (za podmienok uvedených v § 49 ods. 8) [3].\n- ide o štatutárny orgán (alebo jeho člena) pri výmaze daňovníka z obchodného registra za špecifické zdaňovacie obdobia [3].\n- mení zdaňovacie obdobie z kalendárneho roka na hospodársky rok alebo naopak [5].",
+    "sources": [
+      1,
+      3,
+      5,
+      19
+    ]
+  },
+  "usage": {
+    "input_tokens": 49180,
+    "output_tokens": 970,
+    "seconds": 4.61
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Yes, an employer and employee can agree in the employment contract that the employee will not perform gainful activity of a competitive nature after the termination of the employment relationship, for a maximum period of one year [1]. Such a restriction can only be agreed if the employee has the opportunity to acquire information or knowledge during the employment that is not commonly available and whose use could cause substantial harm to the employer [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 16006,
+    "output_tokens": 105,
+    "seconds": 4.54
+  }
+}

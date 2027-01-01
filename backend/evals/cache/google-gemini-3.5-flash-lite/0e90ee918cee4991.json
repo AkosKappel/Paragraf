@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Podľa § 25 živnostenského zákona sú voľné živnosti tie, ktoré nie sú uvedené v prílohách č. 1 a 2 a ich označenie nezodpovedá obsahu živností v týchto prílohách [2]. Na ich prevádzkovanie musia byť splnené všeobecné podmienky, pričom sa nevyžaduje preukazovanie odbornej ani inej spôsobilosti [2]. Zákon tiež upravuje zoznam voľných živností na účely prvého zápisu do obchodného registra a zjednodušeného založenia právnických osôb alebo organizačných zložiek, ako aj zverejnenie zoznamu odporúčaných označení najčastejšie používaných voľných živností Ministerstvom vnútra Slovenskej republiky [2].",
+    "sources": [
+      2
+    ]
+  },
+  "usage": {
+    "input_tokens": 10140,
+    "output_tokens": 211,
+    "seconds": 1.42
+  }
+}

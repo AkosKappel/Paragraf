@@ -1,0 +1,15 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Nie, prenajímateľ to takto nemôže urobiť. Ak bola daná písomná výpoveď nájmu bytu, skončí sa nájom uplynutím výpovednej lehoty, ktorá je najmenej tri mesiace a začína plynúť prvým dňom mesiaca nasledujúceho po mesiaci, v ktorom bola nájomcovi doručená [1]. Okrem toho platí, že ak tento zákon neustanovuje inak, nájomca nie je povinný vysťahovať sa z bytu a byt vypratať, kým nie je pre neho zabezpečená zodpovedajúca bytová náhrada [4].",
+    "sources": [
+      1,
+      4
+    ]
+  },
+  "usage": {
+    "input_tokens": 5246,
+    "output_tokens": 184,
+    "seconds": 2.34
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "You must possess land in good faith continuously for a period of ten years to become its owner through usucapion (vydržanie) [1, 14].",
+    "sources": [
+      1,
+      14
+    ]
+  },
+  "usage": {
+    "input_tokens": 6086,
+    "output_tokens": 62,
+    "seconds": 3.17
+  }
+}

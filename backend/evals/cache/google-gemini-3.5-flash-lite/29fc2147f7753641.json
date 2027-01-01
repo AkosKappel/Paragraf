@@ -1,0 +1,16 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "The standard deadline for filing an income tax return is three calendar months after the end of the taxable period [1]. However, this period can be extended upon notification by up to three full calendar months, or up to six full calendar months if the income includes taxable income from sources abroad (excluding taxpayers in bankruptcy or liquidation) [1]. Specific deadlines also apply in cases such as the death of the taxpayer, cancellation of a permanent establishment, or corporate transformations [1, 4, 7].",
+    "sources": [
+      1,
+      4,
+      7
+    ]
+  },
+  "usage": {
+    "input_tokens": 24263,
+    "output_tokens": 126,
+    "seconds": 2.71
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Materská dovolenka v súvislosti s pôrodom a starostlivosťou o narodené dieťa trvá 34 týždňov [4]. Osamelej žene patrí materská dovolenka v trvaní 37 týždňov a žene, ktorá porodila zároveň dve alebo viac detí, v trvaní 43 týždňov [4]. V prípade prevzatia dieťaťa na základe rozhodnutia súdu sa materská dovolenka poskytuje v trvaní 28 týždňov, osamelej žene a osamelému mužovi v trvaní 31 týždňov a pri prevzatí dvoch alebo viacerých detí v trvaní 37 týždňov, najdlhšie do dovŕšenia troch rokov veku dieťaťa [2]. Ak sa dieťa narodilo mŕtve, materská dovolenka trvá 14 týždňov [7]. \n\nZamestnávateľ nesmie dať zamestnancovi (resp. zamestnankyni) výpoveď v ochrannej dobe, do ktorej patrí aj doba, keď je zamestnankyňa tehotná, na materskej dovolenke, rodičovskej dovolenke alebo keď sa osamelá zamestnankyňa alebo osamelý zamestnanec starajú o dieťa mladšie ako tri roky [1]. Zákaz výpovede sa nevzťahuje na výpoveď danú zamestnancovi z dôvodov ustanovených v § 63 ods. 1 písm. a) prvom bode (zrušenie zamestnávateľa alebo jeho časti) [1]. Okamžité skončenie pracovného pomeru zamestnávateľ nemôže použiť voči zamestnankyni na materskej dovolenke [5]. [1, 4, 5]",
+    "sources": [
+      1,
+      2,
+      4,
+      5,
+      7
+    ]
+  },
+  "usage": {
+    "input_tokens": 12709,
+    "output_tokens": 459,
+    "seconds": 1.6
+  }
+}

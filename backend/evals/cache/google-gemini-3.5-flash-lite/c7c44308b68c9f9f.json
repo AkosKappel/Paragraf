@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Yes, during the probation period, an employee can terminate the employment relationship in writing for any reason or without giving a reason [1]. The written notice of termination should generally be delivered to the other party at least three days before the day the employment is to end [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 9761,
+    "output_tokens": 78,
+    "seconds": 1.69
+  }
+}

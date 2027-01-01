@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Základná výmera dovolenky je najmenej štyri týždne [1]. Dovolenka zamestnanca, ktorý do konca príslušného kalendárneho roka dovŕši najmenej 33 rokov veku, je najmenej päť týždňov [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 9371,
+    "output_tokens": 91,
+    "seconds": 0.9
+  }
+}

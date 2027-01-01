@@ -1,0 +1,12 @@
+{
+  "output": {
+    "unsupported": [
+      "Takéto okamžité skončenie pracovného pomeru musí byť urobené písomne, dôvod sa v ňom musí skutkovo vymedziť"
+    ]
+  },
+  "usage": {
+    "input_tokens": 794,
+    "output_tokens": 52,
+    "seconds": 0.51
+  }
+}

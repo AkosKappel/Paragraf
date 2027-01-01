@@ -1,0 +1,12 @@
+{
+  "output": {
+    "unsupported": [
+      "\"alebo ak ide o tovar predávaný na množstvo (ten sa označuje len jednotkovou cenou)\" - Source [1] § 6 (1) hovorí, že pri tovare predávanom na množstvo sa neoznačuje predajná cena, ale tovar musí byť označený jednotkovou cenou. Toto však nie je výnimka z povinnosti označiť tovar jednotkovou cenou, ako naznačuje veta v odpovedi, ale spôsob označenia tohto typu tovaru."
+    ]
+  },
+  "usage": {
+    "input_tokens": 934,
+    "output_tokens": 135,
+    "seconds": 0.79
+  }
+}

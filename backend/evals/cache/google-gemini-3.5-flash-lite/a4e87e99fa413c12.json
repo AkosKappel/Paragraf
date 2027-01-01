@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "A person attains full capacity for legal acts upon reaching majority, which is acquired by turning 18 years of age [1]. Before reaching this age, majority is acquired only by entering into marriage [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 6003,
+    "output_tokens": 65,
+    "seconds": 3.6
+  }
+}

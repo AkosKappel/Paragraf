@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Spôsobilosť fyzickej osoby mať práva a povinnosti vzniká narodením (túto spôsobilosť má aj počaté dieťa, ak sa narodí živé) [1]. Smrťou táto spôsobilosť zaniká [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 6250,
+    "output_tokens": 80,
+    "seconds": 0.96
+  }
+}

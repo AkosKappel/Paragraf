@@ -1,0 +1,12 @@
+{
+  "output": {
+    "unsupported": [
+      "The cited source [14] does not contain information about the time period required for usucapion."
+    ]
+  },
+  "usage": {
+    "input_tokens": 714,
+    "output_tokens": 38,
+    "seconds": 0.61
+  }
+}

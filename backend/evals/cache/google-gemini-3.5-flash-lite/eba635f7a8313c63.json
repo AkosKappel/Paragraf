@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Yes, a work created by an author to fulfill duties arising from an employment or similar relationship is considered an employee work (zamestnanecké dielo) [1]. Unless agreed otherwise, the employer exercises the author's property rights to the employee work in their own name and on their own account [1]. When the employer exercises these property rights, it is deemed that the author has also consented to the disclosure, designation of the work with the employer's name or business name, and the completion, modification, or other intervention in the work [1]. However, rights to a work created by an employee of a public higher education institution or the Slovak Academy of Sciences while fulfilling their work duties belong to the employee unless agreed otherwise [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 8070,
+    "output_tokens": 174,
+    "seconds": 1.75
+  }
+}

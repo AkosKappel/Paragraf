@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Áno, zamestnanec môže okamžite skončiť pracovný pomer, ak mu zamestnávateľ nevyplatil mzdu, náhradu mzdy, cestovné náhrady, náhradu za pracovnú pohotovosť, náhradu príjmu pri dočasnej pracovnej neschopnosti alebo ich časť do 15 dní po uplynutí ich splatnosti [5]. Takéto okamžité skončenie pracovného pomeru musí byť urobené písomne, dôvod sa v ňom musí skutkovo vymedziť a zamestnanec ho môže urobiť iba v lehote jedného mesiaca odo dňa, keď sa o dôvode dozvedel [5]. Zamestnanec, ktorý takto okamžite skončil pracovný pomer, má navyše nárok na náhradu mzdy v sume svojho priemerného mesačného zárobku za výpovednú dobu dvoch mesiacov [5].",
+    "sources": [
+      5
+    ]
+  },
+  "usage": {
+    "input_tokens": 10836,
+    "output_tokens": 237,
+    "seconds": 1.6
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Živnosti sú remeselné, ak je podmienkou prevádzkovania odborná spôsobilosť získaná vyučením v odbore, viazané, ak je získaná inak, alebo voľné, ak sa odborná spôsobilosť neustanovuje [1]. Pre prevádzkovanie voľných živností sa preukazovanie odbornej ani inej spôsobilosti nevyžaduje [13]. Ak oprava bicyklov spadá pod voľnú živnosť, žiadna škola ani skúšky sa nevyžadujú, keďže pre voľné živnosti nie je odborná spôsobilosť ustanovená [1, 13]. V prípade, že by išlo o remeselnú alebo viazanú živnosť, odborná spôsobilosť by bola podmienkou prevádzkovania [1].",
+    "sources": [
+      1,
+      13
+    ]
+  },
+  "usage": {
+    "input_tokens": 8127,
+    "output_tokens": 208,
+    "seconds": 1.49
+  }
+}

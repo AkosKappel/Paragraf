@@ -1,0 +1,15 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "V kalendárnom roku možno zamestnancovi nariadiť prácu nadčas v rozsahu najviac 150 hodín [2]. Celkový rozsah práce nadčas, ktorý môže zamestnanec vykonať v kalendárnom roku (vrátane dohodnutej), je najviac 400 hodín [2].\n\nZa prácu nadčas patrí zamestnancovi dosiahnutá mzda a mzdové zvýhodnenie najmenej v sume 25 % jeho priemerného zárobku [1]. Ak zamestnanec vykonáva rizikové práce, mzdové zvýhodnenie je najmenej 35 % jeho priemerného zárobku [1]. Mzdové zvýhodnenie nepatrí, ak sa zamestnávateľ so zamestnancom dohodol na čerpaní náhradného voľna [1], alebo ak bola práca nadčas zohľadnená vo výške mzdy u špecifických vedúcich zamestnancov a zamestnancov vykonávajúcich náročné koncepčné, systémové, tvorivé či riadiace činnosti (najviac v úhrne 150 hodín za rok) [1].",
+    "sources": [
+      1,
+      2
+    ]
+  },
+  "usage": {
+    "input_tokens": 11551,
+    "output_tokens": 309,
+    "seconds": 2.56
+  }
+}

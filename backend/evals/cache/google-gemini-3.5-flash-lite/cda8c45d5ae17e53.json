@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "No, you are not allowed to keep it. If you find a lost item, you are required to return it to the owner, or if the owner is unknown, to hand it over to the relevant state authority [1]. If the owner does not claim it within one year from its handover, the item becomes the property of the state [1]. As a finder, you have the right to reimbursement of necessary expenses and a finder's fee amounting to ten percent of the finding's value [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 6696,
+    "output_tokens": 126,
+    "seconds": 0.94
+  }
+}

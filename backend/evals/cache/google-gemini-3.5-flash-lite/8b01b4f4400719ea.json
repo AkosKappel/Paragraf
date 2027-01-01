@@ -1,0 +1,15 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Právo sa premlčí, ak sa nevykonalo v dobe ustanovenej v zákone, pričom všeobecná premlčacia doba je trojročná [5, 7]. Na premlčanie súd prihliadne len vtedy, ak sa ho dlžník dovolá; ak sa dlžník premlčania dovolá, premlčané právo nemožno veriteľovi priznať [7]. Pokiaľ od poskytnutia pôžičky ubehlo už päť rokov, uplynula trojročná premlčacia doba, a ak dlžník namietne premlčanie, pohľadávku už úspešne vymáhať nemožno [5, 7].",
+    "sources": [
+      5,
+      7
+    ]
+  },
+  "usage": {
+    "input_tokens": 4295,
+    "output_tokens": 187,
+    "seconds": 1.81
+  }
+}

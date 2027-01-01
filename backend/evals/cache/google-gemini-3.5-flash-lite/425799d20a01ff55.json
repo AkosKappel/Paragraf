@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Príjem získaný darovaním nehnuteľnosti alebo hnuteľnej veci (a teda aj peňažný dar) nie je predmetom dane [4]. [4]",
+    "sources": [
+      4
+    ]
+  },
+  "usage": {
+    "input_tokens": 43966,
+    "output_tokens": 64,
+    "seconds": 2.54
+  }
+}

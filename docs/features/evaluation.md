@@ -153,8 +153,22 @@ Four laws moved to the versions in force from 2027-01-01 (31 of 594 § changed o
 | [laws-2027-01-01](../../backend/evals/results/2027-01-01-laws-2027-01-01.md) | 0.67 / 0.93 | 0.99 | 0.81 / 0.95 | 0.93 |
 
 - **Retrieval did not move.** Precision fell because five answers cite one or two more §, such as a neighbouring one.
-- **`mp-05`** (tax-free allowance and tax rate) no longer cites § 11, which the new version made longer. The answer lists exempt benefits (§ 5) instead of the tax-free allowance: a real regression, on one question.
+- **`mp-05`** (tax-free allowance and tax rate) no longer cites § 11, but the law is not the cause, see below.
 - **`tl-06`** is answered instead of refused, but from § 45 and § 49, not the expected § 17, so the higher refusal accuracy is not a real gain.
+
+### Legal terms in the answer prompt, rejected (2027-01-01)
+
+`mp-05` asks how much of an employee's income is tax-free. The answer should give the allowance of § 11, and did until the question rewrite of 2026-12-20. The rewrite also brings in § 5, a long list of exempt benefits, and the model answers from that list, although § 11 is third among the sources.
+
+The attempt: add the rewritten question to the answer prompt ("In legal terms: ..."), at no extra call.
+
+| Run | Refusal accuracy | Citation precision / recall | Faithfulness |
+| --- | --- | --- | --- |
+| [laws-2027-01-01](../../backend/evals/results/2027-01-01-laws-2027-01-01.md) | 0.99 | 0.81 / 0.95 | 0.93 |
+| [legal-terms](../../backend/evals/results/2027-01-01-legal-terms.md) | 1.00 | 0.81 / 0.96 | **0.85** |
+
+- **Not kept.** Answers with a rejected claim rose from 6 to 13, and `mp-05` still lists exemptions. In single tries before the run it had named the allowance in two of three, so one or two good answers prove little here.
+- **The model is the likely limit:** `gemini-3.8-flash` gave the full allowance from the same 20 sources in the one call that finished (two timed out). Its free tier allows 20 requests a day ([0008](../decisions/0008-flash-lite-as-default-model.md)).
 
 ## Limits
 

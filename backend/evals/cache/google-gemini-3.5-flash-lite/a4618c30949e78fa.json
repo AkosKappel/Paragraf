@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Yes, you can use a work—such as a statue—that is permanently placed in a public space without the author's consent by making a copy (such as a photograph), through public transmission, or by public distribution via the transfer of ownership [1]. However, this does not apply to the public distribution of a paid transfer of ownership of a physical three-dimensional copy of a work of fine art that is not in the form of an engraving or relief [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 7802,
+    "output_tokens": 119,
+    "seconds": 2.23
+  }
+}

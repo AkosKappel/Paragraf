@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "A sole trader's (natural person's) trade licence comes into existence on the day of notification, or on the later day of commencement of the trade stated in the notification [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 9213,
+    "output_tokens": 62,
+    "seconds": 0.88
+  }
+}

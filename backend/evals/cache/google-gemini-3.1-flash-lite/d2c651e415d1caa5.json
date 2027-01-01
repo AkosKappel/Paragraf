@@ -1,0 +1,13 @@
+{
+  "output": {
+    "unsupported": [
+      "V období od 1. júla 2021 do 31. decembra 2021 je suma daňového bonusu 50 eur mesačne, ak dieťa dovŕšilo 15 rokov veku a nedovŕšilo 18 rokov veku (táto suma platí pri splnení podmienok podľa § 33 ods. 1) [2]. V období od 1. júla 2021 do 31. decembra 2021 to bolo podľa prechodných ustanovení inak (§ 52zzj), avšak pre deti vo veku 15 až 18 rokov platí štandardná úprava § 33 ods. 1 písm. a) vo výške 50 eur mesačne [2].",
+      "V období od 1. januára 2023 do 31. decembra 2024 je suma daňového bonusu 50 eur mesačne, ak vyživované dieťa dovŕšilo 18 rokov veku [4]."
+    ]
+  },
+  "usage": {
+    "input_tokens": 6981,
+    "output_tokens": 261,
+    "seconds": 1.07
+  }
+}

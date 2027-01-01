@@ -1,0 +1,15 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "For physical persons, the tax rates applied to the tax base determined under § 4 ods. 1 písm. a) are:\n- 19% on the part of the tax base that does not exceed 154.8 times the valid subsistence minimum;\n- 25% on the part of the tax base that exceeds 154.8 times and does not exceed 212.4 times the valid subsistence minimum;\n- 30% on the part of the tax base that exceeds 212.4 times and does not exceed 264 times the valid subsistence minimum;\n- 35% on the part of the tax base that exceeds 264 times the valid subsistence minimum [3].\n\nFor a taxpayer with taxable income (revenues) under § 6 ods. 1 and 2 not exceeding 100,000 euros, the tax rate is 15% on the tax base determined under § 4 ods. 1 písm. b) reduced by the tax loss [3].\n\nFor a taxpayer with taxable income (revenues) under § 6 ods. 1 and 2 exceeding 100,000 euros, the tax rates on the tax base determined under § 4 ods. 1 písm. b) reduced by the tax loss are:\n- 19% up to 154.8 times the valid subsistence minimum;\n- 25% over 154.8 times and up to 212.4 times the valid subsistence minimum;\n- 30% over 212.4 times and up to 264 times the valid subsistence minimum;\n- 35% over 264 times the valid subsistence minimum [3].\n\nAdditional rates include:\n- 19% on the special tax base determined under § 7;\n- 7% on the special tax base determined under § 51e ods. 3 písm. a);\n- 35% on the special tax base determined under § 51e ods. 3 písm. b);\n- 13% on the special tax base determined under § 51ea ods. 2 [3].\nA rate of 16% applies from January 1, 2025, to December 31, 2025, to revenues from state bonds and treasury bills and similar bonds issued by another EU or EEA member state under § 15 písm. a) seventh point [3, 16].",
+    "sources": [
+      3,
+      16
+    ]
+  },
+  "usage": {
+    "input_tokens": 50461,
+    "output_tokens": 578,
+    "seconds": 3.66
+  }
+}

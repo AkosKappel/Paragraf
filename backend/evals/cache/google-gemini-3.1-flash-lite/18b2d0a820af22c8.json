@@ -1,0 +1,12 @@
+{
+  "output": {
+    "unsupported": [
+      "Po skončení konania o dedičstve môžu v živnosti pokračovať tie osoby, ktoré nadobudli majetkový podiel používaný na prevádzkovanie živnosti, ak do šiestich mesiacov od skončenia konania o dedičstve získajú vlastné živnostenské oprávnenie [1]. (Zdroj [1] v § 13 ods. 5 stanovuje, že ak do šiestich mesiacov nezískajú vlastné živnostenské oprávnenie, nemôžu ďalej živnosť prevádzkovať, teda povinnosť získať vlastné oprávnenie je podmienkou pre ďalšie prevádzkovanie, nie súčasťou popisu, za akých podmienok môžu pokračovať – napríklad ak sú podmienky splnené, môžu pokračovať už skôr; navyše, zdroj [1] v § 13 ods. 6 uvádza výnimku pre pozostalého manžela, ktorý môže pokračovať aj po tejto lehote na základe oprávnenia poručiteľa.)"
+    ]
+  },
+  "usage": {
+    "input_tokens": 1064,
+    "output_tokens": 253,
+    "seconds": 1.03
+  }
+}

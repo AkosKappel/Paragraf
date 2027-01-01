@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Osoba vymáhajúca pohľadávku nesmie kontaktovať alebo akýmkoľvek spôsobom obťažovať spotrebiteľa alebo jemu blízke osoby počas sobôt, dní pracovného pokoja a ostatných dní v čase medzi 18:00 a 8:00 hodinou nasledujúceho dňa, pokiaľ na to nemá predchádzajúci výslovný súhlas spotrebiteľa [1]. Tieto obmedzenia sa však nevzťahujú na činnosť súdneho exekútora, advokáta a notára [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 8495,
+    "output_tokens": 155,
+    "seconds": 1.26
+  }
+}
