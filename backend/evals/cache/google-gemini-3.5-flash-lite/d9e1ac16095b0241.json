@@ -1,0 +1,16 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Based on the provided sources, certain income from dependent activity is tax-free (exempt from tax) up to specified limits, such as:\n- Non-monetary income provided by an employer for employee transport up to a total of 60 EUR per month [7].\n- Non-monetary income for housing up to 100 EUR per month (or up to 350 EUR per month if the employment has lasted continuously for at least 24 months) [7].\n- A non-monetary income up to 500 EUR per calendar year from all employers combined, provided the employer does not claim the funds as taxable expenses [7].\n- A trainer's income up to 300 EUR per month from all employers [7].\n- Social assistance from the social fund due to death, disaster, or long-term sick leave up to 2,000 EUR per calendar year from a single employer [7].\n- Travel reimbursements up to the statutory entitlement, certain protective and work gear, specific employee education expenses, meal allowances, recreation contributions, and sport contributions for children [7].\n\nFor the taxable part of income (taxable wages / tax base), the progressive tax rates for a physical person (employee) under § 15 range from 19% to 35% depending on the portion of the tax base compared to the living minimum [6]:\n- 19% on the part of the tax base that does not exceed 154.8-times the valid living minimum [6].\n- 25% on the part exceeding 154.8-times up to 212.4-times the living minimum [6].\n- 30% on the part exceeding 212.4-times up to 264-times the living minimum [6].\n- 35% on the part exceeding 264-times the living minimum [6].\n\nAdditionally, a selected constitutional official's taxable employment income is subject to a special tax rate of 10% under § 15a [12].",
+    "sources": [
+      6,
+      7,
+      12
+    ]
+  },
+  "usage": {
+    "input_tokens": 52536,
+    "output_tokens": 476,
+    "seconds": 4.39
+  }
+}

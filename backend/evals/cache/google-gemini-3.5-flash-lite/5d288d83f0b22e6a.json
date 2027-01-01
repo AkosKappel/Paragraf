@@ -1,0 +1,16 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "To run a trade (živnosť), a natural person must meet the general conditions which are: reaching the age of 18, legal capacity, and integrity (no criminal record for certain intentional or business-related crimes), provided the law does not state otherwise [1, 2, 9]. Additionally, depending on the type of trade, they may need to fulfill special conditions such as professional or other competence [1].",
+    "sources": [
+      1,
+      2,
+      9
+    ]
+  },
+  "usage": {
+    "input_tokens": 9113,
+    "output_tokens": 113,
+    "seconds": 1.12
+  }
+}

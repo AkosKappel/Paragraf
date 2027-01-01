@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Ne, z penazí získaných darovaním nemusíte platiť daň, pretože takýto príjem nie je predmetom dane [4]. [4] však uvádza výnimku pre dary poskytnuté v súvislosti s výkonom činnosti podľa § 5 alebo § 6 alebo dary poskytnuté poskytovateľovi zdravotnej starostlivosti od držiteľa.",
+    "sources": [
+      4
+    ]
+  },
+  "usage": {
+    "input_tokens": 43929,
+    "output_tokens": 108,
+    "seconds": 4.31
+  }
+}

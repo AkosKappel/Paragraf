@@ -143,6 +143,19 @@ All 164 calls made fresh, into an empty cache folder ([report](../../backend/eva
 - **Both runs leave out exceptions** (gifts, inherited trades), which the judge rejects.
 - Some candidate lists came back in a slightly different order than on 2026-12-20 with the same corpus, so part of the rankings and answers are fresh calls. That is why the reranked numbers differ a little from `rewrite-after`.
 
+### New versions of four laws (2027-01-01)
+
+Four laws moved to the versions in force from 2027-01-01 (31 of 594 § changed or new). The expected § of the questions did not change. Same strategy and models as `judge-no-rerank`:
+
+| Run | hit@1 / hit@5 | Refusal accuracy | Citation precision / recall | Faithfulness |
+| --- | --- | --- | --- | --- |
+| [judge-no-rerank](../../backend/evals/results/2026-12-22-judge-no-rerank.md) | 0.67 / 0.93 | 0.98 | 0.84 / 0.96 | 0.91 |
+| [laws-2027-01-01](../../backend/evals/results/2027-01-01-laws-2027-01-01.md) | 0.67 / 0.93 | 0.99 | 0.81 / 0.95 | 0.93 |
+
+- **Retrieval did not move.** Precision fell because five answers cite one or two more §, such as a neighbouring one.
+- **`mp-05`** (tax-free allowance and tax rate) no longer cites § 11, which the new version made longer. The answer lists exempt benefits (§ 5) instead of the tax-free allowance: a real regression, on one question.
+- **`tl-06`** is answered instead of refused, but from § 45 and § 49, not the expected § 17, so the higher refusal accuracy is not a real gain.
+
 ## Limits
 
 - Runs locally only: retrieval needs the ingested database, which takes about 90 minutes to build ([0006](../decisions/0006-evals-run-locally.md)). CI checks only that the question set is well formed.

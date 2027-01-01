@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "An income tax return is generally filed within three calendar months after the expiration of the taxable period [1]. However, this deadline can be extended by up to three full calendar months upon a notification filed before the deadline, or up to six full calendar months if the income includes taxable income from sources abroad [1]. Specific deadlines also apply in cases such as the death of a taxpayer, cancellation of a permanent establishment, or corporate transformations [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 24241,
+    "output_tokens": 111,
+    "seconds": 1.55
+  }
+}

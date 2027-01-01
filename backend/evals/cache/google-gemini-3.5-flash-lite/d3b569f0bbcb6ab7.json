@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "When a shop advertises a price reduction, it must indicate the previous price, which is defined as the lowest price at which the merchant sold or provided the goods during the 30 days prior to the price reduction, or since the beginning of the sale if the goods were sold for less than 30 days [1]. For gradual price reductions, the merchant may state the price that was the previous price before the first price reduction [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 15284,
+    "output_tokens": 113,
+    "seconds": 1.36
+  }
+}

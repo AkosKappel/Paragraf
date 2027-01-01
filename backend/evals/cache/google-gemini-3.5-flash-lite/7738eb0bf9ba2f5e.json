@@ -1,0 +1,16 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "No, that is not allowed. A trader is required to state the previous price of the goods in every announcement of a price reduction, which is defined as the lowest price at which the trader sold or provided the goods during the period of 30 days prior to the price reduction [6]. Using a misleading commercial practice—such as deceptive actions regarding the price, method of calculating the price, or the existence of a specific price advantage—that causes or may cause the average consumer to make a transactional decision they would not have otherwise made is considered unfair and is prohibited [1, 3].",
+    "sources": [
+      1,
+      3,
+      6
+    ]
+  },
+  "usage": {
+    "input_tokens": 16385,
+    "output_tokens": 146,
+    "seconds": 1.88
+  }
+}

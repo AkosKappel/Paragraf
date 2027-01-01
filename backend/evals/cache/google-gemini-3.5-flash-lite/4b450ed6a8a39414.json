@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "Podľa § 25 živnostenského zákona sú voľné živnosti také, ktoré nie sú uvedené v prílohách č. 1 a 2 a ich označenie nezodpovedá obsahu živností v týchto prílohách [2]. Na ich prevádzkovanie musia byť splnené všeobecné podmienky a nevyžaduje sa preukazovanie odbornej ani inej spôsobilosti [2]. Zoznam voľných živností na účely prvého zápisu do obchodného registra (ak sa nenavrhuje zápis inej živnosti) a na zjednodušené založenie právnickej osoby či podniku/organizačnej zložky zahraničnej právnickej osoby je uvedený v prílohe č. 4a [2]. Ministerstvo vnútra SR zverejňuje na internetovej stránke zoznam odporúčaných označení najčastejšie používaných voľných živností a ich obsahové vymedzenie, pričom ohlasovateľ si môže zvoliť aj inú voľnú živnosť, než aká je v prílohe č. 4a [2].",
+    "sources": [
+      2
+    ]
+  },
+  "usage": {
+    "input_tokens": 10111,
+    "output_tokens": 282,
+    "seconds": 2.51
+  }
+}

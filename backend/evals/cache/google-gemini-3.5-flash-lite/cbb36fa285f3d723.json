@@ -1,0 +1,14 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "You have 15 days from the occurrence of the changes to report them to the trade licensing office, unless the law provides otherwise [1].",
+    "sources": [
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 19551,
+    "output_tokens": 52,
+    "seconds": 1.15
+  }
+}

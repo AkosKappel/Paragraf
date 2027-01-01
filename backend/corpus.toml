@@ -2,7 +2,7 @@
 # effect) pinned for ingestion, so evaluation runs stay reproducible. A law's versions
 # and their effective dates are listed at
 # https://static.slov-lex.sk/static/SK/ZZ/<year>/<number>/
-# Pinned 2026-12-02 to the versions in force that day.
+# Pinned 2027-01-01 to the versions in force that day.
 
 [[law]]
 number = "40/1964"
@@ -17,19 +17,19 @@ version = "2026-12-02"
 [[law]]
 number = "455/1991"
 name = "Živnostenský zákon"
-version = "2026-12-01"
+version = "2027-01-01"
 
 [[law]]
 number = "108/2024"
 name = "Zákon o ochrane spotrebiteľa"
-version = "2026-09-27"
+version = "2027-01-01"
 
 [[law]]
 number = "185/2015"
 name = "Autorský zákon"
-version = "2026-09-01"
+version = "2027-01-01"
 
 [[law]]
 number = "595/2003"
 name = "Zákon o dani z príjmov"
-version = "2026-01-01"
+version = "2027-01-01"

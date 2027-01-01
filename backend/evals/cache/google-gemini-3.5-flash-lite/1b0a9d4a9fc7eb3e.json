@@ -1,0 +1,16 @@
+{
+  "output": {
+    "supported": true,
+    "answer": "[1, 5, 18]",
+    "sources": [
+      1,
+      5,
+      18
+    ]
+  },
+  "usage": {
+    "input_tokens": 26404,
+    "output_tokens": 38,
+    "seconds": 1.95
+  }
+}

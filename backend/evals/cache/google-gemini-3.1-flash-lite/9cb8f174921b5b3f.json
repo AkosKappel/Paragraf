@@ -1,0 +1,12 @@
+{
+  "output": {
+    "unsupported": [
+      "The provided answer is empty; it contains no information, and thus cannot be supported by the provided sources [1, 5, 18]."
+    ]
+  },
+  "usage": {
+    "input_tokens": 11047,
+    "output_tokens": 46,
+    "seconds": 1.38
+  }
+}
